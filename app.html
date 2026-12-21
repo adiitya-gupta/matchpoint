@@ -1476,8 +1476,8 @@ function jobModal(x){$("#modalBody").innerHTML=listCard(x)+'<div class="row" sty
 let orbRAF=0;
 function drawOrbit(L){
   cancelAnimationFrame(orbRAF);const items=S.ranked.slice(0,170);
-  const fams=Object.keys(FAMS),used=[...new Set(items.map(x=>famOf(x.j)))];
-  L.innerHTML=`<div class="orbit card"><canvas id="orb"></canvas><div id="otip" class="otip hide"></div><div class="legend">${used.map(f=>`<span><i style="background:${FCOL[f]}"></i>${esc(FAMS[f][0])}</span>`).join("")}</div><div class="mut sm" style="padding:4px 6px">Closer to the centre = better match. Tap a planet to open it.</div></div>`;
+  const fams=Object.keys(FAMS).concat("oth"),used=[...new Set(items.map(x=>famOf(x.j)))];
+  L.innerHTML=`<div class="orbit card"><canvas id="orb"></canvas><div id="otip" class="otip hide"></div><div class="legend">${used.map(f=>`<span><i style="background:${FCOL[f]}"></i>${esc(FAMS[f]?FAMS[f][0]:"Other")}</span>`).join("")}</div><div class="mut sm" style="padding:4px 6px">Closer to the centre = better match. Tap a planet to open it.</div></div>`;
   const cv=$("#orb"),dpr=Math.min(2,devicePixelRatio||1),W=Math.max(300,Math.min(L.clientWidth-20,860)),H=Math.round(Math.min(W*0.86,620));cv.width=W*dpr;cv.height=H*dpr;cv.style.height=H+"px";
   const g=cv.getContext("2d");g.scale(dpr,dpr);const cs=getComputedStyle($(".orbit")),INK=cs.getPropertyValue("--ink").trim()||"#17130c",CARD=cs.getPropertyValue("--card").trim()||"#fff",SUN=cs.getPropertyValue("--sun").trim();
   const cx=W/2,cy=H/2,R=Math.min(cx,cy)-14;const hash=s=>{let h=0;for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))|0;return Math.abs(h)};
