@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>MatchPoint – Upload your CV, get real job and internship matches</title>
+<meta name="description" content="MatchPoint reads your CV in your browser, finds real openings that fit your skills, hides scams, and helps you apply. Free. Installs in seconds.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="MatchPoint – your next role is already boarding">
+<meta property="og:description" content="Upload your CV. Get real job and internship matches, scam-checked and ranked for you. Free app, no sign-up.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#0e1330">
+<link rel="icon" type="image/png" href="icons/favicon-32.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&display=swap">
+<style>
+:root{--ink:#0e1330;--ink2:#1a2150;--paper:#f4f6fb;--card:#fff;--amber:#ffc857;--amber2:#ff8a3d;--indigo:#4f46e5;--text:#1d2340;--mut:#5b6384;--line:#e1e5f2;--ok:#12805c}
+*{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:"Instrument Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--text);background:var(--paper);line-height:1.55;font-size:17px}
+h1,h2,h3{font-family:"Unbounded","Instrument Sans",system-ui,sans-serif;margin:0;letter-spacing:-.01em;line-height:1.12}
+a{color:inherit}
+.wrap{max-width:1080px;margin:0 auto;padding:0 22px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:6px}
+
+/* hero */
+.hero{background:var(--ink);color:#fff;position:relative;overflow:hidden;padding-bottom:64px}
+.top{display:flex;align-items:center;justify-content:space-between;padding:20px 0}
+.brand{display:flex;align-items:center;gap:10px;font-family:"Unbounded",sans-serif;font-weight:600;font-size:18px;text-decoration:none}
+.brand svg{width:34px;height:34px}
+.toplink{color:#c4cbe8;text-decoration:none;font-weight:500;font-size:15px;padding:8px 2px;border-bottom:1px solid #ffffff33}
+.toplink:hover{color:#fff;border-color:#fff}
+.hgrid{display:grid;grid-template-columns:minmax(0,1fr);gap:44px;align-items:center;padding-top:30px;position:relative;z-index:1}
+.hero h1{font-size:clamp(34px,7.4vw,62px);font-weight:600;max-width:13ch}
+.lead{color:#c4cbe8;font-size:clamp(17px,2.2vw,20px);max-width:44ch;margin:20px 0 30px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+.dl{appearance:none;border:0;cursor:pointer;font:inherit;font-weight:700;font-size:18px;color:var(--ink);background:linear-gradient(135deg,var(--amber),var(--amber2));padding:17px 28px;border-radius:14px;display:inline-flex;gap:10px;align-items:center;box-shadow:0 16px 30px -14px rgba(255,138,61,.7);min-height:56px}
+.dl:hover{filter:brightness(1.05)}.dl:active{transform:translateY(1px)}
+.dl svg{width:22px;height:22px;flex:none}
+.alt{color:#fff;font-weight:600;text-decoration:none;border-bottom:2px solid #ffffff55;padding:6px 0}.alt:hover{border-color:var(--amber)}
+.fine{color:#9aa3cc;font-size:14px;margin:16px 0 0;min-height:1.4em}
+.fine b{color:#dfe4ff;font-weight:600}
+.path{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+
+/* ticket */
+.pass{display:flex;max-width:430px;width:100%;margin:0 auto;color:var(--ink);transform:rotate(-2.5deg);filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+.pmain{flex:1;min-width:0;background:#fff;border-radius:20px 0 0 20px;padding:22px 20px 20px 22px;position:relative}
+.pstub{width:104px;background:linear-gradient(180deg,#ffd37a,#ffb224);border-radius:0 20px 20px 0;padding:18px 12px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;text-align:center;border-left:2px dashed #0e133040;position:relative}
+.pstub i{position:absolute;left:-11px;width:20px;height:20px;border-radius:50%;background:var(--ink)}
+.pstub i:nth-child(1){top:-10px}.pstub i:nth-child(2){bottom:-10px}
+.sample{font-size:13px;color:var(--mut);margin:0 0 8px;font-weight:500}
+.pass h3{font-size:19px;line-height:1.2;margin-bottom:6px}
+.where{color:var(--mut);font-size:14px;margin:0 0 14px}
+.skills{display:flex;flex-wrap:wrap;gap:6px}
+.sk{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;background:#e7f6ef;color:var(--ok)}
+.sk.no{background:#fdeeee;color:#b3261e}
+.ring{width:74px;height:74px;position:relative}
+.ring svg{width:74px;height:74px;transform:rotate(-90deg)}
+.ring circle{fill:none;stroke-width:8}
+.ring .bg{stroke:#2a2f5a22}
+.ring .fg{stroke:var(--ink);stroke-linecap:round;stroke-dasharray:213.6;stroke-dashoffset:213.6;transition:stroke-dashoffset 1.6s cubic-bezier(.2,.8,.2,1) .4s}
+.go .ring .fg{stroke-dashoffset:12.8}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:"Unbounded",sans-serif;font-size:19px}
+.pstub small{font-size:12px;font-weight:600;line-height:1.25}
+
+/* sections */
+section{padding:72px 0}
+.sec h2{font-size:clamp(26px,4.6vw,38px);max-width:20ch;margin-bottom:12px}
+.sub{color:var(--mut);max-width:54ch;margin:0 0 36px}
+.steps{display:grid;gap:0;grid-template-columns:minmax(0,1fr);counter-reset:s;margin:0;padding:0;list-style:none}
+.steps li{position:relative;padding:0 0 30px 62px}
+.steps li:before{counter-increment:s;content:counter(s);position:absolute;left:0;top:0;width:42px;height:42px;border-radius:50%;background:var(--ink);color:var(--amber);display:grid;place-items:center;font-family:"Unbounded",sans-serif;font-weight:600}
+.steps li:after{content:"";position:absolute;left:20px;top:48px;bottom:6px;border-left:2px dashed #b9c0e0}
+.steps li:last-child:after{display:none}
+.steps b{display:block;font-size:19px;margin-bottom:2px}
+.steps span{color:var(--mut)}
+.feats{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:minmax(0,1fr);border-top:1px solid var(--line)}
+.feats li{padding:20px 0;border-bottom:1px solid var(--line)}
+.feats b{display:block;font-size:18px;margin-bottom:2px}
+.feats span{color:var(--mut)}
+.dark{background:var(--ink);color:#fff}
+.dark .sub{color:#b4bce0}
+.two{display:grid;grid-template-columns:minmax(0,1fr);gap:34px}
+.how h3{font-size:19px;margin-bottom:10px}
+.how ol{margin:0;padding-left:22px;color:#d6dbf5}.how li{margin:6px 0}
+.how p{color:#d6dbf5;margin:0 0 14px}
+.btn2{display:inline-block;background:#fff;color:var(--ink);font-weight:700;text-decoration:none;padding:12px 20px;border-radius:12px;border:0;font:inherit;font-weight:700;cursor:pointer}
+details{border-bottom:1px solid var(--line);padding:4px 0}
+details summary{cursor:pointer;font-weight:600;font-size:18px;padding:16px 28px 16px 0;list-style:none;position:relative}
+details summary::-webkit-details-marker{display:none}
+details summary:after{content:"+";position:absolute;right:4px;top:12px;font-size:26px;color:var(--indigo);font-weight:500}
+details[open] summary:after{content:"–"}
+details p{margin:0 0 18px;color:var(--mut);max-width:62ch}
+.faqs{border-top:1px solid var(--line)}
+footer{background:var(--ink);color:#b4bce0;padding:34px 0;font-size:15px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-between}
+footer a{color:#dfe4ff}
+dialog{border:0;border-radius:20px;padding:26px 24px;max-width:440px;width:calc(100% - 32px);color:var(--text);box-shadow:0 30px 80px -20px rgba(0,0,0,.6)}
+dialog::backdrop{background:rgba(14,19,48,.6)}
+dialog h3{font-size:20px;margin-bottom:12px}dialog ol{padding-left:22px;margin:0 0 18px}dialog li{margin:8px 0}
+dialog .row{display:flex;gap:10px;flex-wrap:wrap}
+.b1{background:var(--ink);color:#fff;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+.b2{background:#eef0fa;color:var(--ink);border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--ink);color:#fff;padding:12px 18px;border-radius:999px;font-size:15px;z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+#toast.on{opacity:1}
+
+@media(min-width:900px){
+  .hgrid{grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:56px;padding-top:56px}
+  .hero{padding-bottom:88px}
+  .steps{grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+  .steps li{padding:64px 0 0 0}
+  .steps li:after{left:56px;right:-20px;top:20px;bottom:auto;border-left:0;border-top:2px dashed #b9c0e0;height:0}
+  .steps li:last-child:after{display:none}
+  .feats{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:56px}
+  .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ring .fg{stroke-dashoffset:12.8}}
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <svg class="path" viewBox="0 0 900 520" preserveAspectRatio="none" aria-hidden="true"><path d="M-20,470 C180,250 420,520 640,300 S880,170 940,200" fill="none" stroke="rgba(255,200,87,.35)" stroke-width="1.5" stroke-dasharray="3 9"/></svg>
+  <div class="wrap">
+    <div class="top">
+      <a class="brand" href="./" aria-label="MatchPoint home">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFC857"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M7 17.5 25 8l-5.5 17-3.6-6.2z" fill="#1a1100"/><path d="m15.9 18.8 9.1-10.8" stroke="#ffe7b0" stroke-width="1.2"/></svg>
+        MatchPoint
+      </a>
+      <a class="toplink" href="app.html">Open web app</a>
+    </div>
+
+    <div class="hgrid">
+      <div>
+        <h1>Your next role is already boarding.</h1>
+        <p class="lead">Drop your CV. MatchPoint reads your real skills, checks live openings, hides the scams, and shows you the ones you can actually apply to.</p>
+        <div class="cta">
+          <button class="dl" id="install" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
+            <span id="installLabel">Download app</span>
+          </button>
+          <a class="alt" href="app.html">Use it in your browser</a>
+        </div>
+        <p class="fine" id="note">Free. No sign-up. Under 1 MB, works offline once installed.</p>
+      </div>
+
+      <div class="pass" id="pass" aria-label="Example of a match ticket">
+        <div class="pmain">
+          <p class="sample">Example match</p>
+          <h3>Python Developer Intern</h3>
+          <p class="where">Remote, India ok · posted 2 days ago</p>
+          <div class="skills"><span class="sk">Python</span><span class="sk">SQL</span><span class="sk">FastAPI</span><span class="sk no">Docker missing</span></div>
+        </div>
+        <div class="pstub"><i></i><i></i>
+          <div class="ring"><svg viewBox="0 0 80 80"><circle class="bg" cx="40" cy="40" r="34"/><circle class="fg" cx="40" cy="40" r="34"/></svg><b>94</b></div>
+          <small>Email listed<br>Scam check: clean</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="sec" id="how">
+  <div class="wrap">
+    <h2>From CV to applied in three steps</h2>
+    <p class="sub">No account, no forms to fill. Your CV stays in your browser.</p>
+    <ol class="steps">
+      <li><b>Add your CV</b><span>Upload a PDF or DOCX, or paste the text. MatchPoint lists the skills that really appear in it. Nothing is invented.</span></li>
+      <li><b>See what fits</b><span>Live openings are scored against your skills, level and location. Scams and jobs you are not eligible for are hidden.</span></li>
+      <li><b>Apply and track</b><span>Open the posting, or email the recruiter from your own Gmail. Every application is tracked, with follow-ups when nobody replies.</span></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec" style="padding-top:8px">
+  <div class="wrap">
+    <h2>What is inside</h2>
+    <p class="sub">Built for freshers and interns who are tired of scrolling past jobs they cannot get.</p>
+    <ul class="feats">
+      <li><b>Ask in your own words</b><span>Type “remote data science internships” or “anything in Bangalore”. It searches real postings only, and tells you plainly when nothing matches.</span></li>
+      <li><b>Scam Shield</b><span>Flags fee demands, fake offers and “earn from home” traps. High-risk posts are hidden by default.</span></li>
+      <li><b>Eligibility guards</b><span>Hides roles that need years of experience, another graduation batch, or US-only work authorisation.</span></li>
+      <li><b>Job Lab for every opening</b><span>See which skills you match and which you miss, a tailored note for your email, interview questions and safety checks.</span></li>
+      <li><b>Hidden jobs</b><span>Hiring posts written by founders and managers, often with a direct email address, that never reach the big job boards.</span></li>
+      <li><b>One-click email, with limits</b><span>Optional. Sends from your own Gmail, at most 10 a day, and detects replies and bounces.</span></li>
+      <li><b>Application tracker</b><span>Saved, applied, replied, interview, offer. Export everything to a CSV file.</span></li>
+      <li><b>Works offline</b><span>Install it once and your profile, saved jobs and last results open even without internet.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="sec dark" id="install-help">
+  <div class="wrap two how">
+    <div>
+      <h2 style="color:#fff">Install it on your phone or computer</h2>
+      <p class="sub" style="margin-top:12px">It is a web app, so there is no Play Store or App Store step and nothing to update by hand.</p>
+      <button class="btn2" id="install2" type="button">Download app</button>
+    </div>
+    <div>
+      <h3>Android and computers</h3>
+      <p>Use Chrome or Edge and press <b>Download app</b>. Then confirm Install in the box that appears.</p>
+      <h3 style="margin-top:22px">iPhone and iPad</h3>
+      <ol>
+        <li>Open this page in <b>Safari</b>.</li>
+        <li>Tap the <b>Share</b> button.</li>
+        <li>Choose <b>Add to Home Screen</b>.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <h2>Questions</h2>
+    <div class="faqs" style="margin-top:28px">
+      <details><summary>Is it really free?</summary><p>Yes. There is no sign-up and no payment.</p></details>
+      <details><summary>Where does my CV go?</summary><p>It is read inside your own browser and stored on your device. MatchPoint has no server that receives it. The <a href="privacy.html">privacy page</a> lists every outside service the app talks to.</p></details>
+      <details><summary>Where do the jobs come from?</summary><p>Public job feeds and the career pages of companies that publish them, such as Remotive, RemoteOK, Jobicy, We Work Remotely, Hacker News hiring threads, and company boards on Greenhouse, Lever and Ashby. Many are remote or global, so the number of India-only openings depends on the day. LinkedIn, Naukri and Internshala are not included.</p></details>
+      <details><summary>Why does Google show an “unverified app” screen for Gmail?</summary><p>Sending email from your Gmail is optional. Google is still reviewing the app for this permission, so it may warn you before you connect. Everything else works without connecting Gmail.</p></details>
+      <details><summary>Can it apply for me automatically?</summary><p>For postings that publish an email address, Autopilot can send your application from your own Gmail while the app is open, up to 10 a day. For job portals that need a login, it opens the posting and prepares your note, and you submit it yourself.</p></details>
+      <details><summary>Will it guarantee a reply?</summary><p>No. MatchPoint shows you better-fitting openings and removes the bad ones. Replies depend on the employer.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>MatchPoint · built by Aditya Gupta</span>
+    <span><a href="app.html">Open web app</a> · <a href="privacy.html">Privacy</a></span>
+  </div>
+</footer>
+
+<dialog id="dlg"><h3 id="dlgT"></h3><div id="dlgB"></div><div class="row"><button class="b2" type="button" id="dlgX">Close</button></div></dialog>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+  var $=function(s){return document.querySelector(s)};
+  var ua=navigator.userAgent,dp=null;
+  var iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
+  var inApp=/FBAN|FBAV|Instagram|Line\/|MicroMessenger|LinkedInApp|Snapchat|Twitter|; wv\)/i.test(ua);
+  var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
+  var btns=[$("#install"),$("#install2")],label=$("#installLabel"),note=$("#note");
+  function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2600)}
+  function setLabel(t){label.textContent=t;$("#install2").textContent=t}
+  function dialog(title,html){$("#dlgT").textContent=title;$("#dlgB").innerHTML=html;var d=$("#dlg");if(d.showModal)d.showModal();else d.setAttribute("open","")}
+  $("#dlgX").onclick=function(){var d=$("#dlg");d.close?d.close():d.removeAttribute("open")};
+  function copyLink(){var u=location.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast("Link copied. Paste it in Chrome.")},function(){toast(u)})}else toast(u)}
+
+  window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;setLabel("Download app");note.innerHTML="Free. No sign-up. <b>Ready to install.</b>"});
+  window.addEventListener("appinstalled",function(){dp=null;setLabel("Open app");note.textContent="Installed. You can find MatchPoint on your home screen or app list.";toast("MatchPoint installed")});
+
+  if(standalone){setLabel("Open app");note.textContent="You are already using the installed app."}
+  else if(inApp){note.innerHTML="This looks like an in-app browser. <b>Open this page in Chrome</b> (or Safari on iPhone) to install."}
+
+  function onClick(){
+    if(standalone){location.href="app.html";return}
+    if(dp){dp.prompt();dp.userChoice.then(function(c){if(c&&c.outcome==="accepted")toast("Installing…");dp=null}).catch(function(){});return}
+    if(iOS){dialog("Add MatchPoint to your iPhone","<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>");return}
+    if(inApp){dialog("Open in Chrome first","<p>Apps like Instagram or WhatsApp open links in a small browser that cannot install apps.</p><div class='row'><button class='b1' type='button' id='cp'>Copy link</button><a class='b2' style='text-decoration:none' href='app.html'>Use in this browser</a></div>");var c=$("#cp");if(c)c.onclick=copyLink;return}
+    dialog("Install MatchPoint","<ol><li>In <b>Chrome</b> or <b>Edge</b>, open the browser menu and choose <b>Install MatchPoint</b> (or click the install icon in the address bar).</li><li>In Safari on a Mac, use <b>File &gt; Add to Dock</b>.</li></ol><p>Your browser did not offer a one-tap install here. You can also use the app right now:</p><a class='b1' href='app.html'>Open web app</a>")
+  }
+  btns.forEach(function(b){b.addEventListener("click",onClick)});
+
+  if("serviceWorker" in navigator&&/^https?:$/.test(location.protocol)){window.addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}
+  requestAnimationFrame(function(){setTimeout(function(){$("#pass").classList.add("go")},60)});
+})();
+</script>
+</body>
+</html>
