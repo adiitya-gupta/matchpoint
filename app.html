@@ -436,7 +436,7 @@ h2{font-size:19px}
 @media(max-width:700px){
 #more{display:grid!important;place-items:center;width:42px;height:42px;padding:0!important;font-size:20px;border-radius:13px;line-height:1}
 .msum,#diag,.mdisc,.deckwrap>.mut,.deckwrap .mut.sm{display:none!important}
-.modes [data-md=orbit]{display:none}.modes{grid-template-columns:repeat(2,1fr)!important}
+.modes{grid-template-columns:repeat(3,1fr)!important}.modes button{padding:8px 2px!important;font-size:12.5px!important}
 nav{background:rgba(255,255,255,.92)!important;color-scheme:light}
 /* tools sheet */
 .tC>.via+.row+.row{display:none!important}
@@ -455,7 +455,8 @@ nav{background:rgba(255,255,255,.92)!important;color-scheme:light}
 .dstub{height:64px!important}
 .deckbtns #dml,.deckbtns #dlab{display:none}
 .deckbtns{gap:22px;margin-top:4px}.rb{width:58px;height:58px}.rb.y{width:70px;height:70px}
-.main,main{padding-top:2px}body:has(.tC.tools) nav{display:none}body:has(.tC.tools) header{z-index:1}.dcard::before{display:none!important}
+.main,main{padding-top:2px}@media(max-width:700px){.orbit.card{background:radial-gradient(500px 280px at 50% 40%,#1b2560,#0a0f24)!important;color:#eef1ff!important;box-shadow:0 20px 40px -22px rgba(10,15,36,.7)!important}.orbit .legend,.orbit .mut{color:#c4cbe8!important}}
+body:has(.tC.tools) nav{display:none}body:has(.tC.tools) header{z-index:1}.dcard::before{display:none!important}
 header{padding-top:env(safe-area-inset-top)}
 .tC{margin-bottom:6px}
 }
