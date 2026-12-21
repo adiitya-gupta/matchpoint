@@ -449,7 +449,7 @@ nav{background:rgba(255,255,255,.92)!important;color-scheme:light}
 /* swipe card, calmer */
 .deck{height:min(360px,calc(100svh - 330px))!important;min-height:300px!important}
 .dcard .dd{display:none!important}
-.dcard .dhead .mono{font:600 12px "Instrument Sans",system-ui,sans-serif!important;color:#9aa1bd}
+.dcard .stamp{top:46px!important;font-size:22px!important}.dcard .dhead .mono{font:600 12px "Instrument Sans",system-ui,sans-serif!important;color:#9aa1bd}
 .dcard .fields>div:nth-child(4){display:none}.dcard .fields{grid-template-columns:repeat(3,1fr)!important}
 .dchips{max-height:none}.dchips .chip:nth-child(n+5){display:none}
 .dstub{height:64px!important}
@@ -459,6 +459,17 @@ nav{background:rgba(255,255,255,.92)!important;color-scheme:light}
 header{padding-top:env(safe-area-inset-top)}
 .tC{margin-bottom:6px}
 }
+
+/* ===== swipe motion ===== */
+.dcard{--glow:rgba(0,0,0,0);will-change:transform}
+.dcard:not([data-top]){transform:translateY(calc((var(--i) - var(--p,0))*12px)) scale(calc(1 - (var(--i) - var(--p,0))*.045))!important;transition:transform .3s cubic-bezier(.2,.8,.3,1)!important}
+.dcard[data-top]{box-shadow:0 24px 40px -22px rgba(30,41,90,.4),0 0 0 3px var(--glow)!important}
+.dcard.drag{transition:none!important}
+.dcard[style*="--i:2"]:not([data-top]){animation:dpop .3s .05s both}
+@keyframes dpop{from{opacity:0}}
+.stamp{transition:opacity .08s,transform .08s}
+.deckbtns .rb{transition:transform .15s cubic-bezier(.3,1.6,.5,1)}.deckbtns .rb:active{transform:scale(.86)}
+@media(prefers-reduced-motion:reduce){.dcard{transition:none!important}.dcard[style*="--i:2"]{animation:none}}
 </style>
 </head>
 <body>
@@ -1149,21 +1160,40 @@ function drawDeck(L){
   <div class="mut sm center">${q.length} left in deck · drag the card or use ← ↑ → keys</div></div>`;
   const top=$("[data-top]",L);if(!top)return;countUp($("b[data-count]",top));
   const id=top.dataset.id,x=S.all.find(y=>y.j.id===id);
-  let sx=0,sy=0,dx=0,dy=0,on=false;const st=n=>$(".s-"+n,top);
-  const paint=()=>{top.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/14}deg)`;st("apply").style.opacity=Math.min(1,Math.max(0,dx/110));st("skip").style.opacity=Math.min(1,Math.max(0,-dx/110));st("save").style.opacity=Math.min(1,Math.max(0,-dy/110))};
-  let moved=0;top.onpointerdown=e=>{if(e.target.closest("a,button"))return;moved=0;on=true;sx=e.clientX;sy=e.clientY;top.classList.add("drag");top.setPointerCapture(e.pointerId)};
-  top.onpointermove=e=>{if(!on)return;moved=Math.max(moved,Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy));dx=e.clientX-sx;dy=Math.min(0,e.clientY-sy)*1+Math.max(0,(e.clientY-sy)*.2);paint()};
-  top.onpointerup=top.onpointercancel=()=>{if(!on)return;on=false;top.classList.remove("drag");if(moved<6&&dx===0&&dy===0){labModal(x);return}if(dx>110)swipe("right",x,top);else if(dx<-110)swipe("left",x,top);else if(dy<-110)swipe("up",x,top);else{dx=dy=0;top.style.transform="";["apply","skip","save"].forEach(n=>st(n).style.opacity=0)}};
+  let sx=0,sy=0,dx=0,dy=0,on=false,moved=0,raf=0,hit=0,hist=[];const st=n=>$(".s-"+n,top),deckEl=$("#deck",L);
+  const GL={right:"34,197,94",left:"239,68,68",up:"59,130,246"};
+  const paint=()=>{raf=0;const ax=Math.abs(dx),pr=Math.min(1,Math.max(ax,-dy)/120);
+    top.style.transform=`translate3d(${dx}px,${dy}px,0) rotate(${dx/16}deg)`;
+    const horiz=ax>=-dy,a=horiz?Math.min(1,Math.max(0,dx/90)):0,k=horiz?Math.min(1,Math.max(0,-dx/90)):0,u=horiz?0:Math.min(1,Math.max(0,-dy/90));
+    [["apply",a],["skip",k],["save",u]].forEach(([n,v])=>{const e=st(n);e.style.opacity=v;e.style.transform=e.dataset.r+" scale("+(.7+.4*v)+")"});
+    const dir=ax>=-dy?(dx>0?"right":"left"):"up";top.style.setProperty("--glow",`rgba(${GL[dir]},${(pr*.9).toFixed(2)})`);
+    deckEl.style.setProperty("--p",pr.toFixed(3));
+    const over=(ax>110||-dy>110);if(over&&!hit){hit=1;if(navigator.vibrate)navigator.vibrate(8)}else if(!over)hit=0};
+  ["apply","skip","save"].forEach(n=>{const e=st(n);e.dataset.r=getComputedStyle(e).transform==="none"?"":getComputedStyle(e).transform});
+  top.onpointerdown=e=>{if(e.target.closest("a,button"))return;moved=0;on=true;hist=[];sx=e.clientX;sy=e.clientY;top.classList.add("drag");top.setPointerCapture(e.pointerId)};
+  top.onpointermove=e=>{if(!on)return;moved=Math.max(moved,Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy));dx=e.clientX-sx;dy=Math.min(0,e.clientY-sy)+Math.max(0,(e.clientY-sy)*.2);const t=performance.now();hist.push([t,dx,dy]);while(hist.length>1&&t-hist[0][0]>120)hist.shift();if(!raf)raf=requestAnimationFrame(paint)};
+  top.onpointerup=top.onpointercancel=()=>{if(!on)return;on=false;top.classList.remove("drag");cancelAnimationFrame(raf);raf=0;
+    if(moved<6&&dx===0&&dy===0){labModal(x);return}
+    let vx=0,vy=0;if(hist.length>1){const f=hist[0],l=hist[hist.length-1],dt=Math.max(1,l[0]-f[0]);vx=(l[1]-f[1])/dt;vy=(l[2]-f[2])/dt}
+    const fl=Math.abs(vx)>.55||vy<-.55;
+    if(dx>110||(fl&&vx>.55&&dx>30))swipe("right",x,top,{dx,dy,vx});else if(dx<-110||(fl&&vx<-.55&&dx<-30))swipe("left",x,top,{dx,dy,vx});else if(dy<-110||(vy<-.55&&dy<-30))swipe("up",x,top,{dx,dy,vx});
+    else{dx=dy=0;top.style.transition="transform .5s cubic-bezier(.2,1.5,.4,1),box-shadow .3s";top.style.transform="";top.style.removeProperty("--glow");deckEl.style.setProperty("--p","0");["apply","skip","save"].forEach(n=>{const e=st(n);e.style.opacity=0;e.style.transform=e.dataset.r});setTimeout(()=>{top.style.transition=""},520)}};
   $("#dn").onclick=()=>swipe("left",x,top);$("#dy").onclick=()=>swipe("right",x,top);$("#dsv").onclick=()=>swipe("up",x,top);$("#dml").onclick=()=>mailModal(x);$("#dlab").onclick=()=>labModal(x);
 }
-function swipe(dir,x,el){S.interacted=true;
-  if(!x||el.dataset.gone)return;el.dataset.gone=1;const j=x.j;
-  el.style.transition="transform .38s ease-in,opacity .38s";el.style.transform=dir==="right"?"translate(140vw,-40px) rotate(30deg)":dir==="left"?"translate(-140vw,-40px) rotate(-30deg)":"translate(0,-130vh) rotate(6deg)";el.style.opacity=0;
+function swipe(dir,x,el,from){S.interacted=true;
+  if(!x||el.dataset.gone)return;el.dataset.gone=1;const j=x.j;from=from||{dx:0,dy:0,vx:0};
+  const deckEl=el.parentElement,W=window.innerWidth;if(navigator.vibrate)navigator.vibrate(12);
+  const nm={right:"apply",left:"skip",up:"save"}[dir],stp=el.querySelector(".s-"+nm);if(stp){stp.style.opacity=1;stp.style.transform=(stp.dataset.r||"")+" scale(1.1)"}
+  const tx=dir==="right"?W*1.3:dir==="left"?-W*1.3:from.dx*1.2,ty=dir==="up"?-innerHeight*.9:Math.min(0,from.dy)-60,rot=dir==="right"?24:dir==="left"?-24:from.dx/16;
+  const dur=Math.max(240,Math.min(420,420-Math.abs(from.vx)*150));
+  el.style.setProperty("--glow",`rgba(${{right:"34,197,94",left:"239,68,68",up:"59,130,246"}[dir]},.9)`);
+  el.style.transition=`transform ${dur}ms cubic-bezier(.3,.6,.3,1),opacity ${dur}ms ease-in`;
+  requestAnimationFrame(()=>{el.style.transform=`translate3d(${tx}px,${ty}px,0) rotate(${rot}deg)`;el.style.opacity=0;deckEl.style.setProperty("--p","1")});
   if(dir==="right"){if(j.emails.length){setTimeout(()=>mailModal(x),250);toast("Review and send your email")}else{openApply(j.url);track(j,"applied");confetti();toast("Applied ✓ (link opened). Logged in Tracker.")}}
   else if(dir==="up"){if(!S.track[j.id])track(j,"saved");toast("Saved ★")}
   else{S.skip[j.id]=1;LS.set("mp_skip",S.skip)}
   S.seen.add(j.id);$("#nTrack").textContent=Object.keys(S.track).length;
-  setTimeout(()=>{const q=$("#quest");if(q)q.innerHTML=questHTML();drawList()},330);
+  setTimeout(()=>{const q=$("#quest");if(q)q.innerHTML=questHTML();drawList()},Math.max(240,Math.min(420,420-Math.abs(from.vx)*150))-20);
 }
 document.addEventListener("keydown",e=>{if(S.mode!=="deck"||$("#v-matches").classList.contains("hide")||!$("#modal").classList.contains("hide")||/INPUT|TEXTAREA|SELECT/.test(e.target.tagName))return;const t=$("[data-top]");if(!t)return;const x=S.all.find(y=>y.j.id===t.dataset.id);if(e.key==="ArrowRight")swipe("right",x,t);else if(e.key==="ArrowLeft")swipe("left",x,t);else if(e.key==="ArrowUp"){e.preventDefault();swipe("up",x,t)}});
 function jobModal(x){$("#modalBody").innerHTML=listCard(x)+'<div class="row" style="margin-top:8px"><button class="b g" id="m_x">Close</button></div>';$("#modal").classList.remove("hide");$("#m_x").onclick=closeModal}
