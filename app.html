@@ -913,6 +913,7 @@ function emailDraft(x){
   const body=`Hello ${x.first||(j.company+" team")},\n\n${edu} I'd like to apply for the ${j.title} role${j.type==="internship"?"":" (open to an internship or trainee track if that suits you better)"}.\n\n${top.length?`Skills from my CV that match this role: ${top.join(", ")}.\n`:""}${hl.length?`\nA few things I've done:\n${hl.map(h=>"- "+h).join("\n")}\n`:""}\nMy CV is attached. I'm happy to do a short task or call.\n\n${P.github?"GitHub: https://"+P.github.replace(/^https?:\/\//,"")+"\n":""}${P.linkedin?"LinkedIn: https://"+P.linkedin.replace(/^https?:\/\//,"")+"\n":""}\nThank you,\n${P.name}\n${P.phone}${P.phone&&P.email?" | ":""}${P.email}`;
   return{subject:`${j.title} application – ${P.name||""}`.trim(),body,to:j.emails[0]||""};
 }
+const MOBILE=/Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(matchMedia("(pointer:coarse)").matches&&innerWidth<820);
 async function mailModal(x){
   const d=emailDraft(x),opts=await cvOptions();const has=x.j.emails.length>0;
   $("#modalBody").innerHTML=`<h2>Email application</h2><p class="sm mut">${sentToday()}/${DAILY_MAX} emails sent today.</p><p class="mut sm" id="m_note">${has?"Recipient: address published in the posting.":"Finding a real recruiter / HR email for "+esc(x.j.company)+"…"}</p>
@@ -922,7 +923,7 @@ async function mailModal(x){
   <label class="f" style="margin-top:8px">Attach CV<select id="m_cv">${opts}</select></label>
   <p class="mut sm">Only facts from your profile are used. Remove anything that is not true for you.</p>
   <div id="m_msg" class="sm" style="margin-bottom:8px"></div>
-  <div class="row"><button class="b" id="m_send">Send from my Gmail ✉</button><button class="b s" id="m_open">Open in Gmail (attach yourself)</button><button class="b g" id="m_cp">Copy</button><button class="b g" id="m_x">Close</button></div>`;
+  <div class="row"><button class="b" id="m_send">Send from my Gmail ✉</button><button class="b s" id="m_open">${MOBILE?"Open in my mail app":"Open in Gmail"} (attach CV yourself)</button><button class="b g" id="m_cp">Copy</button><button class="b g" id="m_x">Close</button></div>`;
   $("#modal").classList.remove("hide");
   if(!has){(async()=>{const n=$("#m_note"),snd=$("#m_send");snd.disabled=true;
     try{const r=await FIND.find(x.j.company);if(r){x.first=r.first;$("#m_to").value=r.email;n.textContent="Recruiter email found automatically"+(r.position?" ("+r.position+")":"")+", confidence "+r.confidence+"%.";const nb=emailDraft(x);$("#m_bd").value=nb.body;snd.disabled=false}else{n.textContent="No reliable public recruiter email found for this company. Use the Apply button for this one."}}
@@ -930,7 +931,10 @@ async function mailModal(x){
   const g=()=>[$("#m_to").value.trim(),$("#m_su").value,$("#m_bd").value];const msg=(t,bad)=>{const e=$("#m_msg");e.style.color=bad?"var(--bad)":"var(--ok)";e.textContent=t};
   $("#m_send").onclick=async()=>{const[t,su,bd]=g();if(!EMAIL_RE.test(t))return msg("Enter a valid recipient address first.",1);const cvName=$("#m_cv").value;if(!cvName)return msg("Pick a CV to attach. Add one in Profile → CV files.",1);
     const b=$("#m_send");b.disabled=true;msg("Sending…");try{await GM.send({to:t,subject:su,body:bd,cvName});LS.set("mp_lastcv",cvName);track(x.j,"applied");markSent(x.j.id,t,su);saveT();msg("Sent to "+t+(cvName?" with "+cvName:"")+". Added to Tracker.")}catch(e){msg("Not sent: "+(e.message||e),1)}b.disabled=false};
-  $("#m_open").onclick=()=>{const[t,su,bd]=g();window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(t)+"&su="+encodeURIComponent(su)+"&body="+encodeURIComponent(bd),"_blank","noopener")};
+  $("#m_open").onclick=()=>{const[t,su,bd]=g();if(!EMAIL_RE.test(t))return msg("Enter a valid recipient address first.",1);
+    if(MOBILE){let b=bd,cut=false;const mk=()=>"mailto:"+encodeURIComponent(t)+"?subject="+encodeURIComponent(su)+"&body="+encodeURIComponent(b);while(mk().length>1900){b=b.slice(0,Math.floor(b.length*.85));cut=true}
+      if(cut){copy(bd);msg("Message was long. Full text is copied: paste it in the mail if it looks cut.")}const a=document.createElement("a");a.href=mk();document.body.appendChild(a);a.click();a.remove()}
+    else window.open("https://mail.google.com/mail/?view=cm&fs=1&to="+encodeURIComponent(t)+"&su="+encodeURIComponent(su)+"&body="+encodeURIComponent(bd),"_blank","noopener")};
   $("#m_cp").onclick=()=>copy(g().join("\n\n"));$("#m_x").onclick=closeModal;
 }
 /* bulk: only jobs whose own posting publishes an email */
