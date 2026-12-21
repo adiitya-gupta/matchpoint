@@ -242,7 +242,7 @@ dialog .row{display:flex;gap:10px;flex-wrap:wrap}
   var iOS=/iPad|iPhone|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
   var inApp=/FBAN|FBAV|Instagram|Line\/|MicroMessenger|LinkedInApp|Snapchat|Twitter|; wv\)/i.test(ua);
   var standalone=(window.matchMedia&&matchMedia("(display-mode: standalone)").matches)||navigator.standalone===true;
-  var btns=[$("#install"),$("#install2")],label=$("#installLabel"),note=$("#note");
+  var installed=false,btns=[$("#install"),$("#install2")],label=$("#installLabel"),note=$("#note");
   function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");setTimeout(function(){e.classList.remove("on")},2600)}
   function setLabel(t){label.textContent=t;$("#install2").textContent=t}
   function dialog(title,html){$("#dlgT").textContent=title;$("#dlgB").innerHTML=html;var d=$("#dlg");if(d.showModal)d.showModal();else d.setAttribute("open","")}
@@ -250,13 +250,14 @@ dialog .row{display:flex;gap:10px;flex-wrap:wrap}
   function copyLink(){var u=location.href;if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(u).then(function(){toast("Link copied. Paste it in Chrome.")},function(){toast(u)})}else toast(u)}
 
   window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();dp=e;setLabel("Download app");note.innerHTML="Free. No sign-up. <b>Ready to install.</b>"});
-  window.addEventListener("appinstalled",function(){dp=null;setLabel("Open app");note.textContent="Installed. You can find MatchPoint on your home screen or app list.";toast("MatchPoint installed")});
+  window.addEventListener("appinstalled",function(){dp=null;installed=true;note.textContent="Installed. You can find MatchPoint on your home screen or app list.";toast("MatchPoint installed")});
 
-  if(standalone){setLabel("Open app");note.textContent="You are already using the installed app."}
+  if(standalone){note.textContent="You are already using the installed app."}
+  if(navigator.getInstalledRelatedApps){navigator.getInstalledRelatedApps().then(function(a){if(a&&a.length){installed=true;if(!dp)note.innerHTML="Already installed on this device. <b>Tap to open it.</b>"}}).catch(function(){})}
   else if(inApp){note.innerHTML="This looks like an in-app browser. <b>Open this page in Chrome</b> (or Safari on iPhone) to install."}
 
   function onClick(){
-    if(standalone){location.href="app.html";return}
+    if(standalone||(installed&&!dp)){location.href="app.html";return}
     if(dp){dp.prompt();dp.userChoice.then(function(c){if(c&&c.outcome==="accepted")toast("Installing…");dp=null}).catch(function(){});return}
     if(iOS){dialog("Add MatchPoint to your iPhone","<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>");return}
     if(inApp){dialog("Open in Chrome first","<p>Apps like Instagram or WhatsApp open links in a small browser that cannot install apps.</p><div class='row'><button class='b1' type='button' id='cp'>Copy link</button><a class='b2' style='text-decoration:none' href='app.html'>Use in this browser</a></div>");var c=$("#cp");if(c)c.onclick=copyLink;return}
