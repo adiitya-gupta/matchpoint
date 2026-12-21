@@ -286,7 +286,7 @@ header{position:sticky;top:0;backdrop-filter:none!important;-webkit-backdrop-fil
 .bar{padding:9px 14px;flex-wrap:nowrap;justify-content:space-between}
 .brand{font-size:19px}.brand .mark{width:28px;height:28px}
 #inst{padding:7px 12px;font-size:13px}
-nav{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;width:100%;z-index:60;display:grid;grid-template-columns:repeat(5,1fr);gap:0;overflow:visible;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(18px) saturate(1.5);border-top:1px solid rgba(15,23,42,.08);box-shadow:0 -10px 30px -18px rgba(30,41,90,.35)}
+nav{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;width:100%;z-index:60;display:grid;grid-template-columns:repeat(4,1fr);gap:0;overflow:visible;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(18px) saturate(1.5);border-top:1px solid rgba(15,23,42,.08);box-shadow:0 -10px 30px -18px rgba(30,41,90,.35)}
 nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 0 5px;border:0!important;border-radius:14px;background:none!important;box-shadow:none!important;font:600 11px/1.1 "Instrument Sans",system-ui,sans-serif;color:#7a82a0;white-space:normal;transform:none!important;min-width:0}
 nav svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 nav button.on{color:#4f46e5!important;background:none!important}
@@ -361,7 +361,7 @@ header{background:rgba(244,245,251,.92)!important;border:0!important;box-shadow:
 #inst{margin-left:auto}
 main{padding:6px 16px 20px}
 /* floating tab bar */
-nav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;padding:6px!important;border-radius:26px;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 14px 40px -10px rgba(30,41,90,.35),0 2px 6px rgba(30,41,90,.08)!important;grid-template-columns:repeat(5,auto)!important;grid-auto-flow:column;justify-content:space-between;gap:2px!important}
+nav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;padding:6px!important;border-radius:26px;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 14px 40px -10px rgba(30,41,90,.35),0 2px 6px rgba(30,41,90,.08)!important;grid-template-columns:repeat(4,auto)!important;grid-auto-flow:column;justify-content:space-between;gap:2px!important}
 nav button{flex-direction:row!important;gap:7px!important;padding:11px 13px!important;border-radius:20px!important;font:700 13px/1 "Instrument Sans",system-ui,sans-serif!important;color:#8b93b0!important;min-width:0;transition:background .25s,color .25s,padding .25s}
 nav button span{display:none}
 nav button.on{background:linear-gradient(135deg,var(--ind),var(--ind2))!important;color:#fff!important;box-shadow:0 8px 18px -6px rgba(79,70,229,.7)!important}
@@ -479,18 +479,80 @@ header{padding-top:env(safe-area-inset-top)}
 .empty{text-align:center;padding:26px 16px 22px}.empty h3{margin:8px 0 4px;font-size:18px}.empty p{margin:0;color:var(--mut);font-size:14px}
 @media(prefers-reduced-motion:reduce){.pip,.pip .pe{animation:none}}
 .empty .hand{background:none!important;text-transform:none!important;letter-spacing:0!important;font:700 18px "Instrument Sans",system-ui,sans-serif!important;padding:0!important;color:var(--ink)!important;margin-top:6px}
+
+/* ===== onboarding ===== */
+#onb{position:fixed;inset:0;z-index:200;background:#f4f5fb;display:flex;flex-direction:column;animation:onbin .3s both;color:#0f1430;font-family:"Instrument Sans",system-ui,sans-serif}
+#onb.out{opacity:0;transform:translateY(12px);transition:.3s}@keyframes onbin{from{opacity:0;transform:translateY(14px)}}
+body.onbing{overflow:hidden}
+.otop{display:flex;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 16px 6px}
+.odots{flex:1;display:flex;gap:6px}.odots i{flex:1;height:5px;border-radius:5px;background:#dfe2f1;transition:background .3s}.odots i.on{background:linear-gradient(90deg,#4f46e5,#7c3aed)}
+.oback,.oskip{width:36px;height:36px;border-radius:12px;border:0;background:#fff;box-shadow:0 2px 8px rgba(30,41,90,.08);font-size:20px;color:#4b5280;cursor:pointer;line-height:1}.oback{font-size:26px;padding-bottom:3px}
+.obody{flex:1;overflow:auto;padding:18px 22px 10px;max-width:560px;width:100%;margin:0 auto}
+.obody h1{font:700 30px/1.08 "Unbounded",system-ui,sans-serif;letter-spacing:-.03em;margin:14px 0 10px}.obody h2{font:700 26px/1.12 "Unbounded",system-ui,sans-serif;letter-spacing:-.03em;margin:14px 0 6px}.obody h3{font-size:16px;margin:22px 0 10px}
+.obody p,.osub{color:#6b7394;font-size:15px;line-height:1.5;margin:0 0 16px}
+.ocenter{text-align:center;padding-top:6vh}.ocenter .pip{margin-bottom:6px}
+.ochips{display:flex;flex-wrap:wrap;gap:9px}.ochips.sm .och{font-size:13px;padding:7px 11px}
+.och{border:1.5px solid #e1e4f2;background:#fff;color:#2b3157;border-radius:99px;padding:11px 15px;font:650 14.5px "Instrument Sans",system-ui,sans-serif;cursor:pointer;transition:.15s}
+.och.on{background:#4f46e5;border-color:#4f46e5;color:#fff;box-shadow:0 8px 16px -8px #4f46e5}.och.static{cursor:default;background:#eef0ff;border-color:#eef0ff;color:#4338ca}
+.ocards{display:grid;gap:10px}.ocard{text-align:left;border:1.5px solid #e1e4f2;background:#fff;border-radius:18px;padding:14px 16px;cursor:pointer;display:grid;gap:2px;font-family:inherit;color:inherit;transition:.15s}.ocard b{font-size:16px}.ocard span{font-size:13px;color:#6b7394}.ocard.on{border-color:#4f46e5;background:#f1f0ff;box-shadow:0 0 0 3px rgba(79,70,229,.15)}
+.oin{display:block;margin-top:18px;font-size:13px;font-weight:650;color:#6b7394}.oin input{width:100%;margin-top:6px;padding:14px;border:1.5px solid #e1e4f2;border-radius:14px;font-size:16px;background:#fff;color:#0f1430}
+.odrop,.ochange{position:relative;display:grid;place-items:center;gap:3px;text-align:center;border:2px dashed #b9b5f5;background:#f4f4ff;border-radius:22px;padding:34px 16px;cursor:pointer}.ochange{padding:12px;margin-top:14px;font-weight:650;color:#4f46e5;border-style:solid;border-width:1.5px;border-color:#dcdcf7;background:#fff;border-radius:14px}
+.odrop input,.ochange input{position:absolute;inset:0;opacity:0;width:100%;height:100%;cursor:pointer}
+.oup{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:#4f46e5;color:#fff;font-size:24px;box-shadow:0 12px 24px -10px #4f46e5;margin-bottom:6px}.odrop small{color:#8b93b0}
+.opaste{margin-top:14px}.opaste summary{cursor:pointer;color:#6b7394;font-size:14px}.opaste textarea{width:100%;min-height:120px;margin:10px 0;padding:12px;border:1.5px solid #e1e4f2;border-radius:14px;font:14px system-ui;background:#fff}
+.obot{padding:10px 22px max(18px,env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto;display:grid;gap:8px}
+.octa{border:0;border-radius:18px;padding:17px;font:700 17px "Instrument Sans",system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 16px 28px -12px rgba(79,70,229,.8);cursor:pointer}.octa:active{transform:scale(.98)}
+.olink{border:0;background:none;color:#6b7394;font:600 14px "Instrument Sans",system-ui,sans-serif;padding:8px;cursor:pointer;text-decoration:underline}
+@media(min-width:700px){#onb{align-items:center;justify-content:center}#onb>*{max-width:560px;width:100%}.obody{flex:0 1 auto;max-height:70vh}}
+
+/* ===== v26 finishing ===== */
+.dtop2,.dmeta,.dfit,.swhelp{display:none}
+#swtip{position:fixed;inset:0;z-index:150;background:rgba(15,20,48,.62);backdrop-filter:blur(6px);display:grid;place-items:end center;animation:onbin .3s both}#swtip.out{opacity:0;transition:.25s}
+.swbox{background:#fff;width:100%;max-width:460px;border-radius:28px 28px 0 0;padding:22px 22px max(22px,env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.3);color:#0f1430;font-family:"Instrument Sans",system-ui,sans-serif}
+@media(min-width:700px){#swtip{place-items:center}.swbox{border-radius:28px}}
+.swstage{position:relative;height:190px;display:grid;place-items:center;background:linear-gradient(180deg,#f4f5ff,#eef0fb);border-radius:22px;margin-bottom:16px;overflow:hidden}
+.swmove{position:relative;animation:swm 8s ease-in-out infinite}
+.swcard{width:190px;background:#fff;border-radius:18px;padding:14px;box-shadow:0 16px 30px -14px rgba(30,41,90,.45);display:grid;gap:3px}
+.swcard b{font-size:14px;line-height:1.2}.swcard small{color:#8b93b0;font-size:11.5px}.swav{width:26px;height:26px;border-radius:50%;background:#7cc6ff;display:grid;place-items:center;font:800 10px system-ui;font-style:normal;margin-bottom:4px}
+.swchips{display:flex;gap:4px;margin-top:4px}.swchips em{font-style:normal;font-size:10px;font-weight:700;background:#dcf7ea;color:#047857;border-radius:99px;padding:3px 7px}
+.swbar{height:5px;border-radius:5px;background:#e9ebf6;margin-top:8px;overflow:hidden}.swbar u{display:block;width:88%;height:100%;background:#22c55e;border-radius:5px}
+.swhand{position:absolute;right:-8px;bottom:-14px;font-size:34px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.25))}
+@keyframes swm{0%,8%{transform:none}22%{transform:translateX(-92px) rotate(-12deg)}34%,42%{transform:none}56%{transform:translateX(92px) rotate(12deg)}68%,76%{transform:none}90%{transform:translateY(-62px)}100%{transform:none}}
+.swl{position:absolute;font:800 12px system-ui;padding:6px 11px;border-radius:99px;opacity:.25;border:2px solid;background:#fff}
+.l1{left:10px;top:50%;margin-top:-14px;color:#ef4444;animation:swa 8s infinite}.l2{right:10px;top:50%;margin-top:-14px;color:#16a34a;animation:swb 8s infinite}.l3{top:10px;left:50%;margin-left:-32px;color:#2563eb;animation:swc 8s infinite}
+@keyframes swa{0%,10%,36%,100%{opacity:.25;transform:none}22%{opacity:1;transform:scale(1.18)}}@keyframes swb{0%,44%,70%,100%{opacity:.25;transform:none}56%{opacity:1;transform:scale(1.18)}}@keyframes swc{0%,78%,100%{opacity:.25;transform:none}90%{opacity:1;transform:scale(1.18)}}
+.swbox h3{font:700 22px "Unbounded",system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 10px}.swbox ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px;font-size:14.5px;color:#4b5280;line-height:1.4}.swbox li{display:flex;gap:11px;align-items:flex-start}.swbox li b:first-child{flex:0 0 26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#eef0ff;color:#4f46e5;font-size:14px}.swbox li b.r{background:#ffe4e6;color:#e11d48}.swbox li b.g{background:#dcfce7;color:#16a34a}.swbox li b.b{background:#dbeafe;color:#2563eb}.swbox li span b{color:#0f1430}.swbox .octa{width:100%}
+@media(prefers-reduced-motion:reduce){.swmove,.swl{animation:none}}
+body{background-image:linear-gradient(180deg,#f3f1ff 0,#f4f5fb 320px)!important;background-repeat:no-repeat}
+section:not(.hide){animation:vin .35s cubic-bezier(.2,.8,.3,1) both}@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+@media(max-width:700px){
+.dcard .dhead,.dcard .dco2,.dcard .fields,.dcard .route{display:none!important}
+.dtop2{display:flex;align-items:center;gap:11px;margin-bottom:12px}
+.dav2{flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;font:800 14px "Unbounded",system-ui,sans-serif;color:#0f1430;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.dwho{flex:1;min-width:0;display:grid;line-height:1.25}.dwho b{font-size:14.5px;color:#0f1430;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dwho small{font-size:12px;color:#8b93b0}
+.rg2{--rc:#22c55e;position:relative;flex:0 0 50px;height:50px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--rc) calc(var(--s)*1%),#e9ebf6 0)}
+.rg2::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}.rg2 b{position:relative;font:800 14px "Unbounded",system-ui,sans-serif;letter-spacing:-.04em;color:#0f1430}
+.dmeta{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}.dmeta span{background:#f1f3fa;color:#4b5280;border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:600}
+.dtitle{font-size:25px!important;margin:0 0 10px!important}
+.dstub{background:#f8f9fe!important;border-top:1px solid #eceef8!important;height:58px!important;padding:0 18px!important;justify-content:space-between}
+.dstub .mbar,.dstub .dscore{display:none!important}
+.dfit{display:flex!important;align-items:baseline;gap:5px;width:100%;justify-content:flex-start;font-size:13.5px;color:#4b5280}.dfit b{font-size:16px;color:#16a34a}.dfit small{margin-left:auto;color:#a2a9c4;font-size:11.5px}
+.swhelp{display:block!important;margin:2px auto 0;border:0;background:none;color:#8b93b0;font:600 12.5px "Instrument Sans",system-ui,sans-serif;text-decoration:underline;padding:6px}
+.card.job .sc{--rc:#22c55e;background:conic-gradient(var(--rc) calc(var(--s)*1%),#e9ebf6 0)!important;box-shadow:none!important;position:absolute;width:46px;height:46px;color:#0f1430}
+.card.job .sc::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}.card.job .sc b{position:relative;font:800 13px "Unbounded",system-ui,sans-serif;letter-spacing:-.04em}
+.deck{height:min(380px,calc(100svh - 340px))!important}
+}
 </style>
 </head>
 <body>
 <div class="blobs"><i></i><i></i><i></i></div>
 <header><div class="bar"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#mg)"/><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFC857"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><path d="M7 17.5 25 8l-5.5 17-3.6-6.2z" fill="#1a1100"/><path d="m15.9 18.8 9.1-10.8" stroke="#FFC857" stroke-width="1.6" fill="none"/></svg><span class="bname">Match<b>Point</b></span></div><span id="ptitle"></span>
-<button class="b s hide" id="inst" type="button">Install app</button><nav id="nav" aria-label="Main"><button data-v="profile" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg><span>Profile</span></button><button data-v="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h3"/></svg><span>Ask</span></button><button data-v="matches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Matches</span><em id="nMatch" class="chip"></em></button><button data-v="tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Applied</span><em id="nTrack" class="chip"></em></button><button data-v="sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sources</span></button></nav></div><div id="prog"><i></i></div></header>
+<button class="b s hide" id="inst" type="button">Install app</button><nav id="nav" aria-label="Main"><button data-v="profile" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg><span>Profile</span></button><button data-v="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h3"/></svg><span>Ask</span></button><button data-v="matches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Matches</span><em id="nMatch" class="chip"></em></button><button data-v="tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Applied</span><em id="nTrack" class="chip"></em></button></nav></div><div id="prog"><i></i></div></header>
 <main>
 <section id="v-profile"></section>
 <section id="v-matches" class="hide"></section>
 <section id="v-tracker" class="hide"></section>
 <section id="v-ask" class="hide"></section>
-<section id="v-sources" class="hide"></section>
 </main>
 <button id="fab" class="hide" aria-label="Back to top">↑</button>
 <div id="modal" class="modal hide"><div id="modalBody"></div></div>
@@ -561,7 +623,7 @@ Data Analysis|data analysis,data analytics,data analyst|da
 Data Visualization|data visualization,data visualisation,dashboards|da
 Power BI|power bi,powerbi|da
 Tableau|tableau|da
-Excel|excel,ms excel,advanced excel|da,op
+Excel|excel,ms excel,advanced excel|da,op,fi
 Statistics|statistics,statistical analysis|ds,da
 ETL|etl,data pipelines|da,ds
 Apache Spark|spark,pyspark|ds
@@ -613,16 +675,126 @@ Sales|sales,inside sales,b2b sales|sl
 Business Development|business development,bd,bde|sl
 Customer Support|customer support,customer service,customer success|sp
 Product Management|product management,product manager,roadmap|pd
-Figma|figma|pd
-UI/UX|uiux,ux,ui design,ux design,wireframing|pd
-Canva|canva|pd,mk
+Figma|figma|dz,pd
+UI/UX|uiux,ux,ui design,ux design,wireframing|dz,pd
+Canva|canva|dz,mk
 Project Management|project management,jira,agile,scrum|op,pd
 Market Research|market research,competitor analysis|op,mk
-Financial Analysis|financial analysis,financial modeling,financial modelling|da,op
+Financial Analysis|financial analysis,financial modeling,financial modelling,valuation,dcf|fi,da
 Operations|operations,operations management|op
-Recruitment|recruitment,recruiting,talent acquisition,sourcing|sp
-Communication|communication skills,communication|op
-Open Source|open source|sw`;
+Recruitment|recruitment,recruiting,talent acquisition,sourcing|hr
+Communication|communication skills,communication|
+Open Source|open source|sw
+Brand Management|brand management,branding,brand strategy,brand building|mk
+Campaign Management|campaign management,campaign planning,campaign execution|mk
+Content Strategy|content strategy,content planning,content calendar|mk,cw
+Instagram Marketing|instagram marketing,instagram growth,reels|mk
+LinkedIn Marketing|linkedin marketing,linkedin outreach,linkedin content|mk,sl
+YouTube Marketing|youtube marketing,youtube seo,youtube channel|mk
+Influencer Marketing|influencer marketing,influencer outreach,influencer management|mk
+PPC|ppc,pay per click,paid media,paid ads,paid advertising|mk
+SEM|sem,search engine marketing|mk
+Marketing Automation|marketing automation,klaviyo,activecampaign|mk
+Mailchimp|mailchimp|mk
+Conversion Optimization|cro,conversion rate optimization,conversion optimization|mk
+A/B Testing|ab testing,a b testing,split testing|mk,pd,da
+Keyword Research|keyword research|mk
+Link Building|link building,backlinks,off page seo,on page seo|mk
+Social Media Management|social media management,community management,social media strategy,social media manager|mk
+Video Editing|video editing,premiere pro,final cut,capcut,davinci resolve|dz,mk
+Graphic Design|graphic design,visual design,poster design,logo design,creative design|dz
+Adobe Photoshop|photoshop,adobe photoshop|dz
+Adobe Illustrator|illustrator,adobe illustrator|dz
+After Effects|after effects|dz
+InDesign|indesign|dz
+Motion Graphics|motion graphics,animation,2d animation|dz
+Photography|photography,photo editing,lightroom|dz
+Prototyping|wireframes,prototyping,user flows,adobe xd|dz,pd
+User Research|user research,usability testing,user interviews|dz,pd
+Technical Writing|technical writing,documentation,api documentation|cw
+Proofreading|proofreading,copy editing,editing and proofreading|cw
+Scriptwriting|scriptwriting,script writing,video scripts|cw
+Creative Writing|creative writing,storytelling,story writing|cw
+WordPress|wordpress|cw,mk
+Cold Calling|cold calling,telecalling,outbound calls,outbound sales|sl
+Lead Qualification|lead qualification,qualifying leads|sl
+Negotiation|negotiation,deal closing,closing deals|sl
+Account Management|account management,client management,key accounts,client relationship,relationship management|sl,op
+Pipeline Management|pipeline management,sales pipeline|sl
+Customer Acquisition|customer acquisition,client acquisition|sl,mk
+Sales Strategy|sales strategy,sales planning|sl
+Presales|presales,pre sales|sl
+Product Demos|product demos,product demo,demos|sl
+Sales Navigator|sales navigator,linkedin sales navigator|sl
+Customer Service|customer care,client support,customer experience|sp
+Ticketing Tools|zendesk,freshdesk,intercom,helpdesk,help desk,ticketing|sp
+Chat Support|chat support,live chat,email support|sp
+Complaint Handling|complaint handling,issue resolution,escalation handling|sp
+Call Center|call center,call centre,bpo,voice process,non voice process,voice support|sp
+Customer Onboarding|customer onboarding|sp,sl
+Customer Retention|customer retention,churn|sp,sl
+Talent Sourcing|end to end recruitment,full cycle recruitment,headhunting,candidate sourcing|hr
+Employee Onboarding|employee onboarding,onboarding|hr
+Payroll|payroll,payroll processing|hr,fi
+HR Operations|hr operations,hris,hr policies,hr generalist|hr
+Employee Engagement|employee engagement,employee relations,engagement activities|hr
+Candidate Screening|interviewing,screening candidates,candidate screening,shortlisting|hr
+Performance Management|performance management,appraisals|hr
+Learning and Development|training and development,learning and development,l d|hr,ed
+Job Portals|naukri,linkedin recruiter,job portals,job boards|hr
+Compliance|compliance,labour law,labor law,statutory compliance|hr,fi
+Accounting|accounting,bookkeeping,book keeping,accounts|fi
+Tally|tally,tally erp,tally prime|fi
+QuickBooks|quickbooks|fi
+Zoho Books|zoho books|fi
+SAP|sap,sap fico,sap erp|fi,op
+Financial Reporting|financial reporting,financial statements,mis reporting,mis|fi,da
+Budgeting|budgeting,forecasting,fp a,fpa|fi
+Accounts Payable|accounts payable,accounts receivable,ap ar,invoicing,invoice processing|fi
+Taxation|taxation,gst,tds,income tax,tax filing|fi
+Auditing|auditing,audit,internal audit,statutory audit|fi
+Investment Analysis|investment analysis,equity research,portfolio management,mutual funds,stock market,securities|fi
+Banking|banking,loans,credit analysis,credit underwriting,kyc|fi
+Risk Management|risk management,risk analysis|fi
+Reconciliation|reconciliation,bank reconciliation|fi
+Supply Chain|supply chain,logistics,inventory management,warehouse,procurement,vendor management,purchase order|op
+PowerPoint|powerpoint,ppt,presentations,ms powerpoint|op,mk,sl
+Data Entry|data entry,typing,back office|op
+Administration|administration,office administration,scheduling,calendar management,coordination|op
+Process Improvement|process improvement,lean,six sigma|op
+Stakeholder Management|stakeholder management,cross functional|op,pd
+Event Management|event management,event planning,events|op,mk
+Leadership|leadership,team management,team lead|op
+Business Strategy|business strategy,strategic planning,strategy|op
+Business Analysis|business analysis,requirements gathering,brd|op,da,pd
+Google Workspace|google sheets,google docs,google workspace,gsuite|op
+Notion|notion|op,pd
+Project Tools|asana,trello,clickup,monday com|pd,op
+Product Roadmapping|product roadmap,roadmapping,prioritization|pd
+User Stories|user stories,prd,product requirements|pd
+Product Analytics|mixpanel,amplitude,product analytics|pd,da
+AutoCAD|autocad|en
+SolidWorks|solidworks|en
+CATIA|catia|en
+ANSYS|ansys|en
+MATLAB|matlab,simulink|en,ds
+PLC|plc,scada|en
+Embedded Systems|embedded,embedded systems,microcontroller,arduino,raspberry pi,stm32|en
+VLSI|vlsi,verilog,vhdl,fpga|en
+Circuit Design|circuit design,pcb design,altium,orcad|en
+Quality Control|quality control,quality assurance,iso 9001|en
+Manufacturing|manufacturing,production planning,lean manufacturing|en,op
+STAAD Pro|staad,staad pro|en
+Revit|revit|en
+Primavera|primavera,ms project|en,op
+Site Execution|site supervision,site execution,construction|en
+Electrical Design|electrical design,power systems|en
+CAD|cad|en
+HVAC|hvac|en
+Teaching|teaching,tutoring,lesson planning,curriculum design,classroom management|ed
+Training Delivery|training delivery,facilitation,workshops|ed,hr
+E-learning|elearning,e learning,instructional design,lms|ed
+Statistics|statistics,statistical analysis,hypothesis testing|da,ds`;
 const SK=[],ALIAS=new Map();
 SKTXT.split("\n").forEach(l=>{const[c,a,f]=l.split("|");SK.push({c,f:(f||"").split(",")});[c.toLowerCase(),...a.split(",")].forEach(x=>ALIAS.set(norm(x),c))});
 function norm(s){return String(s).toLowerCase().replace(/ci\/cd/g,"cicd").replace(/ui\/ux/g,"uiux").replace(/[^a-z0-9+#.]+/g," ").trim()}
@@ -637,15 +809,40 @@ function detect(text){
   }
   return out;
 }
-const FAMS={sw:["Software / Full-stack",/software|full[- ]?stack|developer|engineer|\bsde\b|programmer|web dev/],
-be:["Backend",/back[- ]?end|\bapi\b|python|java\b|node/],fe:["Frontend",/front[- ]?end|react|ui engineer|web developer/],
-ds:["Data Science / ML / AI",/data scien|machine learning|\bml\b|\bai\b|\bnlp\b|\bllm|deep learning|computer vision|generative|research (engineer|scientist)/],
-da:["Data / BI Analyst",/data analy|business analy|\bbi\b|analytics|reporting|power bi|tableau/],
-au:["Automation / Integrations",/automation|integration|\brpa\b|workflow|solutions engineer|no[- ]?code|forward deployed|ai engineer/],
-mk:["Marketing / Growth",/marketing|\bseo\b|growth|content|social media|performance|brand|copywrit/],
-sl:["Sales / BD",/sales|business development|\bbde\b|\bsdr\b|account executive|customer success|\bgtm\b|inside sales/],
-op:["Founder's Office / Ops",/founder'?s? office|operations|\bops\b|strategy|chief of staff|program manager|project manager/],
-pd:["Product / Design",/product|\bux\b|designer|design/],sp:["Support / HR",/support|customer service|\bhr\b|recruit|talent|people ops/]};
+const FAMS={sw:["Software / Full-stack",/software|full[- ]?stack|developer|engineer|\bsde\b|programmer|web dev|devops|\bsre\b|android|\bios\b|mobile app|\bqa\b.*(automation|software)|blockchain/],
+be:["Backend",/back[- ]?end|\bapi\b|python|java\b|node|golang|\.net|php|ruby/],fe:["Frontend",/front[- ]?end|react|ui engineer|web developer|angular|vue\b|wordpress developer/],
+ds:["Data Science / ML / AI",/data scien|machine learning|\bml\b|\bai\b|\bnlp\b|\bllm|deep learning|computer vision|generative|research (engineer|scientist)|prompt engineer/],
+da:["Data / BI Analyst",/data analy|business analy|\bbi\b|analytics|reporting|power bi|tableau|mis (executive|analyst)|data engineer/],
+au:["Automation / Integrations",/automation|integration|\brpa\b|workflow|solutions engineer|no[- ]?code|forward deployed|ai engineer|zapier|n8n/],
+mk:["Marketing / Growth",/marketing|\bseo\b|\bsem\b|growth (marketing|manager|lead|hacker|associate|intern)|social media|performance (marketing|marketer)|\bbrand|\bppc\b|paid media|campaign|community manager|influencer|demand gen|digital (media|strategist|executive)/],
+cw:["Content / Writing",/content (writer|writing|creator|strategist|editor|executive|specialist)|copywrit|technical writer|\beditor\b|journalis|blogger|script ?writer|\bwriter\b|\bauthor\b/],
+sl:["Sales / BD",/\bsales\b(?!force)|business development|\bbde\b|\bsdr\b|\bbdr\b|account (executive|manager)|customer success|\bgtm\b|go[- ]to[- ]market|relationship manager|lead gen|telecall|pre-?sales|\bbd\b/],
+sp:["Customer Support",/customer (support|service|experience|care)|support (engineer|specialist|executive|associate|agent)|help ?desk|technical support|call cent|client support|chat support|care (executive|associate)|service desk/],
+hr:["HR / Recruiting",/\bhr\b|human resources|recruit|talent|people (ops|operations|partner|team)|payroll|hrbp|sourcer|onboarding/],
+fi:["Finance / Accounting",/financ|account(ant|ing)|accounts (payable|receivable|executive|assistant)|audit|\btax\b|bookkeep|treasury|investment|equity research|credit|fp&a|banking|actuar|\bca\b|\bcfa\b|risk analyst|invoice|billing|collections/],
+dz:["Design / Creative",/designer|\bdesign\b|ui\/ux|\bux\b|\bui\b|graphic|illustrat|animator|animation|motion|video editor|creative (director|lead|designer)|art director|3d artist|photograph|videograph|visual|\bfigma\b/],
+pd:["Product",/product (manager|owner|analyst|operations|lead|associate)|\bpm\b|\bapm\b|program(me)? manager/],
+op:["Operations / Admin",/founder'?s? office|operations|\bops\b|strategy|chief of staff|project manager|business (operations|associate)|administrat|office manager|executive assistant|coordinator|supply chain|logistics|procurement|vendor|\badmin\b|data entry|assistant manager|\bpa\b|secretary|front ?desk|receptionist/],
+en:["Core Engineering",/mechanical|civil|electrical|electronics|structural|site engineer|manufacturing|production engineer|quality (engineer|assurance|control)|\bcad\b|hvac|embedded|vlsi|\bplc\b|maintenance|design engineer|process engineer|instrumentation|\bgraduate engineer trainee\b|\bget\b/],
+ed:["Education / Training",/teacher|tutor|instructor|educator|curriculum|faculty|trainer|lecturer|professor|\bmentor\b|subject matter expert|academic/]};
+const FPRI=["hr","fi","sl","sp","mk","cw","en","dz","pd","ed","op","da","ds","au","fe","be","sw"];
+const ADJ={mk:["cw","dz","sl"],cw:["mk"],sl:["mk","sp"],sp:["sl"],hr:[],fi:[],dz:["mk","pd"],pd:["dz","op"],ed:[],en:[],op:["pd"],da:["ds"],ds:["da","au","be"],au:["sw","be","ds"],fe:["sw"],be:["sw","fe","au","ds"],sw:["be","fe","au"]};
+const EMO={sw:"💻",be:"🛠️",fe:"🎨",ds:"🤖",da:"📊",au:"⚙️",mk:"📣",cw:"✍️",sl:"🤝",sp:"🎧",hr:"🧑‍💼",fi:"💰",dz:"🖌️",pd:"🧭",op:"🗂️",en:"🏗️",ed:"🎓"};
+function famOf(j){if(j.fam)return j.fam;return titleFam(j.title,j.tags)}
+function titleFam(title,tags){const t=String(title||"").toLowerCase();for(const k of FPRI)if(FAMS[k][1].test(t))return k;const g=(tags||[]).join(" ").toLowerCase();if(g)for(const k of FPRI)if(FAMS[k][1].test(g))return k;return"oth"}
+function famOK(roles,f,sk){if(!roles.length)return true;if(f==="oth")return sk>0;if(roles.includes(f))return true;return roles.some(r=>(ADJ[r]||[]).includes(f))}
+const EDU_HINT=[[/b\.?\s?com|m\.?\s?com|\bbaf\b|\bbbi\b|\bca\b|chartered account|\bcfa\b|\bcma\b|mba[^\n]{0,25}financ|banking and finance/i,"fi"],[/mba[^\n]{0,25}market|pgdm[^\n]{0,25}market|mass communication|journalism|bachelor[^\n]{0,20}(media|communication)|\bbmm\b|\bbjmc\b/i,"mk"],[/mba[^\n]{0,25}\bhr\b|human resource|pgdm[^\n]{0,25}\bhr\b/i,"hr"],[/b\.?\s?des\b|bachelor[^\n]{0,20}design|\bbfa\b|fine arts|\bnift\b|\bnid\b|animation and/i,"dz"],[/b\.?\s?ed\b|m\.?\s?ed\b|\bb\.?el\.?ed/i,"ed"],[/mechanical engineer|civil engineer|electrical engineer|electronics (and|&) (communication|telecom)|b\.?\s?tech[^\n]{0,30}(mechanical|civil|electrical|electronics|chemical|mechatronics)/i,"en"],[/mba[^\n]{0,25}(operations|supply)|logistics/i,"op"],[/b\.?\s?tech[^\n]{0,40}(computer|information technology|software|\bcse\b|\bit\b)|\bbca\b|\bmca\b|b\.?\s?sc[^\n]{0,20}computer/i,"sw"],[/data science|machine learning|artificial intelligence/i,"ds"]];
+function detectDomains(text,skills){
+  const sc={};const add=(k,v)=>{sc[k]=(sc[k]||0)+v};
+  skills.forEach(c=>{const f=(SKFAM[c]||[]).filter(Boolean);f.forEach(k=>add(k,1/Math.sqrt(f.length)))});
+  const lines=text.split(/\n+/).map(x=>x.trim()).filter(Boolean);
+  lines.forEach((l,i)=>{if(l.length>120)return;
+    const roleLine=/\b(intern|trainee|executive|manager|analyst|developer|engineer|specialist|associate|coordinator|officer|assistant|lead|consultant|head|designer|writer|recruiter|accountant|representative|strategist|apprentice)\b/i.test(l)||i<10;
+    if(!roleLine)return;const k=titleFam(l,[]);if(k!=="oth")add(k,i<10?3.5:2.5);});
+  EDU_HINT.forEach(([re,k])=>{if(re.test(text))add(k,k==="sw"||k==="ds"?1:3)});
+  const arr=Object.entries(sc).sort((a,b)=>b[1]-a[1]);if(!arr.length)return[];
+  const mx=arr[0][1];return arr.filter(([,v],i)=>v>=Math.max(2,mx*.45)).slice(0,3).map(x=>x[0]);
+}
 
 /* ================= state ================= */
 const DEF_PROFILE={name:"",email:"",phone:"",github:"",linkedin:"",degree:"",gradYear:"",expYears:0,skills:[],roles:[],highlights:"",cvName:""};
@@ -662,8 +859,8 @@ const extra=m==="cheer"?'<path d="M10 30l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2
 return `<svg class="pip" width="${sz}" height="${sz}" viewBox="0 0 100 100" role="img" aria-label="Pip, the MatchPoint mascot"><defs><linearGradient id="pg${m}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFC857"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><ellipse cx="50" cy="93" rx="22" ry="3.5" fill="#1a1100" opacity=".12"/><g stroke="#1a1100" stroke-width="3" stroke-linejoin="round"><circle cx="50" cy="60" r="34" fill="url(#pg${m})"/><g transform="translate(62 2) rotate(14)"><path d="M0 14 30 0 20 30 14 18z" fill="#fff"/><path d="M14 18 30 0 20 30z" fill="#dfe3f5"/></g></g>${cheeks}${eyes}${mouth}${extra}</svg>`};
 const TITLES={profile:"Your CV",ask:"Ask",matches:"Matches",tracker:"Applications",sources:"Sources"};
 {const t0=document.getElementById("ptitle");if(t0)t0.textContent=TITLES.profile}
-function view(v){{const t=document.getElementById("ptitle");if(t)t.textContent=TITLES[v]||""}["profile","ask","matches","tracker","sources"].forEach(n=>{$("#v-"+n).classList.toggle("hide",n!==v)});document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
-  if(v==="profile")renderProfile();if(v==="ask")renderAsk();if(v==="matches")renderMatches();if(v==="tracker")renderTracker();if(v==="sources")renderSources();window.scrollTo(0,0)}
+function view(v){{const t=document.getElementById("ptitle");if(t)t.textContent=TITLES[v]||""}["profile","ask","matches","tracker"].forEach(n=>{$("#v-"+n).classList.toggle("hide",n!==v)});document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+  if(v==="profile")renderProfile();if(v==="ask")renderAsk();if(v==="matches")renderMatches();if(v==="tracker")renderTracker();window.scrollTo(0,0)}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)view(b.dataset.v)});
 
 /* ================= CV parsing ================= */
@@ -698,16 +895,71 @@ function parseCV(text){
   const dg=text.match(/b\.?\s?tech|b\.?\s?e\b|bca|mca|m\.?\s?tech|b\.?\s?sc|m\.?\s?sc|mba|bba|bachelor[^\n]{0,30}|master[^\n]{0,30}/i);p.degree=dg?dg[0].trim():"";
   let gy="";for(const l of lines){if(/b\.?\s?tech|b\.?\s?e\b|bachelor|bca|mca|m\.?\s?tech|b\.?\s?sc|university|college|institute/i.test(l)){const m=[...l.matchAll(/20[1-3]\d/g)].map(x=>+x[0]);if(m.length)gy=Math.max(gy||0,...m)}}p.gradYear=gy||"";
   p.skills=[...detect(text)];
-  const sc={};p.skills.forEach(s=>(SKFAM[s]||[]).forEach(f=>{if(f)sc[f]=(sc[f]||0)+1}));
-  p.roles=Object.entries(sc).sort((a,b)=>b[1]-a[1]).slice(0,3).filter(x=>x[1]>=2).map(x=>x[0]);
+  p.roles=detectDomains(text,p.skills);
   p.highlights=lines.filter(l=>l.length>45&&l.length<220&&/\d{2,}|%/.test(l)&&!/@|http|university|college|institute|b\.?tech|cgpa|school|class (x|1[02])|batch|\b20\d\d\s*[-–]\s*(20\d\d|present)/i.test(l)).slice(0,4).map(l=>l.replace(/^[•\-*·\s]+/,"")).join("\n");
   return p;
 }
 async function ingest(text,name){
   if(!text||text.trim().length<80){toast("Could not read enough text from this file");return}
   const p=parseCV(text);const old=S.profile;
-  S.profile=Object.assign({},DEF_PROFILE,old,{...p,cvName:name||"pasted text",expYears:old.expYears||0,highlights:p.highlights||old.highlights});
+  S.profile=Object.assign({},DEF_PROFILE,old,{...p,roles:(old.pinned&&old.roles&&old.roles.length)?old.roles:p.roles,cvName:name||"pasted text",expYears:old.expYears||0,highlights:p.highlights||old.highlights});
   if(!p.name&&old.name)S.profile.name=old.name;saveP();renderProfile();toast(p.skills&&p.skills.length?"CV read. Check the details below, then see matches.":"No known skills found in this text. Make sure it is your CV (skills section included), then try again.");
+}
+
+
+
+/* ================= swipe tutorial ================= */
+function swipeTip(force){
+  if(!force&&LS.get("mp_swtip",0))return;if($("#swtip")||$("#onb"))return;
+  const d=document.createElement("div");d.id="swtip";
+  d.innerHTML=`<div class="swbox"><div class="swstage"><span class="swl l1">✕ Skip</span><span class="swl l2">Apply ✓</span><span class="swl l3">★ Save</span><div class="swmove"><div class="swcard"><i class="swav">AC</i><b>Python Developer Intern</b><small>Acme · Remote</small><div class="swchips"><em>Python</em><em>SQL</em><em>FastAPI</em></div><div class="swbar"><u></u></div></div><div class="swhand">👆</div></div></div>
+  <h3>Swipe to decide</h3><ul><li><b class="r">←</b><span>Swipe left to <b>skip</b> a job</span></li><li><b class="g">→</b><span>Swipe right to <b>apply</b>. Email jobs open a ready mail, others open the website</span></li><li><b class="b">↑</b><span>Swipe up to <b>save</b> it for later</span></li><li><b>👆</b><span>Tap the card to see why it fits you</span></li></ul><button class="octa" type="button">Got it</button></div>`;
+  document.body.appendChild(d);d.querySelector("button").onclick=()=>{LS.set("mp_swtip",1);d.classList.add("out");setTimeout(()=>d.remove(),250)};
+}
+
+/* ================= onboarding ================= */
+const OB={step:0,fields:[],career:"fresher",types:["internship","full-time"],modes:["remote","hybrid","onsite"],loc:"",busy:false};
+const CAREER=[["student","Still studying","Looking for internships and first roles","intern,entry",0],["fresher","Fresher","Graduated, 0–1 years of work","intern,entry",0],["early","1–3 years","Some experience, ready for the next step","entry,mid",2],["mid","3–6 years","Experienced professional","mid,senior",4],["senior","6+ years","Senior roles and leadership","mid,senior",8]];
+function onbDone(){LS.set("mp_onb",1);const o=$("#onb");if(o){o.classList.add("out");setTimeout(()=>o.remove(),300)}document.body.classList.remove("onbing")}
+function onbApply(){
+  const c=CAREER.find(x=>x[0]===OB.career)||CAREER[1],F=S.prefs;F.levels=c[3].split(",");S.profile.expYears=c[4];
+  F.types=OB.types.length?OB.types.slice():["internship","full-time","part-time","contract"];F.modes=OB.modes.length?OB.modes.slice():["remote","hybrid","onsite"];
+  const loc=OB.loc.trim();if(loc){F.locs=loc+(F.modes.includes("remote")?", Remote":"");F.country=/india|bengal|mumbai|delhi|noida|gurug|pune|hyderabad|chennai|kolkata|ahmedabad|jaipur|lucknow|chandigarh|indore|kochi/i.test(loc)?"India":loc}
+  if(OB.fields.length){S.profile.roles=OB.fields.slice();S.profile.pinned=true}
+  saveP();saveF();S.all=null;
+}
+function onbRender(){
+  const o=$("#onb");if(!o)return;const st=OB.step,N=5;
+  const dots=`<div class="odots">${Array.from({length:N},(_,i)=>`<i class="${i<=st?"on":""}"></i>`).join("")}</div>`;
+  const back=st>0?'<button class="oback" data-o="back" aria-label="Back">‹</button>':'<span></span>';
+  const chip=(on,k,lab)=>`<button class="och ${on?"on":""}" data-o="${k}">${lab}</button>`;
+  let body="",cta="Continue",skip="";
+  if(st===0){body=`<div class="ocenter">${PIP("cheer",120)}<h1>Find jobs that fit your CV</h1><p>Marketing, finance, design, HR, tech or anything else. I read your CV and show real openings in your field.</p></div>`;cta="Get started";
+    if(window.MPAuth&&MPAuth.enabled)skip='<button class="olink" data-o="login">I already have an account</button>'}
+  if(st===1){body=`<h2>What field are you in?</h2><p class="osub">Pick up to 3. I use this together with your CV.</p><div class="ochips">${Object.entries(FAMS).map(([k,v])=>chip(OB.fields.includes(k),"f:"+k,(EMO[k]||"")+" "+esc(v[0]))).join("")}</div>`;skip='<button class="olink" data-o="next">Not sure, read it from my CV</button>'}
+  if(st===2){body=`<h2>Where are you in your career?</h2><div class="ocards">${CAREER.map(c=>`<button class="ocard ${OB.career===c[0]?"on":""}" data-o="c:${c[0]}"><b>${c[1]}</b><span>${c[2]}</span></button>`).join("")}</div>`}
+  if(st===3){body=`<h2>What are you looking for?</h2><p class="osub">Choose all that apply.</p><div class="ochips">${[["internship","Internship"],["full-time","Full-time"],["part-time","Part-time"],["contract","Contract / freelance"]].map(([k,l])=>chip(OB.types.includes(k),"t:"+k,l)).join("")}</div><h3>Where?</h3><div class="ochips">${[["remote","🏠 Remote"],["hybrid","🔀 Hybrid"],["onsite","🏢 On-site"]].map(([k,l])=>chip(OB.modes.includes(k),"m:"+k,l)).join("")}</div><label class="oin">Your city or country<input id="oloc" type="text" placeholder="e.g. Bengaluru, India" value="${esc(OB.loc)}" autocomplete="off"></label>`}
+  if(st===4){const P=S.profile,has=P.skills.length>0;body=`<h2>${has?"Here is what I found":"Add your CV"}</h2>`+(has?`<p class="osub">${P.skills.length} skills read from ${esc(P.cvName||"your CV")}.</p><div class="ochips sm">${P.skills.slice(0,18).map(x=>`<span class="och static">${esc(x)}</span>`).join("")}</div><p class="osub" style="margin-top:14px">Field: <b>${P.roles.length?P.roles.map(k=>FAMS[k][0]).join(", "):"not detected, pick one in Profile"}</b></p><label class="ochange">Use a different CV<input id="ofile" type="file" accept="*/*"></label>`:`<p class="osub">Read on your device. It is never uploaded.</p><label class="odrop"><span class="oup">${OB.busy?"…":"⬆"}</span><b>${OB.busy?"Reading your CV":"Tap to choose your CV"}</b><small>PDF, DOCX or TXT</small><input id="ofile" type="file" accept="*/*"></label><details class="opaste"><summary>No file? Paste CV text</summary><textarea id="opaste" placeholder="Paste your CV text here"></textarea><button class="och on" data-o="paste">Read pasted text</button></details>`);
+    cta=has?"Show my matches":"Skip for now";if(!has)skip=""}
+  o.innerHTML=`<div class="otop">${back}${dots}<button class="oskip" data-o="close" aria-label="Close">✕</button></div><div class="obody">${body}</div><div class="obot"><button class="octa" data-o="next">${cta}</button>${skip}</div>`;
+  const f=$("#ofile",o);if(f)f.onchange=async()=>{const file=f.files[0];if(!file)return;OB.busy=true;onbRender();try{await saveCV(file);const t=await readFile(file);await ingest(t,file.name)}catch(e){toast(e.message||"Could not read this file")}OB.busy=false;onbRender()};
+  const lc=$("#oloc",o);if(lc)lc.oninput=()=>{OB.loc=lc.value};
+}
+function showOnb(){
+  if($("#onb"))return;const o=document.createElement("div");o.id="onb";document.body.appendChild(o);document.body.classList.add("onbing");OB.step=0;
+  o.addEventListener("click",async e=>{const b=e.target.closest("[data-o]");if(!b)return;const k=b.dataset.o;
+    if(k==="back"){OB.step=Math.max(0,OB.step-1);onbRender()}
+    else if(k==="close"){onbDone()}
+    else if(k==="login"){if(window.MPAuth)MPAuth.open("login")}
+    else if(k==="paste"){const t=$("#opaste").value;OB.busy=true;onbRender();await ingest(t,"pasted text");OB.busy=false;onbRender()}
+    else if(k==="next"){if(OB.step===3)OB.loc=($("#oloc")||{value:OB.loc}).value;
+      if(OB.step<4){OB.step++;onbRender();o.querySelector(".obody").scrollTop=0}
+      else{onbApply();onbDone();if(S.profile.skills.length||S.profile.roles.length){view("matches");if(!S.jobs.length||S.loadedKey!==(S.profile.roles||[]).join(","))loadAll()}else view("profile")}}
+    else if(k.startsWith("f:")){const f=k.slice(2),i=OB.fields.indexOf(f);if(i<0){if(OB.fields.length>=3)OB.fields.shift();OB.fields.push(f)}else OB.fields.splice(i,1);onbRender()}
+    else if(k.startsWith("c:")){OB.career=k.slice(2);onbRender()}
+    else if(k.startsWith("t:")||k.startsWith("m:")){const arr=k[0]==="t"?OB.types:OB.modes,v=k.slice(2),i=arr.indexOf(v);i<0?arr.push(v):arr.splice(i,1);onbRender()}
+  });
+  onbRender();
 }
 
 /* ================= profile view ================= */
@@ -724,7 +976,7 @@ function renderProfile(){
   <div class="card upcard"><h2>Upload your CV</h2><div class="pipRow">${PIP(has?"happy":"think",58)}<p>${has?"CV read. Tap below to replace it with a newer one.":"Drop your CV and I will find roles that fit you. It never leaves your phone."}</p></div>
   <p class="mut sm upnote" style="margin:0 0 10px">Your CV is read inside your browser and is never uploaded anywhere. Skills are found by matching words that actually appear in your CV. Nothing is invented. You can edit everything below.</p>
   <label class="drop" id="drop" style="display:block;position:relative"><b>Tap to choose CV</b> (PDF, DOCX or TXT)<div class="mut sm">or drop it here${P.cvName?` · current: ${esc(P.cvName)}`:""}</div><input id="file" type="file" accept="*/*" style="position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer"></label>
-  <div id="cvStatus" class="sm" style="margin-top:8px"></div>
+  <div id="cvStatus" class="sm" style="margin-top:8px"></div><button class="b g" id="redoOnb" type="button" style="margin-top:8px">Restart setup</button>
   <details style="margin-top:10px"><summary class="sm mut" style="cursor:pointer">No file? Paste CV text</summary><textarea id="paste" placeholder="Paste your CV text here"></textarea><button class="b s" id="doPaste" style="margin-top:6px">Read pasted text</button></details></div>
   <div class="card ${has?"":"hide"}" id="pf"><h2>Your profile</h2>
   <div class="row"><label class="f grow">Name<input type="text" id="p_name" value="${esc(P.name)}"></label><label class="f grow">Email<input type="text" id="p_email" value="${esc(P.email)}"></label><label class="f grow">Phone<input type="text" id="p_phone" value="${esc(P.phone)}"></label></div>
@@ -746,7 +998,7 @@ function renderProfile(){
   drop.ondrop=e=>{e.preventDefault();drop.classList.remove("hot");if(e.dataTransfer.files[0])pick(e.dataTransfer.files[0])};
   fi.onchange=()=>{if(fi.files&&fi.files[0])pick(fi.files[0])};
   async function pick(f){await saveCV(f);const st=$("#cvStatus");st.style.color="";st.textContent="Reading "+f.name+" …";try{const t=await readFile(f);if(!t||t.trim().length<80)throw new Error("Could not read text from this file (scanned/image PDF?). Use the paste option below.");await ingest(t,f.name);const s2=$("#cvStatus");if(s2){s2.textContent="Done: "+f.name}}catch(e){st.style.color="var(--bad)";st.textContent="Could not read "+f.name+": "+((e&&e.message)||e)+". Tip: open “Paste CV text” below and paste your CV."}}
-  $("#doPaste").onclick=()=>ingest($("#paste").value,"pasted text");
+  $("#doPaste").onclick=()=>ingest($("#paste").value,"pasted text");$("#redoOnb").onclick=()=>{OB.fields=[];showOnb()};
   if(!has)return;
   const bind=(id,k,num)=>$(id).onchange=e=>{S.profile[k]=num?+e.target.value:e.target.value;saveP()};
   if($("#wiz"))$("#wiz").onclick=gmailWizard;
@@ -757,14 +1009,14 @@ function renderProfile(){
   $("#cidSave").onclick=()=>{LS.set("mp_cid",$("#cid").value.trim());$("#cidMsg").textContent="Saved."};
   $("#cidTest").onclick=async()=>{LS.set("mp_cid",$("#cid").value.trim());const m=$("#cidMsg");m.style.color="";m.textContent="Opening Google…";try{await GM.ensure();m.style.color="var(--ok)";m.textContent="Connected. One-click send is ready."}catch(e){m.style.color="var(--bad)";m.textContent=e.message||e}};
   $("#addSkillB").onclick=()=>{const v=$("#addSkill").value.trim();if(!v)return;const c=ALIAS.get(norm(v))||v;if(!S.profile.skills.includes(c)){S.profile.skills.push(c);saveP()}chips();$("#addSkill").value=""};
-  $("#go").onclick=()=>{S.prefs.q="";const lv=S.profile.expYears>=2?["entry","mid"]:["intern","entry"];if(!LS.get("mp_prefs",null))S.prefs.levels=lv;saveF();view("matches");if(!S.jobs.length)loadAll()};
+  $("#go").onclick=()=>{S.prefs.q="";const lv=S.profile.expYears>=2?["entry","mid"]:["intern","entry"];if(!LS.get("mp_prefs",null))S.prefs.levels=lv;saveF();view("matches");if(!S.jobs.length||S.loadedKey!==(S.profile.roles||[]).join(","))loadAll()};
 }
 async function cvLib(){const el=$("#cvLib");if(!el)return;try{const all=await IDB.all();el.innerHTML=all.length?all.map(x=>`<span class="chip">${esc(x.name)} <span class="x" data-n="${esc(x.name)}">×</span></span>`).join(""):"No CV stored yet. Upload one above or add files here.";el.onclick=async e=>{const x=e.target.closest(".x");if(!x)return;await IDB.del(x.dataset.n);cvLib()}}catch(e){el.textContent="Storage not available in this browser mode."}}
 function chips(){
   const P=S.profile;$("#skillChips").innerHTML=P.skills.map((s,i)=>`<span class="chip">${esc(s)} <span class="x" data-i="${i}">×</span></span>`).join("")||'<span class="mut sm">No skills detected. Add some below.</span>';
   $("#skillChips").onclick=e=>{const x=e.target.closest(".x");if(!x)return;P.skills.splice(+x.dataset.i,1);saveP();chips()};
-  $("#roleChips").innerHTML=Object.entries(FAMS).map(([k,v])=>`<span class="chip tog ${P.roles.includes(k)?"on":""}" data-k="${k}">${esc(v[0])}</span>`).join("");
-  $("#roleChips").onclick=e=>{const c=e.target.closest(".tog");if(!c)return;const k=c.dataset.k,i=P.roles.indexOf(k);i<0?P.roles.push(k):P.roles.splice(i,1);saveP();chips()};
+  $("#roleChips").innerHTML=Object.entries(FAMS).map(([k,v])=>`<span class="chip tog ${P.roles.includes(k)?"on":""}" data-k="${k}">${EMO[k]||""} ${esc(v[0])}</span>`).join("");
+  $("#roleChips").onclick=e=>{const c=e.target.closest(".tog");if(!c)return;const k=c.dataset.k,i=P.roles.indexOf(k);i<0?P.roles.push(k):P.roles.splice(i,1);P.pinned=true;saveP();chips();S.all=null};
 }
 
 /* ================= job model ================= */
@@ -778,12 +1030,12 @@ function mk(o){
   type=({full_time:"full-time",fulltime:"full-time",permanent:"full-time",part_time:"part-time",freelance:"contract",contract:"contract",internship:"internship"})[String(type).toLowerCase().replace(/[\s-]/g,"_")]||(/intern/i.test(type)?"internship":/part/i.test(type)?"part-time":/contract|freelanc/i.test(type)?"contract":/full|perm/i.test(type)?"full-time":"unknown");
   let remote=o.remote;if(remote==null)remote=/remote|work from home|wfh|anywhere/i.test(loc+" "+tl)?true:null;
   const emails=[...new Set((desc.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}(?:\.[a-z]{2,})?/gi)||[]).filter(e=>!/\.(png|jpg|gif|svg)$/i.test(e)))].slice(0,3);
-  const j={id:o.source+":"+(o.id||o.url),title,company:(o.company||"").trim()||"Company",location:loc,remote,type,url:o.url,posted:o.posted||null,desc,tags:o.tags||[],salary:o.salary||"",source:o.source,direct:!!o.direct,emails,hint:(o.level||"")};
+  const j={id:o.source+":"+(o.id||o.url),title,company:(o.company||"").trim()||"Company",location:loc,remote,type,url:o.url,posted:o.posted||null,desc,tags:o.tags||[],salary:o.salary||"",source:o.source,direct:!!o.direct,emails,hint:(o.level||""),applyUrl:o.applyUrl||""};
   /* derived */
   const txt=title+" "+j.tags.join(" ")+" "+desc;
-  j.tSk=detect(title+" "+j.tags.join(" "));j.sk=detect(txt);
+  j.tSk=detect(title+" "+j.tags.join(" "));j.sk=detect(txt);j.fam=titleFam(title,j.tags);
   const lt=tl+" "+String(j.hint).toLowerCase();
-  j.level=/\bintern|trainee|apprentice|student/.test(lt)?"intern":/senior|\bsr\b|\blead\b|principal|staff|head of|director|\bvp\b|architect|manager|expert|executive/.test(lt)&&!/assistant|associate/.test(lt)?"senior":/junior|\bjr\b|entry|fresher|graduate|associate|new grad|early career|beginner/.test(lt)?"entry":"mid";
+  j.level=/\bintern|trainee|apprentice|student/.test(lt)?"intern":/senior|\bsr\b|\blead\b|principal|staff|head of|director|\bvp\b|architect|manager|expert|senior executive|chief executive/.test(lt)&&!/assistant|associate/.test(lt)?"senior":/junior|\bjr\b|entry|fresher|graduate|associate|new grad|early career|beginner/.test(lt)?"entry":"mid";
   const ym=desc.match(/(\d{1,2})\s*\+?\s*(?:-|to|–)?\s*(\d{1,2})?\s*\+?\s*years?(?:'s)?\s+(?:of\s+)?(?:relevant\s+|professional\s+|work\s+|hands[- ]on\s+|industry\s+|prior\s+)?(?:experience|exp)/i);
   j.req=ym?+ym[1]:0;
   const by=[...desc.matchAll(/((?:20[2-3]\d)(?:\s*(?:,|\/|&|and|or|-|–)\s*20[2-3]\d)*)\s*(?:batch|pass[- ]?outs?|graduat\w*|grads?)/gi)].flatMap(m=>m[1].match(/20[2-3]\d/g).map(Number));
@@ -792,7 +1044,7 @@ function mk(o){
   j.mode=remote===true?"remote":/hybrid/.test(modeTxt)?"hybrid":remote===false?"onsite":"unknown";
   const rl=loc.toLowerCase();
   j.restricted=!!(remote&&loc&&!/worldwide|anywhere|global|international|apac|asia|india|^remote$|any|^$/.test(rl)&&/usa|united states|us only|u\.s\.|canada|\buk\b|united kingdom|europe|emea|germany|latam|latin|brazil|australia|\beu\b|north america|americas|us,|, us|new york|california|poland|france|spain|netherlands|mexico|argentina|colombia|ireland|portugal|romania/i.test(rl));
-  if(!j.restricted&&/(authori[sz]ed|eligible|legally|permitted)\s+to\s+work\s+(in|within)\s+(the\s+)?(u\.?s\.?a?\.?|united states)|work\s+(must\s+be\s+)?(done|performed)\s+in\s+the\s+u\.?s|must\s+(be\s+(located|based)|reside)\s+in\s+the\s+(u\.?s|united states)|u\.?s\.?\s+(citizens?|persons?)\s+only|no\s+visa\s+sponsorship|without\s+visa\s+sponsorship|remote\s*\(\s*(us|usa|u\.s\.)\s*\)|(remote|onsite|hybrid)\s*[|,/-]\s*(us|usa)\b/i.test((j.title+" "+desc).slice(0,4000))){j.restricted=true;if(!j.location)j.location="US only"}
+  if(!j.restricted&&/(authori[sz]ed|eligible|legally|permitted)\s+to\s+work\s+(in|within)\s+(the\s+)?(u\.?s\.?a?\.?|united states)|work\s+(must\s+be\s+)?(done|performed)\s+in\s+the\s+u\.?s|must\s+(be\s+(located|based)|reside)\s+in\s+the\s+(u\.?s|united states)|u\.?s\.?\s+(citizens?|persons?)\s+only|no\s+visa\s+sponsorship|without\s+visa\s+sponsorship|remote\s*\(\s*(us|usa|u\.s\.|canada|us\s*(&|and|\/)\s*canada|uk|eu|europe|emea|germany|australia)[^)]*\)|(remote|onsite|hybrid)\s*[|,/-]\s*(us|usa)\b/i.test((j.title+" "+desc).slice(0,4000))){j.restricted=true;if(!j.location)j.location="US only"}
   return j;
 }
 function addJobs(arr,src){
@@ -809,16 +1061,22 @@ function cached(k,hours,fn){const c=LS.get("mp_c_"+k,null);if(c&&Date.now()-c.t<
 const GH="discord airbnb reddit coinbase figma stripe cloudflare databricks gitlab elastic mongodb twilio okta instacart datadog robinhood lyft pinterest dropbox asana groww rubrik scaleai intercom brex anthropic toast samsara observeai".split(" ");
 const LV="palantir cred meesho zeta paytm".split(" ");
 const AB="ashby linear notion sarvam supabase cohere ramp openai".split(" ");
+const RCAT={sw:"software-dev",be:"software-dev",fe:"software-dev",au:"software-dev",ds:"data",da:"data",mk:"marketing",cw:"writing",sl:"sales",sp:"customer-support",hr:"hr",fi:"finance-legal",dz:"design",pd:"product",op:"business",en:"all-others",ed:"all-others"};
+const JIND={mk:"marketing",cw:"copywriting",sl:"sales",sp:"supporting",hr:"hr",fi:"finance",dz:"design-multimedia",pd:"product",op:"management",ds:"data-science",da:"data-science",sw:"programming",be:"programming",fe:"programming",au:"programming"};
+const ROK={mk:"marketing",sl:"sales",sp:"customer support",hr:"hr",fi:"finance",dz:"design",cw:"writing",pd:"product",op:"management",ds:"machine learning",da:"data",sw:"dev",be:"backend",fe:"frontend"};
+const myFams=()=>{const r=S.profile.roles||[];return r.length?r.slice(0,3):["sw"]};
 const SOURCES=[
- {id:"Remotive",run:async()=>{const q=(S.profile.skills[0]||"software").toLowerCase();const d=await cached("remotive_"+q,6,()=>getJSON("https://remotive.com/api/remote-jobs?search="+encodeURIComponent(q)+"&limit=100"));
-   return d.jobs.map(x=>mk({source:"Remotive",id:x.id,title:x.title,company:x.company_name,url:x.url,location:x.candidate_required_location,remote:true,type:x.job_type,posted:ts(x.publication_date),desc:x.description,tags:x.tags||[],salary:x.salary}))}},
- {id:"RemoteOK",run:async()=>{const d=await getJSON("https://remoteok.com/api");return d.filter(x=>x.position).map(x=>mk({source:"RemoteOK",id:x.id,title:x.position,company:x.company,url:x.url||("https://remoteok.com/remote-jobs/"+x.slug),location:x.location||"",remote:true,posted:ts(x.date),desc:x.description,tags:x.tags||[],salary:x.salary_min?("$"+x.salary_min+"–"+x.salary_max):""}))}},
- {id:"Jobicy",run:async()=>{const out=[];for(const geo of["india","apac",""]){try{const d=await getJSON("https://jobicy.com/api/v2/remote-jobs?count=100"+(geo?"&geo="+geo:""));(d.jobs||[]).forEach(x=>out.push(mk({source:"Jobicy",id:x.id,title:x.jobTitle,company:x.companyName,url:x.url,location:x.jobGeo,remote:true,type:(x.jobType||[])[0],level:x.jobLevel,posted:ts(x.pubDate),desc:x.jobDescription||x.jobExcerpt,tags:x.jobIndustry||[]})))}catch(e){}}return out}},
- {id:"WeWorkRemotely",run:async()=>{const cats=["remote-programming-jobs","remote-full-stack-programming-jobs","remote-back-end-programming-jobs","remote-front-end-programming-jobs","remote-devops-sysadmin-jobs","remote-sales-and-marketing-jobs","remote-product-jobs","remote-customer-support-jobs","remote-design-jobs","all-other-remote-jobs"];const out=[];
+ {id:"Remotive",run:async()=>{const cats=[...new Set(myFams().map(f=>RCAT[f]).filter(Boolean))];const q=(S.profile.skills[0]||"").toLowerCase();const urls=cats.map(c=>["remotive_c_"+c,"https://remotive.com/api/remote-jobs?category="+c+"&limit=150"]);if(q)urls.push(["remotive_"+q,"https://remotive.com/api/remote-jobs?search="+encodeURIComponent(q)+"&limit=100"]);
+   const out=[];await Promise.all(urls.map(async([k,u])=>{try{const d=await cached(k,6,()=>getJSON(u));(d.jobs||[]).forEach(x=>out.push(mk({source:"Remotive",id:x.id,title:x.title,company:x.company_name,url:x.url,location:x.candidate_required_location,remote:true,type:x.job_type,posted:ts(x.publication_date),desc:x.description,tags:x.tags||[],salary:x.salary})))}catch(e){}}));return out}},
+ {id:"RemoteOK",run:async()=>{const tags=[...new Set(myFams().map(f=>ROK[f]).filter(Boolean))];const urls=["https://remoteok.com/api",...tags.map(t=>"https://remoteok.com/api?tag="+encodeURIComponent(t))];const out=[];
+   await Promise.all(urls.map(async u=>{try{const d=await getJSON(u);d.filter(x=>x.position).forEach(x=>out.push(mk({source:"RemoteOK",id:x.id,title:x.position,company:x.company,url:x.url||("https://remoteok.com/remote-jobs/"+x.slug),location:x.location||"",remote:true,posted:ts(x.date),desc:x.description,tags:x.tags||[],salary:x.salary_min?("$"+x.salary_min+"–"+x.salary_max):""})))}catch(e){}}));return out}},
+ {id:"Jobicy",run:async()=>{const out=[];const inds=[...new Set(myFams().map(f=>JIND[f]).filter(Boolean))];const combos=[];for(const geo of["india","apac",""]){combos.push([geo,""]);inds.forEach(i=>combos.push([geo,i]))}for(const[geo,ind] of combos){try{const d=await getJSON("https://jobicy.com/api/v2/remote-jobs?count=100"+(geo?"&geo="+geo:"")+(ind?"&industry="+ind:""));(d.jobs||[]).forEach(x=>out.push(mk({source:"Jobicy",id:x.id,title:x.jobTitle,company:x.companyName,url:x.url,location:x.jobGeo,remote:true,type:(x.jobType||[])[0],level:x.jobLevel,posted:ts(x.pubDate),desc:x.jobDescription||x.jobExcerpt,tags:x.jobIndustry||[]})))}catch(e){}}return out}},
+ {id:"WeWorkRemotely",run:async()=>{const cats=["remote-programming-jobs","remote-full-stack-programming-jobs","remote-back-end-programming-jobs","remote-front-end-programming-jobs","remote-devops-sysadmin-jobs","remote-sales-and-marketing-jobs","remote-product-jobs","remote-customer-support-jobs","remote-design-jobs","remote-management-and-finance-jobs","remote-human-resources-jobs","all-other-remote-jobs"];const out=[];
    await Promise.all(cats.map(async c=>{try{const x=new DOMParser().parseFromString(await getText("https://weworkremotely.com/categories/"+c+".rss"),"text/xml");x.querySelectorAll("item").forEach(it=>{const g=t=>it.getElementsByTagName(t)[0]?.textContent||"";const tt=g("title"),i=tt.indexOf(":");out.push(mk({source:"WeWorkRemotely",id:g("guid")||g("link"),title:i>0?tt.slice(i+1).trim():tt,company:i>0?tt.slice(0,i).trim():"",url:g("link"),location:g("region"),remote:true,type:g("type"),posted:ts(g("pubDate")),desc:g("description")}))})}catch(e){}}));return out}},
  {id:"HN Who's Hiring",run:async()=>{const h=await getJSON("https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=3");const st=h.hits.find(x=>/who is hiring/i.test(x.title));if(!st)return[];
    const out=[];const d=await getJSON("https://hn.algolia.com/api/v1/search_by_date?tags=comment,story_"+st.objectID+"&hitsPerPage=1000");
-   (d.hits||[]).filter(c=>!c.parent_id||c.parent_id==+st.objectID).forEach(c=>{const t=plain((c.comment_text||"").replace(/<p>/g,"\n"));const first=t.split("\n")[0].slice(0,160);if(!first.includes("|")||/seeking|looking for (work|a job|opportunit)|open to work|available for|hire me/i.test(t.slice(0,260)))return;const parts=first.split("|").map(s=>s.trim());out.push(mk({source:"HN Who's Hiring",id:c.objectID,title:parts.slice(1,3).join(" · ")||first,company:parts[0],url:"https://news.ycombinator.com/item?id="+c.objectID,location:parts.slice(1).find(p=>/remote|india|onsite|hybrid|[A-Z][a-z]+,/.test(p))||"",remote:/remote/i.test(first)?true:null,posted:ts(c.created_at),desc:t,direct:true}))});return out}},
+   (d.hits||[]).filter(c=>!c.parent_id||c.parent_id==+st.objectID).forEach(c=>{const t=plain((c.comment_text||"").replace(/<p>/g,"\n"));const first=t.split("\n")[0].slice(0,160);if(!first.includes("|")||/seeking|looking for (work|a job|opportunit)|open to work|available for|hire me/i.test(t.slice(0,260)))return;const parts=first.split("|").map(s=>s.trim());const links=[...String(c.comment_text||"").matchAll(/href="([^"]+)"/g)].map(m=>m[1].replace(/&#x2F;/g,"/").replace(/&amp;/g,"&").replace(/&#x3D;/g,"=").replace(/&#x3F;/g,"?")).filter(u=>/^https?:\/\//i.test(u)&&!/ycombinator\.com|linkedin\.com\/in\//i.test(u));const au=links.find(u=>/career|jobs|apply|greenhouse|lever|ashby|workable|recruitee|notion\.site|wellfound|boards\./i.test(u))||links[0]||"";
+    const j=mk({source:"HN Who's Hiring",id:c.objectID,title:parts.slice(1,3).join(" · ")||first,company:parts[0],url:"https://news.ycombinator.com/item?id="+c.objectID,location:parts.slice(1).find(p=>/remote|india|onsite|hybrid|[A-Z][a-z]+,/.test(p))||"",remote:/remote/i.test(first)?true:null,posted:ts(c.created_at),desc:t,direct:true,applyUrl:au});if(j&&(j.emails.length||j.applyUrl))out.push(j)});return out}},
  ...GH.map(s=>({id:"Greenhouse·"+s,grp:"Company career pages",run:async()=>{const d=await getJSON("https://boards-api.greenhouse.io/v1/boards/"+s+"/jobs");return(d.jobs||[]).map(x=>mk({source:"Greenhouse·"+s,id:x.id,title:x.title,company:x.company_name||s,url:x.absolute_url,location:x.location?.name,posted:ts(x.first_published||x.updated_at),direct:true}))}})),
  ...LV.map(s=>({id:"Lever·"+s,grp:"Company career pages",run:async()=>{const d=await getJSON("https://api.lever.co/v0/postings/"+s+"?mode=json");return d.map(x=>mk({source:"Lever·"+s,id:x.id,title:x.text,company:s,url:x.hostedUrl,location:(x.categories?.allLocations||[x.categories?.location]).filter(Boolean).join(", "),remote:x.workplaceType==="remote"?true:x.workplaceType==="onsite"?false:null,mode:x.workplaceType,type:x.categories?.commitment,posted:x.createdAt,desc:x.descriptionPlain,tags:[x.categories?.team].filter(Boolean),direct:true}))}})),
  ...AB.map(s=>({id:"Ashby·"+s,grp:"Company career pages",run:async()=>{const d=await getJSON("https://api.ashbyhq.com/posting-api/job-board/"+s);return(d.jobs||[]).filter(x=>x.isListed!==false).map(x=>mk({source:"Ashby·"+s,id:x.id,title:x.title,company:s,url:x.jobUrl,location:x.location,remote:x.isRemote?true:null,mode:x.workplaceType,type:x.employmentType,posted:ts(x.publishedAt),desc:x.descriptionPlain,tags:[x.department,x.team].filter(Boolean),direct:true}))}})),
@@ -834,7 +1092,7 @@ const CACHE={open(){return new Promise((res,rej)=>{if(!window.indexedDB)return r
  async put(jobs){try{const d=await this.open();d.transaction("k","readwrite").objectStore("k").put({t:Date.now(),jobs:jobs.map(j=>Object.assign({},j,{desc:(j.desc||"").slice(0,1500)}))},"jobs")}catch(e){}}};
 function prog(){const p=$("#prog"),i=$("#prog i");if(!p)return;if(!S.prog){i.style.width="100%";setTimeout(()=>{if(!S.prog)p.style.opacity=0},400);return}p.style.opacity=1;i.style.width=Math.max(4,Math.round(100*S.prog.done/S.prog.total))+"%"}
 async function loadAll(){
-  if(loading)return;loading=true;
+  if(loading)return;loading=true;S.loadedKey=(S.profile.roles||[]).join(",");
   if(S.jobs.length)S.stage={jobs:[],byId:new Map()};else{S.jobs=[];S.byId=new Map();S.stage=null}
   S.srcs={};const list=[...SOURCES,...S.custom.map(c=>({id:c.kind+"·"+c.slug,run:()=>runCustom(c)}))];
   list.forEach(s=>S.srcs[s.id]={n:0,st:"ld"});S.prog={done:0,total:list.length};prog();renderSourcesIfOpen();
@@ -853,16 +1111,17 @@ function softUpdate(final){
   const a=$(".tA b");if(a)a.textContent=S.ranked.length;const sp=$(".tA>span");if(sp)sp.textContent="from "+S.jobs.length+" openings"+(final?"":" · still loading…");
   let b=$("#newbar");if(!b){b=document.createElement("button");b.id="newbar";b.className="b s";b.style.cssText="width:100%;margin-bottom:10px";const d=$("#diag");d.parentNode.insertBefore(b,d)}
   b.textContent="Updated: "+S.ranked.length+" matches now. Tap to refresh the view";b.onclick=()=>{S.interacted=false;b.remove();renderMatches()}}
-const renderSourcesIfOpen=()=>{if(!$("#v-sources").classList.contains("hide"))renderSources()};
+const renderSourcesIfOpen=()=>{};
 
 /* ================= ranking ================= */
 function score(j){
   const P=S.profile,mine=new Set([...P.skills,...(S.hypo||[])]),F=S.prefs;
   const hit=[...j.sk].filter(s=>mine.has(s)),tHit=[...j.tSk].filter(s=>mine.has(s));
   const denom=Math.max(3,Math.min(j.sk.size,8));
-  let skill=j.sk.size?Math.min(1,(hit.length+tHit.length*0.7)/denom):0.15;
-  const fams=P.roles.length?P.roles:[];let role=0;const tl=(j.title+" "+j.tags.join(" ")).toLowerCase();
-  if(fams.some(f=>FAMS[f][1].test(tl)))role=1;else if(tHit.length)role=0.7;else if(!fams.length)role=0.3;
+  const fams=P.roles.length?P.roles:[];const jf=famOf(j);let role=0;
+  if(fams.includes(jf))role=1;else if(fams.some(r=>(ADJ[r]||[]).includes(jf)))role=.5;else if(tHit.length)role=.5;else if(!fams.length)role=.3;
+  let skill=j.sk.size?Math.min(1,(hit.length+tHit.length*0.7)/denom):(role===1?0.4:0.15);
+  if(role===1&&hit.length===0&&j.sk.size)skill=Math.max(skill,.2);
   const L=S.prefs.levels;let lvl=({intern:L.includes("intern")?1:L.includes("entry")?.7:.2,entry:L.includes("entry")?1:L.includes("intern")?.8:.6,mid:L.includes("mid")?1:L.includes("entry")?.55:.3,senior:L.includes("senior")?1:0.05})[j.level];
   const mode=({remote:F.modes.includes("remote"),hybrid:F.modes.includes("hybrid"),onsite:F.modes.includes("onsite"),unknown:true})[j.mode]?1:0.2;
   const age=j.posted?(now-j.posted)/DAY:null;const rec=age==null?.5:age<=3?1:age<=7?.9:age<=14?.75:age<=30?.55:age<=60?.3:.1;
@@ -887,6 +1146,7 @@ function reason(j,m,skipQ){
   if(!(locOK||remOK))return"location";
   if(F.posted&&j.posted&&(now-j.posted)/DAY>F.posted)return"older than "+F.posted+" days";
   if(F.hideMismatch&&m.mismatch)return"needs more experience / other batch";
+  if(F.fieldOnly!==false&&!famOK(S.profile.roles,famOf(j),m.hit.length+[...j.tSk].filter(x=>S.profile.skills.includes(x)).length))return"different field";
   if(m.s<F.minScore)return"below min match";
   if(F.sources.length&&!F.sources.some(s=>j.source.startsWith(s)))return"source filter";
   if(S.skip&&S.skip[j.id])return"skipped";
@@ -898,7 +1158,7 @@ function reason(j,m,skipQ){
 }
 const passes=(j,m)=>!reason(j,m);
 function rank(){
-  if(!S.profile.skills.length){S.ranked=[];return}
+  if(!S.profile.skills.length&&!S.profile.roles.length){S.ranked=[];return}
   S.all=S.jobs.map(j=>({j,m:score(j)}));applyFilters();
 }
 const PAGE=20;
@@ -911,7 +1171,7 @@ function applyFilters(){const fk=JSON.stringify(S.prefs)+(S.hypo||"");if(fk!==S.
 /* ================= matches view ================= */
 function renderMatches(){
   const F=S.prefs;
-  if(!S.profile.skills.length){$("#v-matches").innerHTML='<div class="card">Upload your CV first (step 1) so I can match openings to your real skills.</div>';return}
+  if(!S.profile.skills.length&&!S.profile.roles.length){$("#v-matches").innerHTML='<div class="card">Upload your CV first (step 1) so I can match openings to your real skills.</div>';return}
   if(!S.all)rank();
   const srcN={};S.jobs.forEach(j=>{const k=j.source.split("·")[0];srcN[k]=(srcN[k]||0)+1});
   const vc=(()=>{const v=F.via;F.via="all";let e=0,w=0;(S.all||[]).forEach(x=>{if(passes(x.j,x.m))x.j.emails.length?e++:w++});F.via=v;return{e,w}})();
@@ -926,10 +1186,10 @@ function renderMatches(){
    <details open><summary>Posted within</summary><select id="posted" style="width:100%">${[[1,"24 hours"],[3,"3 days"],[7,"7 days"],[14,"14 days"],[30,"30 days"],[60,"60 days"],[0,"Any time"]].map(([v,l])=>`<option value="${v}" ${F.posted==v?"selected":""}>${l}</option>`).join("")}</select></details>
    <details open><summary>Min match: <span id="msv">${F.minScore}</span>%</summary><input type="range" id="ms" min="0" max="90" value="${F.minScore}" style="width:100%"></details>
    <details><summary>Eligibility guard</summary>
+     <label class="sm"><input type="checkbox" id="fo" ${F.fieldOnly!==false?"checked":""}> Only show jobs in my field</label><br>
      <label class="sm"><input type="checkbox" id="hm" ${F.hideMismatch?"checked":""}> Hide jobs needing more experience or other batch</label><br>
      <label class="sm"><input type="checkbox" id="hr" ${F.hideRestricted?"checked":""}> Hide remote jobs restricted to other regions</label><br>
      <label class="sm"><input type="checkbox" id="ha" ${F.hideApplied?"checked":""}> Hide already applied</label></details>
-   <details><summary>Sources</summary>${Object.keys(srcN).map(s=>tg(F.sources,"sources",s,s+" ("+srcN[s]+")")).join("")||'<span class="mut sm">loading…</span>'}</details>
    <details><summary>Sort</summary><select id="sort" style="width:100%"><option value="match" ${F.sort==="match"?"selected":""}>Best match</option><option value="new" ${F.sort==="new"?"selected":""}>Newest first</option></select></details>
   </aside><div>
   <div class="msum"><b>${S.ranked.length}</b> matches<span>·</span>${questN()}/5 applied today<span>·</span>${sentToday()}/${DAILY_MAX} emails</div>
@@ -944,7 +1204,7 @@ function renderMatches(){
   const on=(id,fn,ev="change")=>{const el=$(id);if(el)el.addEventListener(ev,fn)};
   let qt=null;on("#q",e=>{clearTimeout(qt);const v=e.target.value;qt=setTimeout(()=>{F.q=v;saveF();applyFilters();drawList()},180)},"input");on("#locs",e=>{F.locs=e.target.value;saveF();applyFilters();drawList()});
   on("#posted",e=>{F.posted=+e.target.value;saveF();applyFilters();drawList()});on("#ms",e=>{F.minScore=+e.target.value;$("#msv").textContent=F.minScore;saveF();applyFilters();drawList()},"input");
-  on("#hm",e=>{F.hideMismatch=e.target.checked;saveF();applyFilters();drawList()});on("#hr",e=>{F.hideRestricted=e.target.checked;saveF();applyFilters();drawList()});on("#ha",e=>{F.hideApplied=e.target.checked;saveF();applyFilters();drawList()});
+  on("#fo",e=>{F.fieldOnly=e.target.checked;saveF();applyFilters();drawList()});on("#hm",e=>{F.hideMismatch=e.target.checked;saveF();applyFilters();drawList()});on("#hr",e=>{F.hideRestricted=e.target.checked;saveF();applyFilters();drawList()});on("#ha",e=>{F.hideApplied=e.target.checked;saveF();applyFilters();drawList()});
   on("#sort",e=>{F.sort=e.target.value;saveF();applyFilters();drawList()});
   on("#reset",()=>{Object.assign(F,{levels:["intern","entry"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Remote",posted:30,minScore:20,hideMismatch:true,hideRestricted:true,hideApplied:true,sort:"match",q:"",sources:[]});saveF();applyFilters();renderMatches()},"click");
   on("#reload",()=>{S.all=null;loadAll();renderMatches()},"click");on("#gap",levelModal,"click");on("#bulk",bulkModal,"click");on("#auto",autoModal,"click");on("#hid",()=>{S.prefs.hiddenOnly=!S.prefs.hiddenOnly;LS.set("mp_prefs",S.prefs);applyFilters();renderMatches();toast(S.prefs.hiddenOnly?"Showing only hiring posts by founders and managers":"Showing all jobs")},"click");on("#fu",followupModal,"click");on("#queue",queueModal,"click");if($("#hy_off"))$("#hy_off").onclick=()=>{S.hypo=null;S.all=null;renderMatches()};$("#via").onclick=e=>{const b=e.target.closest("[data-via]");if(!b)return;F.via=b.dataset.via;saveF();applyFilters();renderMatches()};$("#modes").onclick=e=>{const b=e.target.closest("[data-md]");if(b)setMode(b.dataset.md)};
@@ -958,15 +1218,15 @@ function diag(){
   if(!S.jobs.length&&!loading){h=`<div class="card"><b>No openings could be loaded.</b><div class="sm mut">${errs.length?"Errors: "+esc(errs.slice(0,3).map(([k,v])=>k+": "+v.msg).join(" · ")):"Nothing was fetched yet."}</div><div class="sm" style="margin-top:6px"><b>You are probably viewing this file inside a preview window (chat app / file viewer), which blocks all internet access.</b><br>Fix: download MatchPoint.html, then open <b>Chrome</b> and press <b>Ctrl+O</b> (or drag the file into a Chrome tab) and choose it. Then upload your CV again and press Refresh. The address bar should start with <code>file:///</code>.</div></div>`}
   else if(S.jobs.length&&!S.ranked.length){const c={};S.all.forEach(({j,m})=>{const r=reason(j,m);if(r)c[r]=(c[r]||0)+1});
    h=`<div class="card"><b>${S.jobs.length} openings loaded${ldN?" (still loading more)":""}, but your filters hide all of them.</b><div class="sm mut" style="margin:6px 0">Hidden because of:</div>${Object.entries(c).sort((a,b)=>b[1]-a[1]).map(([k,v])=>`<span class="chip w">${esc(k)}: ${v}</span>`).join("")}<div style="margin-top:8px"><button class="b" id="relax">Show me everything relevant</button></div></div>`}
-  else if(errs.length&&!loading){h=`<div class="sm mut" style="margin:0 0 8px">${okN} sources loaded, ${errs.length} failed (see Sources tab).</div>`}
+  else if(errs.length&&!loading){h=`<div class="sm mut" style="margin:0 0 8px">${okN} sources loaded, ${errs.length} failed.</div>`}
   el.innerHTML=h;const r=$("#relax");if(r)r.onclick=()=>{Object.assign(F,{levels:["intern","entry","mid"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Bengaluru, Hyderabad, Pune, Mumbai, Remote",posted:60,minScore:0,hideMismatch:false,hideRestricted:true,hideApplied:false,q:"",sources:[]});saveF();applyFilters();renderMatches()};
 }
-function listCard({j,m}){const t=S.track[j.id];return `<div class="card job" data-id="${esc(j.id)}"><div class="grow"><span class="sc">${m.s}</span>
+function listCard({j,m}){const t=S.track[j.id];return `<div class="card job" data-id="${esc(j.id)}"><div class="grow"><span class="sc" style="--s:${m.s};--rc:${m.s>=80?"#22c55e":m.s>=60?"#f59e0b":"#94a3b8"}"><b>${m.s}</b></span>
    <h3><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3>
    <div class="sm"><b>${esc(j.company)}</b> · ${esc(j.location||(j.remote?"Remote":"Location n/a"))}</div>
    <div class="meta">${esc(j.source.split("·")[0])} · ${j.type==="unknown"?"type n/a":esc(j.type)} · ${esc(j.mode==="unknown"?"mode n/a":j.mode)} · ${ago(j.posted)}${j.salary?" · "+esc(j.salary):""}</div><div class="chips" style="margin-top:4px">${badges(j)}<span class="chip gr">${esc(j.source.split("·")[0])}${j.direct?" · direct":""}</span><span class="chip gr">${j.type==="unknown"?"type n/a":esc(j.type)}</span><span class="chip gr">${esc(j.mode==="unknown"?"mode n/a":j.mode)}</span><span class="chip gr">${ago(j.posted)}</span>${j.salary?`<span class="chip gr">${esc(j.salary)}</span>`:""}${j.emails.length?'<span class="chip ok">email in posting</span>':""}${m.flags.map(f=>`<span class="chip ${f[0]}">${esc(f[1])}</span>`).join("")}</div>
    <div style="margin-top:4px">${m.hit.map(s=>`<span class="chip ok">✓ ${esc(s)}</span>`).join("")}${m.miss.map(s=>`<span class="chip gr">+ ${esc(s)}</span>`).join("")}</div>
-   <div class="acts">${j.emails.length?`<button class="b" data-a="mail">⚡ Apply by email</button><button class="b g" data-a="apply">${isHidden(j)?"View post":"Apply on website"} ↗</button>`:`<button class="b" data-a="apply">Apply on website ↗</button>${FIND.key()?`<button class="b s" data-a="mail">✉ Find email &amp; apply</button>`:""}`}<button class="b g" data-a="lab">🔬 Job Lab</button><button class="b g" data-a="save">${t?(t.status==="saved"?"★ Saved":"✓ "+t.status):"☆ Save"}</button><button class="b g" data-a="more">${S.open.has(j.id)?"Hide":"Details"}</button></div>
+   <div class="acts">${j.emails.length?`<button class="b" data-a="mail">⚡ Apply by email</button><button class="b g" data-a="apply">${(isHidden(j)&&!j.applyUrl)?"View post":"Apply on website"} ↗</button>`:`<button class="b" data-a="apply">Apply on website ↗</button>${FIND.key()?`<button class="b s" data-a="mail">✉ Find email &amp; apply</button>`:""}`}<button class="b g" data-a="lab">🔬 Job Lab</button><button class="b g" data-a="save">${t?(t.status==="saved"?"★ Saved":"✓ "+t.status):"☆ Save"}</button><button class="b g" data-a="more">${S.open.has(j.id)?"Hide":"Details"}</button></div>
    ${S.open.has(j.id)?`<div class="desc">${esc(j.desc||"No description from this source. Open the posting for details.")}</div>`:""}
   </div><div class="stub"><b>${m.s}</b><small>match</small><i class="gate" style="background:${FCOL[famOf(j)]}"></i></div></div>`}
 function drawList(){
@@ -985,7 +1245,7 @@ document.addEventListener("click",e=>{
   if(e.target.id==="sent"){S.shown+=PAGE;drawList();return}
   const b=e.target.closest("[data-a]");if(!b)return;const card=b.closest("[data-id]");if(!card)return;const id=card.dataset.id;const x=S.all.find(y=>y.j.id===id);if(!x)return;
   const a=b.dataset.a;S.interacted=true;
-  if(a==="apply"){openApply(x.j.url);track(x.j,"applied");toast("Opened. Marked as applied in Tracker (change it there if you did not finish)");drawList()}
+  if(a==="apply"){openApply(applyTo(x.j));track(x.j,"applied");toast("Opened. Marked as applied in Tracker (change it there if you did not finish)");drawList()}
   else if(a==="save"){const t=S.track[id];if(t&&t.status==="saved"){delete S.track[id]}else if(!t)track(x.j,"saved");saveT();drawList();$("#nTrack").textContent=Object.keys(S.track).length}
   else if(a==="more"){S.open.has(id)?S.open.delete(id):S.open.add(id);drawList()}
   else if(a==="mail")mailModal(x);
@@ -1149,8 +1409,7 @@ function renderSources(){
 
 /* ================= creative layer: deck, orbit, quest, confetti ================= */
 S.mode=LS.get("mp_mode","deck");S.skip=LS.get("mp_skip",{});S.seen=new Set();
-const FCOL={sw:"#7cc6ff",be:"#8ff0c0",fe:"#ff9ad5",ds:"#ffd23f",da:"#ffb36b",au:"#c3a6ff",mk:"#ff8a7a",sl:"#9be7ff",op:"#b9f27c",pd:"#ffc4e8",sp:"#dcdcdc"};
-function famOf(j){const t=(j.title+" "+j.tags.join(" ")).toLowerCase();for(const k in FAMS)if(FAMS[k][1].test(t))return k;return"sw"}
+const FCOL={sw:"#7cc6ff",be:"#8ff0c0",fe:"#ff9ad5",ds:"#ffd23f",da:"#ffb36b",au:"#c3a6ff",mk:"#ff8a7a",sl:"#9be7ff",op:"#b9f27c",pd:"#ffc4e8",sp:"#dcdcdc",cw:"#ffd6a5",hr:"#bde0fe",fi:"#a7e8c3",dz:"#f7a8d8",en:"#cdb4db",ed:"#fdffb6",oth:"#d9d9d9"};
 function confetti(){const c=document.createElement("canvas");c.style.cssText="position:fixed;inset:0;pointer-events:none;z-index:95";c.width=innerWidth;c.height=innerHeight;document.body.appendChild(c);const g=c.getContext("2d"),K=["#ff5a36","#ffd23f","#8ff0c0","#7cc6ff","#ff9ad5"];const P=Array.from({length:110},()=>({x:innerWidth/2,y:innerHeight*.72,vx:(Math.random()-.5)*16,vy:-Math.random()*17-5,r:Math.random()*6+3,c:K[Math.random()*5|0],a:Math.random()*6}));let t=0;(function f(){t++;g.clearRect(0,0,c.width,c.height);P.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.a+=.22;g.fillStyle=p.c;g.save();g.translate(p.x,p.y);g.rotate(p.a);g.fillRect(-p.r,-p.r/2,p.r*2,p.r);g.restore()});t<120?requestAnimationFrame(f):c.remove()})()}
 function questN(){const d=new Date().toDateString();return Object.values(S.track).filter(t=>t.status!=="saved"&&t.date&&new Date(t.date).toDateString()===d).length}
 function questHTML(){const n=questN();return `<div class="quest"><b>Daily quest</b><span class="stars">${[0,1,2,3,4].map(i=>`<i class="${i<n?"on":""}">★</i>`).join("")}</span><span class="mut sm">${n>=5?"Quest done! Go celebrate 🎉":n+"/5 applications today"}</span></div>`}
@@ -1160,19 +1419,21 @@ function mono(c){const w=String(c).replace(/[^A-Za-z0-9 ]/g,"").trim().split(/\s
 function deckCard(x,i){const{j,m}=x,col=FCOL[famOf(j)],lvl={intern:"Intern",entry:"Entry",mid:"Mid",senior:"Senior"}[j.level]||j.level;
  return `<div class="dcard" data-id="${esc(j.id)}" style="--c:${col};--i:${i}" ${i===0?"data-top":""}><div class="stamp s-apply">APPLY</div><div class="stamp s-skip">SKIP</div><div class="stamp s-save">SAVED</div>
  <div class="dhead"><span class="mono">${esc(j.source.split("·")[0])}</span><span class="mono">${ago(j.posted)}</span></div>
+ <div class="dtop2"><span class="dav2" style="background:${col}">${esc(mono(j.company))}</span><span class="dwho"><b>${esc(j.company)}</b><small>${esc(j.source.split("·")[0])} · ${ago(j.posted)}</small></span><span class="rg2" style="--s:${m.s};--rc:${m.s>=80?"#22c55e":m.s>=60?"#f59e0b":"#94a3b8"}"><b>${m.s}</b></span></div>
  <div class="route"><div class="rt"><small>From</small><b>You</b></div><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h100" stroke="currentColor" stroke-dasharray="2 5" stroke-width="2"/><path d="M96 5l20 7-20 7 4-7z" fill="currentColor"/></svg><div class="rt r"><small>To</small><b class="av" style="background:${col}">${esc(mono(j.company))}</b></div></div>
  <h3 class="dtitle">${esc(j.title)}</h3><div class="dco2">${esc(j.company)}${j.location?" · "+esc(j.location.slice(0,34)):""}</div>
+ <div class="dmeta">${[j.location?"📍 "+esc(j.location.slice(0,26)):"",j.type!=="unknown"?"💼 "+esc(j.type):"",j.mode!=="unknown"?"🏠 "+esc(j.mode):"",esc(lvl)].filter(Boolean).map(x=>`<span>${x}</span>`).join("")}</div>
  <div class="fields"><div><small>Type</small><b>${j.type==="unknown"?"n/a":esc(j.type)}</b></div><div><small>Mode</small><b>${j.mode==="unknown"?"n/a":esc(j.mode)}</b></div><div><small>Level</small><b>${esc(lvl)}</b></div><div><small>Skills</small><b>${m.hit.length}/${j.sk.size||"?"}</b></div></div>
  <div class="dchips"><span class="chip ${j.emails.length?"ok":"gr"}">${j.emails.length?"✉ Email apply":"🔗 Website apply"}</span>${badges(j)}${m.hit.slice(0,4).map(s=>`<span class="chip ok">${esc(s)}</span>`).join("")}${m.miss.slice(0,2).map(s=>`<span class="chip gr">+ ${esc(s)}</span>`).join("")}${m.flags.map(f=>`<span class="chip ${f[0]}">${esc(f[1])}</span>`).join("")}</div>
  <p class="dd">${esc((j.desc||"").slice(0,200))||"Open the posting for the full description."}</p>
- <div class="dstub" style="--s:${m.s}%"><div class="mbar"><i></i></div>${barcode(j.id)}<div class="dscore"><b data-count="${m.s}">${i===0?0:m.s}</b><small>match</small></div></div></div>`}
+ <div class="dstub" style="--s:${m.s}%"><div class="dfit"><b>${m.hit.length}/${j.sk.size||"?"}</b> skills match<small>Tap card for details</small></div>${barcode(j.id)}<div class="dscore"><b data-count="${m.s}">${i===0?0:m.s}</b><small>match</small></div></div></div>`}
 function drawDeck(L){
   const q=S.ranked.filter(x=>!S.seen.has(x.j.id)&&!S.skip[x.j.id]);const cur=q.slice(0,3);
   if(!cur.length){L.innerHTML=`<div class="card center empty">${PIP(S.ranked.length?"cheer":"think",92)}<div class="hand">${S.ranked.length?"You reached the end of the deck!":"Nothing to swipe yet"}</div><p class="mut">${S.ranked.length?"Loosen the filters, press Refresh, or reset the skipped ones.":"Sources are still loading or filters hide everything."}</p>${Object.keys(S.skip).length?'<button class="b s" id="unskip">Bring back skipped</button>':""}</div>`;const u=$("#unskip");if(u)u.onclick=()=>{S.skip={};LS.set("mp_skip",{});S.seen=new Set();applyFilters();drawList()};return}
   L.innerHTML=`<div class="deckwrap"><div class="deck" id="deck">${cur.map(deckCard).reverse().join("")}</div>
   <div class="deckbtns"><button class="rb n" id="dn" title="Skip">✕</button><button class="rb sv" id="dsv" title="Save">★</button><button class="rb ml" id="dml" title="Email">✉</button><button class="rb ml" id="dlab" title="Job Lab">🔬</button><button class="rb y" id="dy" title="Apply">✓</button></div>
-  <div class="mut sm center">${q.length} left in deck · drag the card or use ← ↑ → keys</div></div>`;
-  const top=$("[data-top]",L);if(!top)return;countUp($("b[data-count]",top));
+  <div class="mut sm center">${q.length} left in deck · drag the card or use ← ↑ → keys</div><button class="swhelp" id="swhelp" type="button">How swiping works</button></div>`;
+  const top=$("[data-top]",L);if(!top)return;countUp($("b[data-count]",top));setTimeout(swipeTip,500);const sh=$("#swhelp");if(sh)sh.onclick=()=>swipeTip(true);
   const id=top.dataset.id,x=S.all.find(y=>y.j.id===id);
   let sx=0,sy=0,dx=0,dy=0,on=false,moved=0,raf=0,hit=0,hist=[];const st=n=>$(".s-"+n,top),deckEl=$("#deck",L);
   const GL={right:"34,197,94",left:"239,68,68",up:"59,130,246"};
@@ -1203,7 +1464,7 @@ function swipe(dir,x,el,from){S.interacted=true;
   el.style.setProperty("--glow",`rgba(${{right:"34,197,94",left:"239,68,68",up:"59,130,246"}[dir]},.9)`);
   el.style.transition=`transform ${dur}ms cubic-bezier(.3,.6,.3,1),opacity ${dur}ms ease-in`;
   requestAnimationFrame(()=>{el.style.transform=`translate3d(${tx}px,${ty}px,0) rotate(${rot}deg)`;el.style.opacity=0;deckEl.style.setProperty("--p","1")});
-  if(dir==="right"){if(j.emails.length){setTimeout(()=>mailModal(x),250);toast("Review and send your email")}else{openApply(j.url);track(j,"applied");confetti();toast("Applied ✓ (link opened). Logged in Tracker.")}}
+  if(dir==="right"){if(j.emails.length){setTimeout(()=>mailModal(x),250);toast("Review and send your email")}else{openApply(applyTo(j));track(j,"applied");confetti();toast("Applied ✓ (link opened). Logged in Tracker.")}}
   else if(dir==="up"){if(!S.track[j.id])track(j,"saved");toast("Saved ★")}
   else{S.skip[j.id]=1;LS.set("mp_skip",S.skip)}
   S.seen.add(j.id);$("#nTrack").textContent=Object.keys(S.track).length;
@@ -1334,6 +1595,7 @@ function hypoBanner(){return S.hypo&&S.hypo.length?`<div class="card verdict w" 
 
 /* ================= v13: Autopilot + Apply queue ================= */
 const DAILY_MAX=10;
+const applyTo=j=>j.applyUrl||j.url;
 function openApply(url){let w=null;try{w=window.open(url,"mp_apply")}catch(e){}if(!w){window.open(url,"_blank","noopener");return}try{w.opener=null}catch(e){}}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const AU={run:false,stop:false,log:[],sent:0,left:0};
@@ -1411,7 +1673,7 @@ function queueModal(){
     <p class="sm">Step 1: open the posting and apply there. Your tailored note is copied so you can paste it into the cover letter or message box.</p>
     <textarea id="q_t" style="min-height:150px">${esc(d.body)}</textarea>
     <div class="mut sm" style="margin:6px 0">Shortcuts: O open · D done · S skip. Postings reuse one tab, so your tabs stay clean.</div><div class="row" style="margin-top:8px"><button class="b" id="q_o">Open posting + copy note</button><button class="b s" id="q_d">I applied ✓</button><button class="b g" id="q_s">Skip</button><button class="b g" id="m_x">Close</button></div>`;
-    $("#q_o").onclick=()=>{copy($("#q_t").value);openApply(j.url)};
+    $("#q_o").onclick=()=>{copy($("#q_t").value);openApply(applyTo(j))};
     $("#q_d").onclick=()=>{track(j,"applied");$("#nTrack").textContent=Object.keys(S.track).length;i++;show()};
     $("#q_s").onclick=()=>{S.skip[j.id]=1;LS.set("mp_skip",S.skip);i++;show()};$("#m_x").onclick=closeModal;QK=e=>{if(/TEXTAREA|INPUT/.test(e.target.tagName))return;const k=e.key.toLowerCase();if(k==="o")$("#q_o")&&$("#q_o").click();else if(k==="d")$("#q_d")&&$("#q_d").click();else if(k==="s")$("#q_s")&&$("#q_s").click()}};
   $("#modal").classList.remove("hide");show()}
@@ -1533,7 +1795,7 @@ function renderAsk(){
 function applyForMe(x,draw,chat){
   const j=x.j;if(S.hypo&&S.hypo.length){toast("Turn off What-if mode first.");return}
   if(j.emails.length||(FIND.key())){mailModal(x);return}
-  const d=emailDraft(x);copy(d.body);openApply(j.url);
+  const d=emailDraft(x);copy(d.body);openApply(applyTo(j));
   const m={role:"bot",text:`${j.company} takes applications only on its own page, so I opened it and copied a tailored note for you to paste. I cannot submit portal forms for you. Did you finish applying?`,confirm:j.id};chat.push(m);draw(m);chatSave(chat)}
 async function alertsToggle(){
   if(!("Notification" in window)){toast("This browser does not support notifications");return}
@@ -1554,7 +1816,8 @@ function waShare(){
 window.addEventListener("error",e=>{let b=$("#errBox");if(!b){b=document.createElement("div");b.id="errBox";b.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#b42318;color:#fff;padding:8px 12px;font-size:12px;z-index:99";document.body.appendChild(b)}b.textContent="Error: "+(e.message||e.error)+" — screenshot this and send it to Claude"});
 window.addEventListener("unhandledrejection",e=>{const b=document.createElement("div");b.style.cssText="position:fixed;bottom:0;left:0;right:0;background:#b42318;color:#fff;padding:8px 12px;font-size:12px;z-index:99";b.textContent="Error: "+((e.reason&&e.reason.message)||e.reason);document.body.appendChild(b)});
 renderProfile();$("#nTrack").textContent=Object.keys(S.track).length;
-if(S.profile.skills.length){CACHE.get().then(c=>{if(c&&c.jobs&&c.jobs.length){S.jobs=c.jobs;S.byId=new Map();c.jobs.forEach(j=>S.byId.set(j.id,1));S.cacheAge=c.t;rank()}view("matches");loadAll()})}
+if(!LS.get("mp_onb",0)){if(S.profile.skills.length||S.profile.roles.length)LS.set("mp_onb",1);else showOnb()}
+if(S.profile.skills.length||S.profile.roles.length){CACHE.get().then(c=>{if(c&&c.jobs&&c.jobs.length){S.jobs=c.jobs;S.byId=new Map();c.jobs.forEach(j=>S.byId.set(j.id,1));S.cacheAge=c.t;rank()}view("matches");loadAll()})}
 $("#fab").onclick=()=>window.scrollTo({top:0,behavior:"smooth"});let _fs=0;addEventListener("scroll",()=>{if(_fs)return;_fs=requestAnimationFrame(()=>{_fs=0;$("#fab").classList.toggle("hide",scrollY<900)})},{passive:true});
 /* ===== PWA: install button, service worker, update notice ===== */
 let _ip=null;
