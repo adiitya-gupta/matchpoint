@@ -272,6 +272,8 @@ header{backdrop-filter:blur(10px)}
 @media(prefers-reduced-motion:reduce){.bp{animation:none}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+.via{display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:10px}.via button{border:0;background:none;padding:9px 6px;border-radius:10px;font:650 13px "Instrument Sans",system-ui,sans-serif;color:var(--mut);cursor:pointer;white-space:nowrap}.via button i{font-style:normal;font-size:11px;opacity:.75;margin-left:2px}.via button.on{background:#4f46e5;color:#fff;box-shadow:0 4px 12px -4px #4f46e5aa}
+.tile.tC .via{display:grid}
 /* ===== mobile-first redesign (v22) ===== */
 nav svg{display:none}nav .chip:empty{display:none}nav em{font-style:normal}
 .drop::before{content:"";display:block;width:46px;height:46px;margin:0 auto 10px;border-radius:15px;background:#4f46e5 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V5m0 0-4 4m4-4 4 4M5 19h14'/%3E%3C/svg%3E") center/22px no-repeat;box-shadow:0 8px 18px -8px #4f46e5}
@@ -310,12 +312,12 @@ main{padding:12px 14px 24px}
 .tA b{font-size:26px!important;line-height:1}.tA>span,.tB>span{display:none!important}.tA{flex-direction:row-reverse}
 .tB .stars{display:none!important}.tB #quest{text-align:right}.tB .quest>span.mut{font-size:12px;font-weight:650}
 .tC{display:block!important;background:none!important;border:0!important;box-shadow:none!important;padding:0!important}
-.tC>.row:first-child{flex-wrap:nowrap;gap:8px}
+.tC>.via+.row{flex-wrap:nowrap;gap:8px}
 .modes{flex:1;width:auto;display:grid;grid-template-columns:repeat(3,1fr);gap:2px}.modes button{padding:8px 2px;font-size:12.5px;white-space:nowrap}
-.tC>.row:first-child>.row{flex:0 0 auto;flex-wrap:nowrap;gap:6px}.tC>.row:first-child>.row .b{padding:9px 11px;font-size:13px}
-.tC>.row:nth-of-type(2){flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:10px -14px 0!important;padding:2px 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.tC>.row:nth-of-type(2)::-webkit-scrollbar{display:none}
-.tC>.row:nth-of-type(2) .b{flex:0 0 auto;white-space:nowrap;padding:9px 13px;font-size:13px;border-radius:99px}
+.tC>.via+.row>.row{flex:0 0 auto;flex-wrap:nowrap;gap:6px}.tC>.via+.row>.row .b{padding:9px 11px;font-size:13px}
+.tC>.row+.row{flex-wrap:nowrap;overflow-x:auto;gap:8px;margin:10px -14px 0!important;padding:2px 14px 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.tC>.row+.row::-webkit-scrollbar{display:none}
+.tC>.row+.row .b{flex:0 0 auto;white-space:nowrap;padding:9px 13px;font-size:13px;border-radius:99px}
 .mdisc{display:none}
 #diag{font-size:12px}
 .fil.open{position:fixed;left:0;right:0;bottom:0;top:auto;z-index:70;max-height:82vh;overflow:auto;margin:0;border-radius:24px 24px 0 0;padding:16px 16px calc(24px + env(safe-area-inset-bottom));box-shadow:0 -20px 60px -10px rgba(15,23,42,.45);animation:sheet .28s cubic-bezier(.2,.9,.3,1)}
@@ -513,7 +515,7 @@ pd:["Product / Design",/product|\bux\b|designer|design/],sp:["Support / HR",/sup
 /* ================= state ================= */
 const DEF_PROFILE={name:"",email:"",phone:"",github:"",linkedin:"",degree:"",gradYear:"",expYears:0,skills:[],roles:[],highlights:"",cvName:""};
 const S={profile:Object.assign({},DEF_PROFILE,LS.get("mp_profile",{})),
-  prefs:Object.assign({levels:["intern","entry"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Remote",country:"India",posted:30,minScore:20,hideMismatch:true,hideRestricted:true,hideApplied:true,sort:"match",q:"",sources:[]},LS.get("mp_prefs",{})),
+  prefs:Object.assign({levels:["intern","entry"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Remote",country:"India",posted:30,minScore:20,hideMismatch:true,hideRestricted:true,hideApplied:true,sort:"match",q:"",sources:[],via:"all"},LS.get("mp_prefs",{})),
   track:LS.get("mp_track",{}),custom:LS.get("mp_custom",[]),jobs:[],byId:new Map(),srcs:{},ranked:[],shown:20,open:new Set()};
 const saveP=()=>LS.set("mp_profile",S.profile),saveF=()=>LS.set("mp_prefs",S.prefs),saveT=()=>LS.set("mp_track",S.track);
 
@@ -748,6 +750,7 @@ function reason(j,m,skipQ){
   if(S.skip&&S.skip[j.id])return"skipped";
   if(F.hideScam!==false&&scamOf(j).some(x=>x.lvl==="high"))return"possible scam";
   if(F.hiddenOnly&&!isHidden(j))return"not a hiring post";
+  if(F.via==="email"&&!j.emails.length)return"no email";if(F.via==="site"&&j.emails.length)return"has email";
   if(F.hideApplied&&S.track[j.id]&&S.track[j.id].status!=="saved")return"already applied";
   return null;
 }
@@ -769,6 +772,7 @@ function renderMatches(){
   if(!S.profile.skills.length){$("#v-matches").innerHTML='<div class="card">Upload your CV first (step 1) so I can match openings to your real skills.</div>';return}
   if(!S.all)rank();
   const srcN={};S.jobs.forEach(j=>{const k=j.source.split("·")[0];srcN[k]=(srcN[k]||0)+1});
+  const vc=(()=>{const v=F.via;F.via="all";let e=0,w=0;(S.all||[]).forEach(x=>{if(passes(x.j,x.m))x.j.emails.length?e++:w++});F.via=v;return{e,w}})();
   const tg=(arr,key,val,label)=>`<span class="chip tog ${arr.includes(val)?"on":""}" data-g="${key}" data-v="${val}">${label}</span>`;
   $("#v-matches").innerHTML=hypoBanner()+`<div class="grid two"><aside class="card fil" id="fil" style="align-self:start">
    <div class="row" style="justify-content:space-between"><h3 style="margin:0">Filters</h3><span><button class="b g" id="reset" style="padding:4px 10px;font-size:12px">Reset</button> <button class="b s fdone" id="fdone" type="button">Done</button></span></div>
@@ -788,7 +792,7 @@ function renderMatches(){
   </aside><div>
   <div class="bento"><div class="tile tA"><small>Matches for you</small><b>${S.ranked.length}</b><span>from ${S.jobs.length} openings in ${Object.keys(srcN).length} sources${loading?(S.cacheAge?" · saved results from "+Math.max(1,Math.round((Date.now()-S.cacheAge)/60000))+" min ago, refreshing…":" · still loading…"):""}</span></div>
   <div class="tile tB"><small>Today</small><div id="quest">${questHTML()}</div><span>Emails today: <b>${sentToday()}/${DAILY_MAX}</b> · Apply to 5 roles to finish the quest.</span></div>
-  <div class="tile tC"><div class="row" style="justify-content:space-between"><div class="modes" id="modes"><button data-md="deck" class="${S.mode==="deck"?"on":""}">🃏 Swipe</button><button data-md="orbit" class="${S.mode==="orbit"?"on":""}">🪐 Orbit</button><button data-md="list" class="${S.mode==="list"?"on":""}">📋 List</button></div><div class="row"><button class="b g" id="ftog">⚙ Filters</button><button class="b g" id="reload">${loading?"Loading…":"Refresh"}</button></div></div>
+  <div class="tile tC"><div class="via" id="via">${[["all","All",vc.e+vc.w],["email","✉ Email apply",vc.e],["site","🔗 Website apply",vc.w]].map(([k,l,n])=>`<button data-via="${k}" class="${(F.via||"all")===k?"on":""}">${l} <i>${n}</i></button>`).join("")}</div><div class="row" style="justify-content:space-between"><div class="modes" id="modes"><button data-md="deck" class="${S.mode==="deck"?"on":""}">🃏 Swipe</button><button data-md="orbit" class="${S.mode==="orbit"?"on":""}">🪐 Orbit</button><button data-md="list" class="${S.mode==="list"?"on":""}">📋 List</button></div><div class="row"><button class="b g" id="ftog">⚙ Filters</button><button class="b g" id="reload">${loading?"Loading…":"Refresh"}</button></div></div>
   <div class="row" style="margin-top:12px"><button class="b" id="auto">🤖 Autopilot</button><button class="b s" id="queue">⚡ Apply queue</button><button class="b s" id="bulk">✉ Send to all with email</button><button class="b g" id="gap">🚀 Level-up map</button><button class="b ${S.prefs.hiddenOnly?"":"g"}" id="hid">🕵 Hidden jobs${S.prefs.hiddenOnly?" ✓":""}</button>${dueFollow().length?`<button class="b s" id="fu">✉ ${dueFollow().length} follow-ups due</button>`:""}</div>
   <div class="mut sm mdisc" style="margin-top:10px">Match % is an estimate from skills, role, level, location and freshness. Always read the posting before applying.</div></div></div>
   <div id="diag"></div><div id="list"></div></div></div>`;
@@ -800,7 +804,7 @@ function renderMatches(){
   on("#hm",e=>{F.hideMismatch=e.target.checked;saveF();applyFilters();drawList()});on("#hr",e=>{F.hideRestricted=e.target.checked;saveF();applyFilters();drawList()});on("#ha",e=>{F.hideApplied=e.target.checked;saveF();applyFilters();drawList()});
   on("#sort",e=>{F.sort=e.target.value;saveF();applyFilters();drawList()});
   on("#reset",()=>{Object.assign(F,{levels:["intern","entry"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Remote",posted:30,minScore:20,hideMismatch:true,hideRestricted:true,hideApplied:true,sort:"match",q:"",sources:[]});saveF();applyFilters();renderMatches()},"click");
-  on("#reload",()=>{S.all=null;loadAll();renderMatches()},"click");on("#gap",levelModal,"click");on("#bulk",bulkModal,"click");on("#auto",autoModal,"click");on("#hid",()=>{S.prefs.hiddenOnly=!S.prefs.hiddenOnly;LS.set("mp_prefs",S.prefs);applyFilters();renderMatches();toast(S.prefs.hiddenOnly?"Showing only hiring posts by founders and managers":"Showing all jobs")},"click");on("#fu",followupModal,"click");on("#queue",queueModal,"click");if($("#hy_off"))$("#hy_off").onclick=()=>{S.hypo=null;S.all=null;renderMatches()};$("#modes").onclick=e=>{const b=e.target.closest("[data-md]");if(b)setMode(b.dataset.md)};
+  on("#reload",()=>{S.all=null;loadAll();renderMatches()},"click");on("#gap",levelModal,"click");on("#bulk",bulkModal,"click");on("#auto",autoModal,"click");on("#hid",()=>{S.prefs.hiddenOnly=!S.prefs.hiddenOnly;LS.set("mp_prefs",S.prefs);applyFilters();renderMatches();toast(S.prefs.hiddenOnly?"Showing only hiring posts by founders and managers":"Showing all jobs")},"click");on("#fu",followupModal,"click");on("#queue",queueModal,"click");if($("#hy_off"))$("#hy_off").onclick=()=>{S.hypo=null;S.all=null;renderMatches()};$("#via").onclick=e=>{const b=e.target.closest("[data-via]");if(!b)return;F.via=b.dataset.via;saveF();applyFilters();renderMatches()};$("#modes").onclick=e=>{const b=e.target.closest("[data-md]");if(b)setMode(b.dataset.md)};
   drawList();
 }
 function diag(){
@@ -818,7 +822,7 @@ function listCard({j,m}){const t=S.track[j.id];return `<div class="card job" dat
    <div class="sm"><b>${esc(j.company)}</b> · ${esc(j.location||(j.remote?"Remote":"Location n/a"))}</div>
    <div style="margin-top:4px">${badges(j)}<span class="chip gr">${esc(j.source.split("·")[0])}${j.direct?" · direct":""}</span><span class="chip gr">${j.type==="unknown"?"type n/a":esc(j.type)}</span><span class="chip gr">${esc(j.mode==="unknown"?"mode n/a":j.mode)}</span><span class="chip gr">${ago(j.posted)}</span>${j.salary?`<span class="chip gr">${esc(j.salary)}</span>`:""}${j.emails.length?'<span class="chip ok">email in posting</span>':""}${m.flags.map(f=>`<span class="chip ${f[0]}">${esc(f[1])}</span>`).join("")}</div>
    <div style="margin-top:4px">${m.hit.map(s=>`<span class="chip ok">✓ ${esc(s)}</span>`).join("")}${m.miss.map(s=>`<span class="chip gr">+ ${esc(s)}</span>`).join("")}</div>
-   <div class="acts"><button class="b ${isHidden(j)&&j.emails.length?"g":""}" data-a="apply">${isHidden(j)?"View post ↗":"Apply ↗"}</button><button class="b g" data-a="lab">🔬 Job Lab</button>${j.emails.length||FIND.key()?`<button class="b ${isHidden(j)?"":"s"}" data-a="mail">✉ ${j.emails.length?(isHidden(j)?"Email to apply":"Email"):"Find &amp; email"}</button>`:""}<button class="b g" data-a="save">${t?(t.status==="saved"?"★ Saved":"✓ "+t.status):"☆ Save"}</button><button class="b g" data-a="more">${S.open.has(j.id)?"Hide":"Details"}</button></div>
+   <div class="acts">${j.emails.length?`<button class="b" data-a="mail">⚡ Apply by email</button><button class="b g" data-a="apply">${isHidden(j)?"View post":"Apply on website"} ↗</button>`:`<button class="b" data-a="apply">Apply on website ↗</button>${FIND.key()?`<button class="b s" data-a="mail">✉ Find email &amp; apply</button>`:""}`}<button class="b g" data-a="lab">🔬 Job Lab</button><button class="b g" data-a="save">${t?(t.status==="saved"?"★ Saved":"✓ "+t.status):"☆ Save"}</button><button class="b g" data-a="more">${S.open.has(j.id)?"Hide":"Details"}</button></div>
    ${S.open.has(j.id)?`<div class="desc">${esc(j.desc||"No description from this source. Open the posting for details.")}</div>`:""}
   </div><div class="stub"><b>${m.s}</b><small>match</small><i class="gate" style="background:${FCOL[famOf(j)]}"></i></div></div>`}
 function drawList(){
@@ -1011,7 +1015,7 @@ function deckCard(x,i){const{j,m}=x,col=FCOL[famOf(j)],lvl={intern:"Intern",entr
  <div class="route"><div class="rt"><small>From</small><b>You</b></div><svg viewBox="0 0 120 24" aria-hidden="true"><path d="M2 12h100" stroke="currentColor" stroke-dasharray="2 5" stroke-width="2"/><path d="M96 5l20 7-20 7 4-7z" fill="currentColor"/></svg><div class="rt r"><small>To</small><b class="av" style="background:${col}">${esc(mono(j.company))}</b></div></div>
  <h3 class="dtitle">${esc(j.title)}</h3><div class="dco2">${esc(j.company)}${j.location?" · "+esc(j.location.slice(0,34)):""}</div>
  <div class="fields"><div><small>Type</small><b>${j.type==="unknown"?"n/a":esc(j.type)}</b></div><div><small>Mode</small><b>${j.mode==="unknown"?"n/a":esc(j.mode)}</b></div><div><small>Level</small><b>${esc(lvl)}</b></div><div><small>Skills</small><b>${m.hit.length}/${j.sk.size||"?"}</b></div></div>
- <div class="dchips">${badges(j)}${m.hit.slice(0,4).map(s=>`<span class="chip ok">${esc(s)}</span>`).join("")}${m.miss.slice(0,2).map(s=>`<span class="chip gr">+ ${esc(s)}</span>`).join("")}${m.flags.map(f=>`<span class="chip ${f[0]}">${esc(f[1])}</span>`).join("")}</div>
+ <div class="dchips"><span class="chip ${j.emails.length?"ok":"gr"}">${j.emails.length?"✉ Email apply":"🔗 Website apply"}</span>${badges(j)}${m.hit.slice(0,4).map(s=>`<span class="chip ok">${esc(s)}</span>`).join("")}${m.miss.slice(0,2).map(s=>`<span class="chip gr">+ ${esc(s)}</span>`).join("")}${m.flags.map(f=>`<span class="chip ${f[0]}">${esc(f[1])}</span>`).join("")}</div>
  <p class="dd">${esc((j.desc||"").slice(0,200))||"Open the posting for the full description."}</p>
  <div class="dstub">${barcode(j.id)}<div class="dscore"><b data-count="${m.s}">${i===0?0:m.s}</b><small>match</small></div></div></div>`}
 function drawDeck(L){

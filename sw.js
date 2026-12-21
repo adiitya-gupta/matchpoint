@@ -1,4 +1,4 @@
-const VERSION = "mp-v22-1";
+const VERSION = "mp-v22-2";
 const SHELL = ["./", "./index.html", "./app.html", "./privacy.html", "./manifest.webmanifest", "./icons/icon-192.png", "./icons/icon-512.png", "./icons/favicon-32.png"];
 const LIBS = ["cdnjs.cloudflare.com", "fonts.googleapis.com", "fonts.gstatic.com"];
 
