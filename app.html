@@ -524,7 +524,7 @@ body.onbing{overflow:hidden}
 .swbox h3{font:700 22px "Unbounded",system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 10px}.swbox ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px;font-size:14.5px;color:#4b5280;line-height:1.4}.swbox li{display:flex;gap:11px;align-items:flex-start}.swbox li b:first-child{flex:0 0 26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#eef0ff;color:#4f46e5;font-size:14px}.swbox li b.r{background:#ffe4e6;color:#e11d48}.swbox li b.g{background:#dcfce7;color:#16a34a}.swbox li b.b{background:#dbeafe;color:#2563eb}.swbox li span b{color:#0f1430}.swbox .octa{width:100%}
 @media(prefers-reduced-motion:reduce){.swmove,.swl{animation:none}}
 body{background-image:linear-gradient(180deg,#f3f1ff 0,#f4f5fb 320px)!important;background-repeat:no-repeat}
-section:not(.hide){animation:vin .35s cubic-bezier(.2,.8,.3,1) both}@keyframes vin{from{opacity:0;transform:translateY(8px)}}
+section:not(.hide){animation:vin .35s cubic-bezier(.2,.8,.3,1) backwards}@keyframes vin{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:700px){
 .dcard .dhead,.dcard .dco2,.dcard .fields,.dcard .route{display:none!important}
 .dtop2{display:flex;align-items:center;gap:11px;margin-bottom:12px}
@@ -542,6 +542,8 @@ section:not(.hide){animation:vin .35s cubic-bezier(.2,.8,.3,1) both}@keyframes v
 .card.job .sc::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}.card.job .sc b{position:relative;font:800 13px "Unbounded",system-ui,sans-serif;letter-spacing:-.04em}
 .deck{height:min(380px,calc(100svh - 340px))!important}
 }
+body:has(.fil.open) nav,body:has(.fil.open) header{z-index:1!important}body:has(.fil.open) nav{display:none!important}
+.fil.open{max-height:78svh!important;z-index:200!important}
 </style>
 </head>
 <body>
@@ -1201,7 +1203,7 @@ function renderMatches(){
   <div class="mut sm mdisc" style="margin-top:10px">Match % is an estimate from skills, role, level, location and freshness. Always read the posting before applying.</div></div></div>
   <div id="diag"></div><div id="list"></div></div></div>`;
   const fil=$("#fil");$("#ftog").onclick=()=>fil.classList.toggle("open");$("#fdone").onclick=()=>{fil.classList.remove("open");window.scrollTo({top:0})};
-  fil.addEventListener("click",e=>{const c=e.target.closest(".tog");if(!c)return;const k=c.dataset.g,v=c.dataset.v,a=F[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);saveF();applyFilters();renderMatches()});
+  fil.addEventListener("click",e=>{const c=e.target.closest(".tog");if(!c)return;const k=c.dataset.g,v=c.dataset.v,a=F[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);saveF();applyFilters();const wasOpen=fil.classList.contains("open"),sc=fil.scrollTop;renderMatches();if(wasOpen){const f2=$("#fil");f2.classList.add("open");f2.style.animation="none";f2.scrollTop=sc}});
   const on=(id,fn,ev="change")=>{const el=$(id);if(el)el.addEventListener(ev,fn)};
   let qt=null;on("#q",e=>{clearTimeout(qt);const v=e.target.value;qt=setTimeout(()=>{F.q=v;saveF();applyFilters();drawList()},180)},"input");on("#locs",e=>{F.locs=e.target.value;saveF();applyFilters();drawList()});
   on("#posted",e=>{F.posted=+e.target.value;saveF();applyFilters();drawList()});on("#ms",e=>{F.minScore=+e.target.value;$("#msv").textContent=F.minScore;saveF();applyFilters();drawList()},"input");
