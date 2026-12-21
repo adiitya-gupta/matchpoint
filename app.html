@@ -344,11 +344,97 @@ main{padding:12px 14px 24px}
 .modal{align-items:end;padding:0}.modal>div{border-radius:24px 24px 0 0;max-height:90vh;width:100%;max-width:none;padding-bottom:calc(16px + env(safe-area-inset-bottom));animation:sheet .28s cubic-bezier(.2,.9,.3,1)}
 }
 @media(prefers-color-scheme:dark){@media(max-width:700px){nav{background:rgba(15,20,40,.9);border-color:rgba(255,255,255,.08)}}}
+
+/* ===== v23 app-like mobile ===== */
+.grid{grid-template-columns:minmax(0,1fr)}.grid>*{min-width:0}@media(min-width:900px){.grid.two{grid-template-columns:290px minmax(0,1fr)}}
+.msum,.meta,.sc,.mbar,#ptitle{display:none}.via{max-width:440px}@media(max-width:700px){.hero2.slim{display:none}}
+.card.job .chips{display:block}
+@media(max-width:700px){
+:root{--tab:78px;--bgm:#f4f5fb;--ind:#4f46e5;--ind2:#7c3aed}
+body{background:var(--bgm)!important;padding-bottom:calc(var(--tab) + env(safe-area-inset-bottom))}
+body::before,body::after{display:none!important}
+/* top bar */
+header{background:rgba(244,245,251,.92)!important;border:0!important;box-shadow:none}
+.bar{padding:10px 18px 6px;gap:10px;justify-content:flex-start}
+.brand .bname{display:none}.brand .mark{width:30px;height:30px;border-radius:10px}
+#ptitle{display:block!important;font:700 24px/1 "Unbounded","Instrument Sans",system-ui,sans-serif;letter-spacing:-.03em;color:#0f1430}
+#inst{margin-left:auto}
+main{padding:6px 16px 20px}
+/* floating tab bar */
+nav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;padding:6px!important;border-radius:26px;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 14px 40px -10px rgba(30,41,90,.35),0 2px 6px rgba(30,41,90,.08)!important;grid-template-columns:repeat(5,auto)!important;grid-auto-flow:column;justify-content:space-between;gap:2px!important}
+nav button{flex-direction:row!important;gap:7px!important;padding:11px 13px!important;border-radius:20px!important;font:700 13px/1 "Instrument Sans",system-ui,sans-serif!important;color:#8b93b0!important;min-width:0;transition:background .25s,color .25s,padding .25s}
+nav button span{display:none}
+nav button.on{background:linear-gradient(135deg,var(--ind),var(--ind2))!important;color:#fff!important;box-shadow:0 8px 18px -6px rgba(79,70,229,.7)!important}
+nav button.on span{display:inline}
+nav button.on::before{display:none}
+nav svg{width:22px;height:22px;stroke-width:2}
+nav button.on svg{transform:none;fill:rgba(255,255,255,.2)}
+nav .chip{top:3px!important;left:auto!important;right:3px;min-width:16px;height:16px;line-height:16px;font-size:9.5px;box-shadow:0 0 0 2px #fff}
+nav button.on .chip{box-shadow:0 0 0 2px var(--ind2)}
+.toast{bottom:calc(var(--tab) + 14px + env(safe-area-inset-bottom))}
+/* base surfaces and controls */
+.card{border:0!important;border-radius:22px!important;box-shadow:0 1px 2px rgba(30,41,90,.04),0 10px 30px -18px rgba(30,41,90,.25)!important;background:#fff!important;padding:16px!important}
+.b{border-radius:13px;padding:11px 15px;font-size:14px;font-weight:650;min-height:42px}
+.b.g{background:#fff;border:1px solid #e3e6f2}
+input[type=text],input[type=number],input[type=search],textarea,select{border-radius:13px!important;border:1px solid #e3e6f2!important;background:#f7f8fc!important;padding:12px 13px!important;font-size:15px!important}
+label.f{font-size:12px!important;font-weight:650;color:#6b7394;text-transform:none!important;letter-spacing:0!important}
+h2{font-size:19px}
+/* profile */
+.hero2{padding:2px 0 10px}.hero2 h1{font-size:26px;margin-bottom:6px}.hero2 .lead{font-size:14px;color:#6b7394}
+.upcard{padding:14px!important}.upcard h2{display:none}.upshort{font-size:13px;margin-bottom:10px}
+.upcard .drop{padding:20px 12px;border-radius:18px;background:#f4f4ff;border:1.5px dashed #b9b5f5}
+.drop::before{width:50px;height:50px;border-radius:16px;background-color:var(--ind);box-shadow:0 12px 24px -10px var(--ind)}
+.upcard .drop b{font-size:16px}
+#pf h2{font-size:20px}
+/* matches */
+.msum{display:flex;align-items:center;gap:7px;margin:0 2px 10px;font-size:13px;color:#6b7394;font-weight:600;flex-wrap:wrap}.msum b{font-size:22px;color:#0f1430;font-family:"Unbounded",system-ui,sans-serif;letter-spacing:-.03em}.msum span{opacity:.5}
+.bento{display:block!important;margin:0!important}.bento>.tA,.bento>.tB{display:none!important}
+.tC{padding:0!important}
+.via{background:#e9ebf6!important;border:0!important;border-radius:14px;padding:3px!important;margin-bottom:10px!important}
+.via button{padding:9px 4px!important;font-size:12.5px!important;border-radius:11px!important}
+.via button.on{background:#fff!important;color:var(--ind)!important;box-shadow:0 2px 8px rgba(30,41,90,.15)!important}
+.modes{background:#e9ebf6!important;border:0!important;border-radius:14px!important;padding:3px!important}.modes button{border-radius:11px!important;font-weight:650;color:#6b7394}.modes button.on{background:#fff!important;color:var(--ind)!important;box-shadow:0 2px 8px rgba(30,41,90,.15)!important}
+#ftog .tx,#reload .tx{display:none}#ftog,#reload{width:42px;height:42px;padding:0!important;display:grid;place-items:center;font-size:18px;border-radius:13px}
+.tC>.row+.row .b{background:#fff!important;border:1px solid #e3e6f2!important;color:#2b3157!important;box-shadow:none!important;border-radius:99px!important;font-size:13px!important}
+.tC>.row+.row #auto{background:linear-gradient(135deg,var(--ind),var(--ind2))!important;color:#fff!important;border:0!important}
+#diag{margin:0 2px 8px;color:#8b93b0}
+/* swipe card */
+.deck{height:min(400px,calc(100svh - 360px));min-height:340px}
+.dcard{background:#fff!important;border-radius:26px!important;box-shadow:0 24px 40px -22px rgba(30,41,90,.4),0 2px 6px rgba(30,41,90,.06)!important;padding:18px 18px 0!important;overflow:hidden}
+.dcard::before{display:block!important;content:""!important;position:absolute!important;left:0;right:0;top:0;width:auto;height:6px!important;border-radius:0!important;background:var(--c)!important;box-shadow:none!important;clip-path:none!important}
+.dcard .dhead{font-size:11.5px;color:#9aa1bd;margin-bottom:12px}
+.dtitle{font-size:24px!important;line-height:1.12!important;letter-spacing:-.02em;color:#0f1430}
+.dco2{font-size:14.5px!important}
+.dcard .fields{border:0!important;padding:0!important;gap:8px!important;grid-template-columns:repeat(4,1fr)!important;margin:0 0 14px!important}
+.dcard .fields>div{background:#f4f5fb;border-radius:12px;padding:8px 9px}.dcard .fields small{font-size:10px!important;color:#8b93b0}.dcard .fields b{font-size:12.5px!important}
+.dstub{background:#fff!important;border:0!important;height:70px!important;padding:0 18px!important;display:flex;align-items:center;gap:14px}.dstub .barc{display:none!important}
+.dstub .mbar{display:block;flex:1;height:8px;border-radius:9px;background:#e9ebf6;overflow:hidden}.dstub .mbar i{display:block;height:100%;width:var(--s);border-radius:9px;background:linear-gradient(90deg,#22c55e,#16a34a)}
+.dscore{display:flex;align-items:baseline;gap:4px}.dscore b{font-size:30px!important;color:#0f1430;font-family:"Unbounded",system-ui,sans-serif!important;letter-spacing:-.04em}.dscore small{font-size:11px!important;color:#8b93b0}
+.deckbtns{gap:14px}.rb{width:52px;height:52px;font-size:21px;border:0!important;box-shadow:0 10px 22px -10px rgba(30,41,90,.5)!important}.rb.y{width:62px;height:62px;font-size:26px}
+/* list card */
+.card.job{display:block!important;position:relative;padding:15px 16px!important}.card.job .stub{display:none!important}.card.job .grow{padding:0!important}
+.card.job h3{font-size:17px;line-height:1.22;padding-right:52px;margin:0 0 3px}.card.job h3 a{color:#0f1430}
+.card.job .sc{display:grid;place-items:center;position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;font:800 14px "Unbounded",system-ui,sans-serif;color:#047857;background:conic-gradient(#22c55e 0 100%);-webkit-mask:none}
+.card.job .sc{background:#dcf7ea;box-shadow:inset 0 0 0 3px #22c55e}
+.card.job .chips .chip.gr{display:none}.card.job .meta{display:block;font-size:12.5px;color:#8b93b0;margin:4px 0 2px}
+.card.job .chips .chip.ok:not(:first-child){font-size:11.5px}
+.card.job .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.card.job .acts .b:nth-child(1){flex:1 1 44%;justify-content:center;background:linear-gradient(135deg,var(--ind),var(--ind2));color:#fff;border:0;box-shadow:0 8px 16px -8px var(--ind)}
+.card.job .acts .b:nth-child(2){flex:1 1 44%;justify-content:center}
+.card.job .acts .b[data-a=lab],.card.job .acts .b[data-a=save],.card.job .acts .b[data-a=more]{flex:1 1 28%;background:#f4f5fb;border:0;font-size:12.5px;min-height:38px;padding:8px 6px;justify-content:center}
+.card.job .acts .b[data-a=apply]:nth-child(1){background:linear-gradient(135deg,var(--ind),var(--ind2))}
+.card.job .acts .b.s{background:#eef0ff;color:var(--ind);border:0}
+/* tracker */
+.stat,.tstat>div{border-radius:16px}
+#v-ask .askcard h2{display:none}#v-ask .askcard>.row{gap:8px}#v-ask .askcard>.row .grow{display:none}.deckwrap .mut{padding-bottom:6px}
+/* modals */
+.modal>div{background:#fff!important;padding:20px 18px calc(18px + env(safe-area-inset-bottom))!important}.modal>div::before{content:"";display:block;width:38px;height:4px;border-radius:4px;background:#d5d9ea;margin:-8px auto 14px}
+}
 </style>
 </head>
 <body>
 <div class="blobs"><i></i><i></i><i></i></div>
-<header><div class="bar"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#mg)"/><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFC857"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><path d="M7 17.5 25 8l-5.5 17-3.6-6.2z" fill="#1a1100"/><path d="m15.9 18.8 9.1-10.8" stroke="#FFC857" stroke-width="1.6" fill="none"/></svg><span>Match<b>Point</b></span></div>
+<header><div class="bar"><div class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="url(#mg)"/><defs><linearGradient id="mg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFC857"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><path d="M7 17.5 25 8l-5.5 17-3.6-6.2z" fill="#1a1100"/><path d="m15.9 18.8 9.1-10.8" stroke="#FFC857" stroke-width="1.6" fill="none"/></svg><span class="bname">Match<b>Point</b></span></div><span id="ptitle"></span>
 <button class="b s hide" id="inst" type="button">Install app</button><nav id="nav" aria-label="Main"><button data-v="profile" class="on"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/></svg><span>Profile</span></button><button data-v="ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.7 7L4 20l1.2-4.6A8 8 0 1 1 21 12z"/><path d="M9 11h6M9 14h3"/></svg><span>Ask</span></button><button data-v="matches"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/></svg><span>Matches</span><em id="nMatch" class="chip"></em></button><button data-v="tracker"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="m8.5 12 2.5 2.5 4.5-5"/></svg><span>Applied</span><em id="nTrack" class="chip"></em></button><button data-v="sources"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/></svg><span>Sources</span></button></nav></div><div id="prog"><i></i></div></header>
 <main>
 <section id="v-profile"></section>
@@ -520,7 +606,9 @@ const S={profile:Object.assign({},DEF_PROFILE,LS.get("mp_profile",{})),
 const saveP=()=>LS.set("mp_profile",S.profile),saveF=()=>LS.set("mp_prefs",S.prefs),saveT=()=>LS.set("mp_track",S.track);
 
 /* ================= view switching ================= */
-function view(v){["profile","ask","matches","tracker","sources"].forEach(n=>{$("#v-"+n).classList.toggle("hide",n!==v)});document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
+const TITLES={profile:"Your CV",ask:"Ask",matches:"Matches",tracker:"Applications",sources:"Sources"};
+{const t0=document.getElementById("ptitle");if(t0)t0.textContent=TITLES.profile}
+function view(v){{const t=document.getElementById("ptitle");if(t)t.textContent=TITLES[v]||""}["profile","ask","matches","tracker","sources"].forEach(n=>{$("#v-"+n).classList.toggle("hide",n!==v)});document.querySelectorAll("#nav button").forEach(b=>b.classList.toggle("on",b.dataset.v===v));
   if(v==="profile")renderProfile();if(v==="ask")renderAsk();if(v==="matches")renderMatches();if(v==="tracker")renderTracker();if(v==="sources")renderSources();window.scrollTo(0,0)}
 $("#nav").addEventListener("click",e=>{const b=e.target.closest("button");if(b)view(b.dataset.v)});
 
@@ -572,7 +660,7 @@ async function ingest(text,name){
 function renderProfile(){
   const P=S.profile,has=P.skills.length>0;
   $("#v-profile").innerHTML=`
-  <section class="hero2"><svg class="fpath" viewBox="0 0 900 260" preserveAspectRatio="none" aria-hidden="true"><path id="fp" d="M-20,230 C180,40 420,300 640,110 S880,20 940,60" fill="none" stroke="rgba(255,200,87,.35)" stroke-width="1.5" stroke-dasharray="3 9"/><g><path d="M-9,-7 L13,0 L-9,7 L-5,0Z" fill="#FFC857"/><animateMotion dur="11s" repeatCount="indefinite" rotate="auto"><mpath href="#fp"/></animateMotion></g></svg>
+  <section class="hero2${has?" slim":""}"><svg class="fpath" viewBox="0 0 900 260" preserveAspectRatio="none" aria-hidden="true"><path id="fp" d="M-20,230 C180,40 420,300 640,110 S880,20 940,60" fill="none" stroke="rgba(255,200,87,.35)" stroke-width="1.5" stroke-dasharray="3 9"/><g><path d="M-9,-7 L13,0 L-9,7 L-5,0Z" fill="#FFC857"/><animateMotion dur="11s" repeatCount="indefinite" rotate="auto"><mpath href="#fp"/></animateMotion></g></svg>
   <div class="hcopy"><h1>Your next role is already boarding.</h1><p class="lead">Drop your CV. MatchPoint reads your real skills, scans live openings from company career pages and job feeds, and keeps only the ones you can actually apply to.</p>
   <ul class="proof"><li><b>Real postings only</b><span>Every card links to the original listing.</span></li><li><b>Scam-checked</b><span>Fee and fake-offer patterns are filtered out.</span></li><li><b>Private</b><span>Your CV is read in this browser and never uploaded.</span></li></ul></div>
   <div class="bp" aria-hidden="true"><div class="bpmain"><div class="bptop"><span class="mono">MATCHPOINT</span><span class="mono">Sample pass</span></div>
@@ -790,9 +878,10 @@ function renderMatches(){
    <details><summary>Sources</summary>${Object.keys(srcN).map(s=>tg(F.sources,"sources",s,s+" ("+srcN[s]+")")).join("")||'<span class="mut sm">loading…</span>'}</details>
    <details><summary>Sort</summary><select id="sort" style="width:100%"><option value="match" ${F.sort==="match"?"selected":""}>Best match</option><option value="new" ${F.sort==="new"?"selected":""}>Newest first</option></select></details>
   </aside><div>
+  <div class="msum"><b>${S.ranked.length}</b> matches<span>·</span>${questN()}/5 applied today<span>·</span>${sentToday()}/${DAILY_MAX} emails</div>
   <div class="bento"><div class="tile tA"><small>Matches for you</small><b>${S.ranked.length}</b><span>from ${S.jobs.length} openings in ${Object.keys(srcN).length} sources${loading?(S.cacheAge?" · saved results from "+Math.max(1,Math.round((Date.now()-S.cacheAge)/60000))+" min ago, refreshing…":" · still loading…"):""}</span></div>
   <div class="tile tB"><small>Today</small><div id="quest">${questHTML()}</div><span>Emails today: <b>${sentToday()}/${DAILY_MAX}</b> · Apply to 5 roles to finish the quest.</span></div>
-  <div class="tile tC"><div class="via" id="via">${[["all","All",vc.e+vc.w],["email","✉ Email apply",vc.e],["site","🔗 Website apply",vc.w]].map(([k,l,n])=>`<button data-via="${k}" class="${(F.via||"all")===k?"on":""}">${l} <i>${n}</i></button>`).join("")}</div><div class="row" style="justify-content:space-between"><div class="modes" id="modes"><button data-md="deck" class="${S.mode==="deck"?"on":""}">🃏 Swipe</button><button data-md="orbit" class="${S.mode==="orbit"?"on":""}">🪐 Orbit</button><button data-md="list" class="${S.mode==="list"?"on":""}">📋 List</button></div><div class="row"><button class="b g" id="ftog">⚙ Filters</button><button class="b g" id="reload">${loading?"Loading…":"Refresh"}</button></div></div>
+  <div class="tile tC"><div class="via" id="via">${[["all","All",vc.e+vc.w],["email","✉ Email apply",vc.e],["site","🔗 Website apply",vc.w]].map(([k,l,n])=>`<button data-via="${k}" class="${(F.via||"all")===k?"on":""}">${l} <i>${n}</i></button>`).join("")}</div><div class="row" style="justify-content:space-between"><div class="modes" id="modes"><button data-md="deck" class="${S.mode==="deck"?"on":""}">🃏 Swipe</button><button data-md="orbit" class="${S.mode==="orbit"?"on":""}">🪐 Orbit</button><button data-md="list" class="${S.mode==="list"?"on":""}">📋 List</button></div><div class="row"><button class="b g" id="ftog" aria-label="Filters"><span class="ic">⚙</span><span class="tx"> Filters</span></button><button class="b g" id="reload" aria-label="Refresh"><span class="ic">↻</span><span class="tx"> ${loading?"Loading…":"Refresh"}</span></button></div></div>
   <div class="row" style="margin-top:12px"><button class="b" id="auto">🤖 Autopilot</button><button class="b s" id="queue">⚡ Apply queue</button><button class="b s" id="bulk">✉ Send to all with email</button><button class="b g" id="gap">🚀 Level-up map</button><button class="b ${S.prefs.hiddenOnly?"":"g"}" id="hid">🕵 Hidden jobs${S.prefs.hiddenOnly?" ✓":""}</button>${dueFollow().length?`<button class="b s" id="fu">✉ ${dueFollow().length} follow-ups due</button>`:""}</div>
   <div class="mut sm mdisc" style="margin-top:10px">Match % is an estimate from skills, role, level, location and freshness. Always read the posting before applying.</div></div></div>
   <div id="diag"></div><div id="list"></div></div></div>`;
@@ -817,10 +906,10 @@ function diag(){
   else if(errs.length&&!loading){h=`<div class="sm mut" style="margin:0 0 8px">${okN} sources loaded, ${errs.length} failed (see Sources tab).</div>`}
   el.innerHTML=h;const r=$("#relax");if(r)r.onclick=()=>{Object.assign(F,{levels:["intern","entry","mid"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Bengaluru, Hyderabad, Pune, Mumbai, Remote",posted:60,minScore:0,hideMismatch:false,hideRestricted:true,hideApplied:false,q:"",sources:[]});saveF();applyFilters();renderMatches()};
 }
-function listCard({j,m}){const t=S.track[j.id];return `<div class="card job" data-id="${esc(j.id)}"><div class="grow">
+function listCard({j,m}){const t=S.track[j.id];return `<div class="card job" data-id="${esc(j.id)}"><div class="grow"><span class="sc">${m.s}</span>
    <h3><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3>
    <div class="sm"><b>${esc(j.company)}</b> · ${esc(j.location||(j.remote?"Remote":"Location n/a"))}</div>
-   <div style="margin-top:4px">${badges(j)}<span class="chip gr">${esc(j.source.split("·")[0])}${j.direct?" · direct":""}</span><span class="chip gr">${j.type==="unknown"?"type n/a":esc(j.type)}</span><span class="chip gr">${esc(j.mode==="unknown"?"mode n/a":j.mode)}</span><span class="chip gr">${ago(j.posted)}</span>${j.salary?`<span class="chip gr">${esc(j.salary)}</span>`:""}${j.emails.length?'<span class="chip ok">email in posting</span>':""}${m.flags.map(f=>`<span class="chip ${f[0]}">${esc(f[1])}</span>`).join("")}</div>
+   <div class="meta">${esc(j.source.split("·")[0])} · ${j.type==="unknown"?"type n/a":esc(j.type)} · ${esc(j.mode==="unknown"?"mode n/a":j.mode)} · ${ago(j.posted)}${j.salary?" · "+esc(j.salary):""}</div><div class="chips" style="margin-top:4px">${badges(j)}<span class="chip gr">${esc(j.source.split("·")[0])}${j.direct?" · direct":""}</span><span class="chip gr">${j.type==="unknown"?"type n/a":esc(j.type)}</span><span class="chip gr">${esc(j.mode==="unknown"?"mode n/a":j.mode)}</span><span class="chip gr">${ago(j.posted)}</span>${j.salary?`<span class="chip gr">${esc(j.salary)}</span>`:""}${j.emails.length?'<span class="chip ok">email in posting</span>':""}${m.flags.map(f=>`<span class="chip ${f[0]}">${esc(f[1])}</span>`).join("")}</div>
    <div style="margin-top:4px">${m.hit.map(s=>`<span class="chip ok">✓ ${esc(s)}</span>`).join("")}${m.miss.map(s=>`<span class="chip gr">+ ${esc(s)}</span>`).join("")}</div>
    <div class="acts">${j.emails.length?`<button class="b" data-a="mail">⚡ Apply by email</button><button class="b g" data-a="apply">${isHidden(j)?"View post":"Apply on website"} ↗</button>`:`<button class="b" data-a="apply">Apply on website ↗</button>${FIND.key()?`<button class="b s" data-a="mail">✉ Find email &amp; apply</button>`:""}`}<button class="b g" data-a="lab">🔬 Job Lab</button><button class="b g" data-a="save">${t?(t.status==="saved"?"★ Saved":"✓ "+t.status):"☆ Save"}</button><button class="b g" data-a="more">${S.open.has(j.id)?"Hide":"Details"}</button></div>
    ${S.open.has(j.id)?`<div class="desc">${esc(j.desc||"No description from this source. Open the posting for details.")}</div>`:""}
@@ -1021,7 +1110,7 @@ function deckCard(x,i){const{j,m}=x,col=FCOL[famOf(j)],lvl={intern:"Intern",entr
  <div class="fields"><div><small>Type</small><b>${j.type==="unknown"?"n/a":esc(j.type)}</b></div><div><small>Mode</small><b>${j.mode==="unknown"?"n/a":esc(j.mode)}</b></div><div><small>Level</small><b>${esc(lvl)}</b></div><div><small>Skills</small><b>${m.hit.length}/${j.sk.size||"?"}</b></div></div>
  <div class="dchips"><span class="chip ${j.emails.length?"ok":"gr"}">${j.emails.length?"✉ Email apply":"🔗 Website apply"}</span>${badges(j)}${m.hit.slice(0,4).map(s=>`<span class="chip ok">${esc(s)}</span>`).join("")}${m.miss.slice(0,2).map(s=>`<span class="chip gr">+ ${esc(s)}</span>`).join("")}${m.flags.map(f=>`<span class="chip ${f[0]}">${esc(f[1])}</span>`).join("")}</div>
  <p class="dd">${esc((j.desc||"").slice(0,200))||"Open the posting for the full description."}</p>
- <div class="dstub">${barcode(j.id)}<div class="dscore"><b data-count="${m.s}">${i===0?0:m.s}</b><small>match</small></div></div></div>`}
+ <div class="dstub" style="--s:${m.s}%"><div class="mbar"><i></i></div>${barcode(j.id)}<div class="dscore"><b data-count="${m.s}">${i===0?0:m.s}</b><small>match</small></div></div></div>`}
 function drawDeck(L){
   const q=S.ranked.filter(x=>!S.seen.has(x.j.id)&&!S.skip[x.j.id]);const cur=q.slice(0,3);
   if(!cur.length){L.innerHTML=`<div class="card center"><div class="hand">${S.ranked.length?"You reached the end of the deck!":"Nothing to swipe yet"}</div><p class="mut">${S.ranked.length?"Loosen the filters, press Refresh, or reset the skipped ones.":"Sources are still loading or filters hide everything."}</p>${Object.keys(S.skip).length?'<button class="b s" id="unskip">Bring back skipped</button>':""}</div>`;const u=$("#unskip");if(u)u.onclick=()=>{S.skip={};LS.set("mp_skip",{});S.seen=new Set();applyFilters();drawList()};return}
