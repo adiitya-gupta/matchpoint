@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4f46e5"><link rel="icon" type="image/png" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MatchPoint">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f4f5fb"><meta name="color-scheme" content="light"><link rel="icon" type="image/png" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MatchPoint">
 <title>MatchPoint – CV based job & internship matcher</title>
 <meta name="claude:search" content="MatchPoint reads your CV in the browser, extracts your real skills, then pulls live openings from public job boards and company career APIs and ranks them by explainable match. It has dynamic filters, one-click apply, a drafted application email and an application tracker. Similar to a job aggregator or ATS matcher.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
@@ -429,6 +429,35 @@ h2{font-size:19px}
 #v-ask .askcard h2{display:none}#v-ask .askcard>.row{gap:8px}#v-ask .askcard>.row .grow{display:none}.deckwrap .mut{padding-bottom:6px}
 /* modals */
 .modal>div{background:#fff!important;padding:20px 18px calc(18px + env(safe-area-inset-bottom))!important}.modal>div::before{content:"";display:block;width:38px;height:4px;border-radius:4px;background:#d5d9ea;margin:-8px auto 14px}
+}
+
+/* ===== v24 simplify ===== */
+#more{display:none}
+@media(max-width:700px){
+#more{display:grid!important;place-items:center;width:42px;height:42px;padding:0!important;font-size:20px;border-radius:13px;line-height:1}
+.msum,#diag,.mdisc,.deckwrap>.mut,.deckwrap .mut.sm{display:none!important}
+.modes [data-md=orbit]{display:none}.modes{grid-template-columns:repeat(2,1fr)!important}
+nav{background:rgba(255,255,255,.92)!important;color-scheme:light}
+/* tools sheet */
+.tC>.via+.row+.row{display:none!important}
+.tC.tools::before{content:"";position:fixed;inset:0;background:rgba(15,20,48,.4);z-index:65;backdrop-filter:blur(2px)}
+.tC.tools>.via+.row+.row{display:grid!important;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:66;background:#fff;padding:22px 16px calc(24px + env(safe-area-inset-bottom));margin:0!important;border-radius:26px 26px 0 0;box-shadow:0 -20px 60px -10px rgba(15,20,48,.4);animation:sheet .28s cubic-bezier(.2,.9,.3,1);overflow:visible!important}
+.tC.tools>.via+.row+.row::before{content:"";grid-column:1/-1;width:38px;height:4px;border-radius:4px;background:#d5d9ea;margin:-12px auto 6px}
+.tC.tools>.via+.row+.row .b{width:100%;justify-content:center;border-radius:14px!important;min-height:48px;white-space:normal!important;text-align:center;font-size:14px!important}
+.tC.tools>.via+.row+.row #reload{display:flex!important;gap:6px;align-items:center;justify-content:center;order:9;grid-column:1/-1;width:100%!important;height:auto!important;padding:12px!important;place-items:center}
+.tC.tools>.via+.row+.row #reload .ic{display:inline;margin-right:6px}.tC.tools>.via+.row+.row #reload .tx{display:inline}
+/* swipe card, calmer */
+.deck{height:min(360px,calc(100svh - 330px))!important;min-height:300px!important}
+.dcard .dd{display:none!important}
+.dcard .dhead .mono{font:600 12px "Instrument Sans",system-ui,sans-serif!important;color:#9aa1bd}
+.dcard .fields>div:nth-child(4){display:none}.dcard .fields{grid-template-columns:repeat(3,1fr)!important}
+.dchips{max-height:none}.dchips .chip:nth-child(n+5){display:none}
+.dstub{height:64px!important}
+.deckbtns #dml,.deckbtns #dlab{display:none}
+.deckbtns{gap:22px;margin-top:4px}.rb{width:58px;height:58px}.rb.y{width:70px;height:70px}
+.main,main{padding-top:2px}body:has(.tC.tools) nav{display:none}body:has(.tC.tools) header{z-index:1}.dcard::before{display:none!important}
+header{padding-top:env(safe-area-inset-top)}
+.tC{margin-bottom:6px}
 }
 </style>
 </head>
@@ -881,7 +910,7 @@ function renderMatches(){
   <div class="msum"><b>${S.ranked.length}</b> matches<span>·</span>${questN()}/5 applied today<span>·</span>${sentToday()}/${DAILY_MAX} emails</div>
   <div class="bento"><div class="tile tA"><small>Matches for you</small><b>${S.ranked.length}</b><span>from ${S.jobs.length} openings in ${Object.keys(srcN).length} sources${loading?(S.cacheAge?" · saved results from "+Math.max(1,Math.round((Date.now()-S.cacheAge)/60000))+" min ago, refreshing…":" · still loading…"):""}</span></div>
   <div class="tile tB"><small>Today</small><div id="quest">${questHTML()}</div><span>Emails today: <b>${sentToday()}/${DAILY_MAX}</b> · Apply to 5 roles to finish the quest.</span></div>
-  <div class="tile tC"><div class="via" id="via">${[["all","All",vc.e+vc.w],["email","✉ Email apply",vc.e],["site","🔗 Website apply",vc.w]].map(([k,l,n])=>`<button data-via="${k}" class="${(F.via||"all")===k?"on":""}">${l} <i>${n}</i></button>`).join("")}</div><div class="row" style="justify-content:space-between"><div class="modes" id="modes"><button data-md="deck" class="${S.mode==="deck"?"on":""}">🃏 Swipe</button><button data-md="orbit" class="${S.mode==="orbit"?"on":""}">🪐 Orbit</button><button data-md="list" class="${S.mode==="list"?"on":""}">📋 List</button></div><div class="row"><button class="b g" id="ftog" aria-label="Filters"><span class="ic">⚙</span><span class="tx"> Filters</span></button><button class="b g" id="reload" aria-label="Refresh"><span class="ic">↻</span><span class="tx"> ${loading?"Loading…":"Refresh"}</span></button></div></div>
+  <div class="tile tC"><div class="via" id="via">${[["all","All",vc.e+vc.w],["email","✉ Email apply",vc.e],["site","🔗 Website apply",vc.w]].map(([k,l,n])=>`<button data-via="${k}" class="${(F.via||"all")===k?"on":""}">${l} <i>${n}</i></button>`).join("")}</div><div class="row" style="justify-content:space-between"><div class="modes" id="modes"><button data-md="deck" class="${S.mode==="deck"?"on":""}">🃏 Swipe</button><button data-md="orbit" class="${S.mode==="orbit"?"on":""}">🪐 Orbit</button><button data-md="list" class="${S.mode==="list"?"on":""}">📋 List</button></div><div class="row"><button class="b g" id="more" aria-label="More tools" type="button">⋯</button><button class="b g" id="ftog" aria-label="Filters"><span class="ic">⚙</span><span class="tx"> Filters</span></button><button class="b g" id="reload" aria-label="Refresh"><span class="ic">↻</span><span class="tx"> ${loading?"Loading…":"Refresh"}</span></button></div></div>
   <div class="row" style="margin-top:12px"><button class="b" id="auto">🤖 Autopilot</button><button class="b s" id="queue">⚡ Apply queue</button><button class="b s" id="bulk">✉ Send to all with email</button><button class="b g" id="gap">🚀 Level-up map</button><button class="b ${S.prefs.hiddenOnly?"":"g"}" id="hid">🕵 Hidden jobs${S.prefs.hiddenOnly?" ✓":""}</button>${dueFollow().length?`<button class="b s" id="fu">✉ ${dueFollow().length} follow-ups due</button>`:""}</div>
   <div class="mut sm mdisc" style="margin-top:10px">Match % is an estimate from skills, role, level, location and freshness. Always read the posting before applying.</div></div></div>
   <div id="diag"></div><div id="list"></div></div></div>`;
@@ -894,6 +923,7 @@ function renderMatches(){
   on("#sort",e=>{F.sort=e.target.value;saveF();applyFilters();drawList()});
   on("#reset",()=>{Object.assign(F,{levels:["intern","entry"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Remote",posted:30,minScore:20,hideMismatch:true,hideRestricted:true,hideApplied:true,sort:"match",q:"",sources:[]});saveF();applyFilters();renderMatches()},"click");
   on("#reload",()=>{S.all=null;loadAll();renderMatches()},"click");on("#gap",levelModal,"click");on("#bulk",bulkModal,"click");on("#auto",autoModal,"click");on("#hid",()=>{S.prefs.hiddenOnly=!S.prefs.hiddenOnly;LS.set("mp_prefs",S.prefs);applyFilters();renderMatches();toast(S.prefs.hiddenOnly?"Showing only hiring posts by founders and managers":"Showing all jobs")},"click");on("#fu",followupModal,"click");on("#queue",queueModal,"click");if($("#hy_off"))$("#hy_off").onclick=()=>{S.hypo=null;S.all=null;renderMatches()};$("#via").onclick=e=>{const b=e.target.closest("[data-via]");if(!b)return;F.via=b.dataset.via;saveF();applyFilters();renderMatches()};$("#modes").onclick=e=>{const b=e.target.closest("[data-md]");if(b)setMode(b.dataset.md)};
+  const tcx=$(".tC");if(tcx){const sh=tcx.querySelector(".via+.row+.row");if(sh&&matchMedia("(max-width:700px)").matches){sh.insertBefore($("#reload"),sh.firstChild)}$("#more").onclick=()=>tcx.classList.toggle("tools");tcx.addEventListener("click",e=>{if(e.target===tcx||e.target.closest(".via+.row+.row .b"))setTimeout(()=>tcx.classList.remove("tools"),50)})}
   drawList();
 }
 function diag(){
@@ -1121,15 +1151,15 @@ function drawDeck(L){
   const id=top.dataset.id,x=S.all.find(y=>y.j.id===id);
   let sx=0,sy=0,dx=0,dy=0,on=false;const st=n=>$(".s-"+n,top);
   const paint=()=>{top.style.transform=`translate(${dx}px,${dy}px) rotate(${dx/14}deg)`;st("apply").style.opacity=Math.min(1,Math.max(0,dx/110));st("skip").style.opacity=Math.min(1,Math.max(0,-dx/110));st("save").style.opacity=Math.min(1,Math.max(0,-dy/110))};
-  top.onpointerdown=e=>{if(e.target.closest("a,button"))return;on=true;sx=e.clientX;sy=e.clientY;top.classList.add("drag");top.setPointerCapture(e.pointerId)};
-  top.onpointermove=e=>{if(!on)return;dx=e.clientX-sx;dy=Math.min(0,e.clientY-sy)*1+Math.max(0,(e.clientY-sy)*.2);paint()};
-  top.onpointerup=top.onpointercancel=()=>{if(!on)return;on=false;top.classList.remove("drag");if(dx>110)swipe("right",x,top);else if(dx<-110)swipe("left",x,top);else if(dy<-110)swipe("up",x,top);else{dx=dy=0;top.style.transform="";["apply","skip","save"].forEach(n=>st(n).style.opacity=0)}};
+  let moved=0;top.onpointerdown=e=>{if(e.target.closest("a,button"))return;moved=0;on=true;sx=e.clientX;sy=e.clientY;top.classList.add("drag");top.setPointerCapture(e.pointerId)};
+  top.onpointermove=e=>{if(!on)return;moved=Math.max(moved,Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy));dx=e.clientX-sx;dy=Math.min(0,e.clientY-sy)*1+Math.max(0,(e.clientY-sy)*.2);paint()};
+  top.onpointerup=top.onpointercancel=()=>{if(!on)return;on=false;top.classList.remove("drag");if(moved<6&&dx===0&&dy===0){labModal(x);return}if(dx>110)swipe("right",x,top);else if(dx<-110)swipe("left",x,top);else if(dy<-110)swipe("up",x,top);else{dx=dy=0;top.style.transform="";["apply","skip","save"].forEach(n=>st(n).style.opacity=0)}};
   $("#dn").onclick=()=>swipe("left",x,top);$("#dy").onclick=()=>swipe("right",x,top);$("#dsv").onclick=()=>swipe("up",x,top);$("#dml").onclick=()=>mailModal(x);$("#dlab").onclick=()=>labModal(x);
 }
 function swipe(dir,x,el){S.interacted=true;
   if(!x||el.dataset.gone)return;el.dataset.gone=1;const j=x.j;
   el.style.transition="transform .38s ease-in,opacity .38s";el.style.transform=dir==="right"?"translate(140vw,-40px) rotate(30deg)":dir==="left"?"translate(-140vw,-40px) rotate(-30deg)":"translate(0,-130vh) rotate(6deg)";el.style.opacity=0;
-  if(dir==="right"){openApply(j.url);track(j,"applied");confetti();toast("Applied ✓ (link opened). Logged in Tracker.")}
+  if(dir==="right"){if(j.emails.length){setTimeout(()=>mailModal(x),250);toast("Review and send your email")}else{openApply(j.url);track(j,"applied");confetti();toast("Applied ✓ (link opened). Logged in Tracker.")}}
   else if(dir==="up"){if(!S.track[j.id])track(j,"saved");toast("Saved ★")}
   else{S.skip[j.id]=1;LS.set("mp_skip",S.skip)}
   S.seen.add(j.id);$("#nTrack").textContent=Object.keys(S.track).length;
