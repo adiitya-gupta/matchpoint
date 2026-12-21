@@ -115,6 +115,7 @@ dialog .row{display:flex;gap:10px;flex-wrap:wrap}
   .two{grid-template-columns:repeat(2,minmax(0,1fr));gap:64px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}.ring .fg{stroke-dashoffset:12.8}}
+.mascot{display:flex;justify-content:flex-end;margin:0 auto -34px;max-width:430px;width:100%;position:relative;z-index:3;padding-right:18px;pointer-events:none}.pip{overflow:visible;animation:pipf 3.4s ease-in-out infinite;filter:drop-shadow(0 10px 14px rgba(0,0,0,.35))}.pip .pe{animation:pipb 4.5s infinite;transform-box:fill-box;transform-origin:center}@keyframes pipf{50%{transform:translateY(-6px) rotate(-3deg)}}@keyframes pipb{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.1)}}@media(prefers-reduced-motion:reduce){.pip,.pip .pe{animation:none}}
 </style>
 </head>
 <body>
@@ -144,6 +145,7 @@ dialog .row{display:flex;gap:10px;flex-wrap:wrap}
         <p class="fine" id="note">Free. No sign-up. Under 1 MB, works offline once installed.</p>
       </div>
 
+      <div class="mascot" id="mascot" aria-hidden="true"></div>
       <div class="pass" id="pass" aria-label="Example of a match ticket">
         <div class="pmain">
           <p class="sample">Example match</p>
@@ -269,5 +271,11 @@ dialog .row{display:flex;gap:10px;flex-wrap:wrap}
   requestAnimationFrame(function(){setTimeout(function(){$("#pass").classList.add("go")},60)});
 })();
 </script>
+<script>const PIP=(m="happy",sz=88)=>{const ey=m==="think"?-2:0,eyes=m==="sleep"?'<path d="M32 56q5 4 10 0M58 56q5 4 10 0" fill="none" stroke="#1a1100" stroke-width="3" stroke-linecap="round"/>':`<g class="pe"><ellipse cx="37" cy="${55+ey}" rx="4.6" ry="5.4" fill="#1a1100"/><ellipse cx="63" cy="${55+ey}" rx="4.6" ry="5.4" fill="#1a1100"/><circle cx="38.6" cy="${53+ey}" r="1.6" fill="#fff"/><circle cx="64.6" cy="${53+ey}" r="1.6" fill="#fff"/></g>`;
+const mouth=m==="cheer"?'<path d="M40 66q10 14 20 0z" fill="#7a1d00" stroke="#1a1100" stroke-width="2.6" stroke-linejoin="round"/>':m==="think"?'<ellipse cx="50" cy="70" rx="3.2" ry="3.8" fill="#1a1100"/>':m==="sleep"?'<path d="M44 70q6 4 12 0" fill="none" stroke="#1a1100" stroke-width="2.8" stroke-linecap="round"/>':'<path d="M40 66q10 11 20 0" fill="none" stroke="#1a1100" stroke-width="3" stroke-linecap="round"/>';
+const cheeks='<ellipse cx="27" cy="66" rx="5" ry="3.2" fill="#ff7a59" opacity=".45"/><ellipse cx="73" cy="66" rx="5" ry="3.2" fill="#ff7a59" opacity=".45"/>';
+const extra=m==="cheer"?'<path d="M10 30l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#7c3aed"/><path d="M90 58l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#22c55e"/>':m==="think"?'<circle cx="84" cy="52" r="10" fill="#fff" stroke="#c9ceea" stroke-width="1.8"/><text x="84" y="57.5" text-anchor="middle" font-size="15" font-weight="800" fill="#4f46e5" font-family="system-ui">?</text>':m==="sleep"?'<text x="78" y="40" font-size="15" font-weight="800" fill="#8b93b0" font-family="system-ui">z</text><text x="88" y="28" font-size="11" font-weight="800" fill="#b5bbd6" font-family="system-ui">z</text>':"";
+return `<svg class="pip" width="${sz}" height="${sz}" viewBox="0 0 100 100" role="img" aria-label="Pip, the MatchPoint mascot"><defs><linearGradient id="pg${m}" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFC857"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><ellipse cx="50" cy="93" rx="22" ry="3.5" fill="#1a1100" opacity=".12"/><g stroke="#1a1100" stroke-width="3" stroke-linejoin="round"><circle cx="50" cy="60" r="34" fill="url(#pg${m})"/><g transform="translate(62 2) rotate(14)"><path d="M0 14 30 0 20 30 14 18z" fill="#fff"/><path d="M14 18 30 0 20 30z" fill="#dfe3f5"/></g></g>${cheeks}${eyes}${mouth}${extra}</svg>`};
+(function(){var m=document.getElementById("mascot");if(m)m.innerHTML=PIP("cheer",92)})();</script>
 </body>
 </html>
