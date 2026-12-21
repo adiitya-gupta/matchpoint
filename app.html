@@ -1147,6 +1147,7 @@ function reason(j,m,skipQ){
   if(F.posted&&j.posted&&(now-j.posted)/DAY>F.posted)return"older than "+F.posted+" days";
   if(F.hideMismatch&&m.mismatch)return"needs more experience / other batch";
   if(F.fieldOnly!==false&&!famOK(S.profile.roles,famOf(j),m.hit.length+[...j.tSk].filter(x=>S.profile.skills.includes(x)).length))return"different field";
+  if(S.profile.skills.length>=2&&j.sk.size>0&&m.hit.length===0&&![...j.tSk].some(t=>S.profile.skills.includes(t)))return"no skill overlap";
   if(m.s<F.minScore)return"below min match";
   if(F.sources.length&&!F.sources.some(s=>j.source.startsWith(s)))return"source filter";
   if(S.skip&&S.skip[j.id])return"skipped";
@@ -1426,7 +1427,7 @@ function deckCard(x,i){const{j,m}=x,col=FCOL[famOf(j)],lvl={intern:"Intern",entr
  <div class="fields"><div><small>Type</small><b>${j.type==="unknown"?"n/a":esc(j.type)}</b></div><div><small>Mode</small><b>${j.mode==="unknown"?"n/a":esc(j.mode)}</b></div><div><small>Level</small><b>${esc(lvl)}</b></div><div><small>Skills</small><b>${m.hit.length}/${j.sk.size||"?"}</b></div></div>
  <div class="dchips"><span class="chip ${j.emails.length?"ok":"gr"}">${j.emails.length?"✉ Email apply":"🔗 Website apply"}</span>${badges(j)}${m.hit.slice(0,4).map(s=>`<span class="chip ok">${esc(s)}</span>`).join("")}${m.miss.slice(0,2).map(s=>`<span class="chip gr">+ ${esc(s)}</span>`).join("")}${m.flags.map(f=>`<span class="chip ${f[0]}">${esc(f[1])}</span>`).join("")}</div>
  <p class="dd">${esc((j.desc||"").slice(0,200))||"Open the posting for the full description."}</p>
- <div class="dstub" style="--s:${m.s}%"><div class="dfit"><b>${m.hit.length}/${j.sk.size||"?"}</b> skills match<small>Tap card for details</small></div>${barcode(j.id)}<div class="dscore"><b data-count="${m.s}">${i===0?0:m.s}</b><small>match</small></div></div></div>`}
+ <div class="dstub" style="--s:${m.s}%"><div class="dfit">${j.sk.size?`<b>${m.hit.length}/${j.sk.size}</b> skills match`:"<b>Fit</b> from title and field"}<small>Tap card for details</small></div>${barcode(j.id)}<div class="dscore"><b data-count="${m.s}">${i===0?0:m.s}</b><small>match</small></div></div></div>`}
 function drawDeck(L){
   const q=S.ranked.filter(x=>!S.seen.has(x.j.id)&&!S.skip[x.j.id]);const cur=q.slice(0,3);
   if(!cur.length){L.innerHTML=`<div class="card center empty">${PIP(S.ranked.length?"cheer":"think",92)}<div class="hand">${S.ranked.length?"You reached the end of the deck!":"Nothing to swipe yet"}</div><p class="mut">${S.ranked.length?"Loosen the filters, press Refresh, or reset the skipped ones.":"Sources are still loading or filters hide everything."}</p>${Object.keys(S.skip).length?'<button class="b s" id="unskip">Bring back skipped</button>':""}</div>`;const u=$("#unskip");if(u)u.onclick=()=>{S.skip={};LS.set("mp_skip",{});S.seen=new Set();applyFilters();drawList()};return}
@@ -1448,7 +1449,7 @@ function drawDeck(L){
   top.onpointerdown=e=>{if(e.target.closest("a,button"))return;moved=0;on=true;hist=[];sx=e.clientX;sy=e.clientY;top.classList.add("drag");top.setPointerCapture(e.pointerId)};
   top.onpointermove=e=>{if(!on)return;moved=Math.max(moved,Math.abs(e.clientX-sx)+Math.abs(e.clientY-sy));dx=e.clientX-sx;dy=Math.min(0,e.clientY-sy)+Math.max(0,(e.clientY-sy)*.2);const t=performance.now();hist.push([t,dx,dy]);while(hist.length>1&&t-hist[0][0]>120)hist.shift();if(!raf)raf=requestAnimationFrame(paint)};
   top.onpointerup=top.onpointercancel=()=>{if(!on)return;on=false;top.classList.remove("drag");cancelAnimationFrame(raf);raf=0;
-    if(moved<6&&dx===0&&dy===0){labModal(x);return}
+    if(moved<10){dx=dy=0;top.style.transform="";top.style.removeProperty("--glow");deckEl.style.setProperty("--p","0");["apply","skip","save"].forEach(n=>{const e=st(n);e.style.opacity=0});labModal(x);return}
     let vx=0,vy=0;if(hist.length>1){const f=hist[0],l=hist[hist.length-1],dt=Math.max(1,l[0]-f[0]);vx=(l[1]-f[1])/dt;vy=(l[2]-f[2])/dt}
     const fl=Math.abs(vx)>.55||vy<-.55;
     if(dx>110||(fl&&vx>.55&&dx>30))swipe("right",x,top,{dx,dy,vx});else if(dx<-110||(fl&&vx<-.55&&dx<-30))swipe("left",x,top,{dx,dy,vx});else if(dy<-110||(vy<-.55&&dy<-30))swipe("up",x,top,{dx,dy,vx});
