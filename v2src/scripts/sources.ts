@@ -53,9 +53,9 @@ export const parse = {
   },
 };
 
-const GH = "postman browserstack freshworks swiggy phonepe zeta upgrad sharechat dunzo discord airbnb reddit coinbase figma stripe cloudflare databricks gitlab elastic mongodb twilio okta instacart datadog robinhood lyft pinterest dropbox asana groww rubrik scaleai intercom brex anthropic toast samsara observeai".split(" ");
-const LV = "palantir cred meesho zeta paytm dreamsports sharechat spotify netlify highspot whoop mindtickle".split(" ");
-const AB = "ashby razorpay linear notion sarvam supabase cohere ramp openai".split(" ");
+const GH = "postman browserstack freshworks swiggy phonepe zeta upgrad sharechat dunzo discord airbnb reddit coinbase figma stripe cloudflare databricks gitlab elastic mongodb twilio okta instacart datadog robinhood lyft pinterest dropbox asana groww rubrik scaleai intercom brex anthropic toast samsara observeai juspay chargebee clevertap innovaccer sprinklr thoughtspot druva icertis cohesity nutanix zscaler hashicorp confluent unacademy cleartax khatabook urbancompany lenskart pharmeasy navi slice jupiter ola rapido zepto udaan cars24 spinny cure vedantu physicswallah scaler newtonschool turing appsflyer zendesk netapp commvault amagi coinswitch cashfree mpl dream11 gameskraft nykaa myntra".split(" ");
+const LV = "zepto udaan rapido slice navi jupiter khatabook lenskart pharmeasy upgrad ather bharatpe zomato whatfix gupshup yellowai postman palantir cred meesho zeta paytm dreamsports sharechat spotify netlify highspot whoop mindtickle".split(" ");
+const AB = "ashby razorpay zepto groww juspay phonepe cred slice setu atlan hasura postman browserstack leadsquared linear notion sarvam supabase cohere ramp openai".split(" ");
 
 const safe = async (f: () => Promise<RawJob[]>): Promise<RawJob[]> => { try { return await f(); } catch { return []; } };
 

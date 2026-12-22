@@ -16,7 +16,7 @@ export function Onboarding({ onSignIn }: { onSignIn?: () => void }) {
   const finish = () => {
     s.setProfile({ expYears: stage.years, roles: fields.length ? fields : s.profile.roles, pinned: fields.length > 0 });
     const locs = loc.trim() ? loc.trim() + ", Remote" : "India, Remote";
-    s.setPrefs({ levels: stage.levels as Level[], types: types.length ? types : ["internship", "full-time", "part-time", "contract"], locs, country: /india|delhi|mumbai|bengal|pune|hyderabad|chennai|noida|gurug/i.test(locs) || !loc.trim() ? "India" : "" }, false);
+    s.setPrefs({ levels: stage.levels as Level[], types: types.length ? types : ["internship", "full-time", "part-time", "contract"], locs, country: "India" }, false);
     s.completeOnboarding(); s.setTab("matches");
   };
   const next = () => (step === STEPS - 1 ? finish() : setStep(step + 1));
