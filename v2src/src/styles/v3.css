@@ -3,7 +3,7 @@ html, body { height: auto; min-height: 100%; } #root { min-height: 100dvh; heigh
 body { background: #f5f5fa; background-image: none; background-attachment: scroll; overscroll-behavior-y: none; }
 body::after { display: none; }
 .app { position: relative; min-height: 100dvh; padding: 0 16px calc(var(--nav-h) + 34px + var(--safe-b)); overflow-x: clip; }
-.app::before { content: ""; position: absolute; left: -20%; right: -20%; top: -140px; height: 420px; z-index: -1; pointer-events: none; background: radial-gradient(420px 260px at 72% 40%, rgba(90,70,255,.16), transparent 70%), radial-gradient(360px 240px at 20% 30%, rgba(255,140,60,.12), transparent 70%); }
+.app::before { content: ""; position: absolute; left: -20%; right: -20%; top: -140px; height: 420px; z-index: -1; pointer-events: none; background: radial-gradient(420px 260px at 72% 40%, rgba(10,143,126,.16), transparent 70%), radial-gradient(360px 240px at 20% 30%, rgba(255,140,60,.12), transparent 70%); }
 
 /* sticky glass header that condenses on scroll */
 .topbar { position: sticky; top: 0; z-index: 50; margin: 0 -16px; padding: calc(10px + var(--safe-t)) 16px 10px; background: rgba(245,245,250,0); transition: background .25s, box-shadow .25s, padding .25s; }
@@ -32,11 +32,11 @@ body::after { display: none; }
 .deckwrap { gap: 10px; }
 
 /* ===== v3: surfaces and type ===== */
-:root { --bg: #f5f5fa; --ink: #0d0f1f; --pri: #4338ff; --pri-soft: #ecebff; --r-md: 20px; }
+:root { --bg: #f5f5fa; --ink: #0d0f1f; --pri: #0a8f7e; --pri-soft: #e4f6f2; --r-md: 20px; }
 .btn { background: #0d0f1f; box-shadow: 0 12px 22px -12px rgba(13,15,31,.7); letter-spacing: -.01em; }
 .btn.ghost { background: var(--pri-soft); color: var(--pri); box-shadow: none; }
 .btn.plain { background: #fff; color: var(--ink); box-shadow: 0 0 0 1px rgba(30,41,90,.08), 0 6px 14px -10px rgba(30,41,90,.3); }
-.rb.y, .btn.block { background: linear-gradient(135deg, #3a31ff, #7a3cf0); box-shadow: 0 16px 26px -14px rgba(67,56,255,.85); }
+.rb.y, .btn.block { background: linear-gradient(135deg, #0a8f7e, #19c3ad); box-shadow: 0 16px 26px -14px rgba(10,143,126,.85); }
 .toggle.on { background: #0d0f1f; box-shadow: 0 10px 18px -10px rgba(13,15,31,.6); }
 .seg { padding: 4px; border-radius: 18px; background: rgba(13,15,31,.06); box-shadow: none; }
 .seg button.on { color: var(--ink); box-shadow: 0 4px 12px -4px rgba(13,15,31,.22); }

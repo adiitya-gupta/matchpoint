@@ -1,12 +1,12 @@
 :root {
   --bg: #f4f5fb; --surface: #fff; --ink: #0f1430; --ink-2: #4b5280; --mut: #8b93b0; --line: #e9ebf6;
-  --pri: #4f46e5; --pri-2: #7c3aed; --pri-soft: #eef0ff;
+  --pri: #0a8f7e; --pri-2: #19c3ad; --pri-soft: #e4f6f2;
   --ok: #16a34a; --ok-soft: #dcfce7; --warn: #d97706; --warn-soft: #fff3d6; --bad: #e11d48; --bad-soft: #ffe4e6; --info: #2563eb; --info-soft: #dbeafe;
   --r-sm: 12px; --r-md: 18px; --r-lg: 26px; --r-pill: 999px;
   --sh-1: 0 1px 2px rgba(30,41,90,.05), 0 10px 30px -18px rgba(30,41,90,.28);
   --sh-2: 0 1px 2px rgba(30,41,90,.05), 0 18px 40px -22px rgba(30,41,90,.38);
   --sh-3: 0 22px 50px -14px rgba(30,41,90,.42);
-  --grad: linear-gradient(135deg, #4f46e5, #7c3aed 60%, #a855f7);
+  --grad: linear-gradient(135deg, #0a8f7e, #19c3ad 60%, #19c3ad);
   --font: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
   --safe-b: env(safe-area-inset-bottom, 0px); --safe-t: env(safe-area-inset-top, 0px);
   --nav-h: 78px;

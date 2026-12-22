@@ -24,3 +24,5 @@ export const IconShield = () => I(<><path d="M12 3 5 6v5.5c0 4.4 3 7.6 7 9.5 4-1
 export const IconDoc = () => I(<><path d="M7 3h7l4 4v14H7z" /><path d="M14 3v4h4M10 12h5M10 16h5" /></>);
 export const IconBack = () => I(<path d="m14.5 5-7 7 7 7" />);
 export const IconInfo = () => I(<><circle cx="12" cy="12" r="8.5" /><path d="M12 11v5M12 7.8h.01" /></>);
+export const IconShare = () => I(<><path d="M12 15V4M8 8l4-4 4 4" /><path d="M5 12v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6" /></>);
+export const IconBolt = () => I(<path d="M13 3 5 13.5h6L10 21l8-10.5h-6z" />);
