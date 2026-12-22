@@ -1,38 +1,53 @@
+import type { ReactNode } from "react";
 import { useEffect, useRef } from "react";
 import type { Ranked } from "../../core/types";
 import { FCOL } from "../../core/colors";
 import { famOf } from "../../core/families";
 import { ScoreRing } from "../components/ScoreRing";
+import { IconPin, IconBriefcase, IconGlobe, IconClock, IconMail, IconLink, IconX, IconStar, IconTick } from "../components/Icons";
+import { useStore } from "../../state/store";
 
 export type Dir = "left" | "right" | "up";
 const ago = (t: number | null) => { if (!t) return ""; const d = Math.floor((Date.now() - t) / 864e5); return d <= 0 ? "today" : d + "d ago"; };
 const mono = (s: string) => (s.match(/[A-Za-z0-9]/g) || ["?"]).slice(0, 2).join("").toUpperCase();
 
+const LVL: Record<string, string> = { intern: "Internship", entry: "Fresher", mid: "Mid level", senior: "Senior" };
+const ico = (n: ReactNode) => <span className="ico">{n}</span>;
 function Card({ x, i }: { x: Ranked; i: number }) {
   const { j, m } = x;
+  const mine = new Set(useStore.getState().profile.skills);
   const col = FCOL[famOf(j)] || "#d9d9d9";
+  const have = [...j.sk].filter((k) => mine.has(k)), miss = [...j.sk].filter((k) => !mine.has(k));
+  const blurb = (j.desc || "").replace(/\s+/g, " ").trim();
+  const verdict = m.s >= 80 ? "Strong fit" : m.s >= 60 ? "Good fit" : m.s >= 40 ? "Partial fit" : "Stretch";
   return (
-    <div className="dcard" data-id={j.id} data-top={i === 0 ? "" : undefined} style={{ ["--i" as any]: i }}>
+    <div className="dcard" data-id={j.id} data-top={i === 0 ? "" : undefined} style={{ ["--i" as any]: i, ["--fc" as any]: col }}>
       <div className="stamp apply">APPLY</div><div className="stamp skip">SKIP</div><div className="stamp save">SAVED</div>
-      <div className="dtop"><span className="dav" style={{ background: col }}>{mono(j.company)}</span>
+      <div className="dhead">
+        <span className="dav" style={{ background: col }}>{mono(j.company)}</span>
         <span className="dwho"><b>{j.company}</b><small>{j.source.split("·")[0]} · {ago(j.posted)}</small></span>
         <ScoreRing score={m.s} />
       </div>
-      <h2 className="dtitle">{j.title}</h2>
-      <div className="chips dmeta">
-        {j.location && <span className="chip">📍 {j.location.length > 26 ? j.location.slice(0, 24) + "…" : j.location}</span>}
-        {j.type !== "unknown" && <span className="chip">{j.type}</span>}
-        {j.mode !== "unknown" && <span className="chip">{j.mode}</span>}
-        <span className="chip">{j.level === "intern" ? "Intern" : j.level === "entry" ? "Fresher" : j.level === "senior" ? "Senior" : "Mid"}</span>
-      </div>
-      <div className="chips">
-        {j.emails.length ? <span className="chip ok">✉ Email apply</span> : <span className="chip">🔗 Website apply</span>}
-        {x.loose && <span className="chip warn">Stretch</span>}
-        {m.hit.slice(0, 3).map((s) => <span key={s} className="chip ok">{s}</span>)}
+      <div className="dbody">
+        <h2 className="dtitle">{j.title}</h2>
+        <div className="dfacts">
+          {j.location && <span>{ico(<IconPin />)}{j.location.length > 24 ? j.location.slice(0, 22) + "…" : j.location}</span>}
+          <span>{ico(<IconBriefcase />)}{LVL[j.level] || "Mid level"}{j.type !== "unknown" && j.type.toLowerCase() !== (LVL[j.level] || "").toLowerCase() ? " · " + j.type : ""}</span>
+          {j.mode !== "unknown" && <span>{ico(<IconGlobe />)}{j.mode}</span>}
+        </div>
+        <div className="dfit">
+          <div className="dfit-h"><b>{verdict}</b><small>{j.sk.size ? `${have.length} of ${j.sk.size} skills` : "matched on title and field"}</small></div>
+          <div className="chips">
+            {have.slice(0, 4).map((s) => <span key={s} className="chip ok">{ico(<IconTick />)}{s}</span>)}
+            {miss.slice(0, Math.max(0, 5 - Math.min(4, have.length))).map((s) => <span key={s} className="chip ghost">{s}</span>)}
+            {x.loose && <span className="chip warn">Stretch</span>}
+          </div>
+        </div>
+        {blurb && <p className="dblurb">{blurb}</p>}
       </div>
       <div className="dstub">
-        {j.sk.size ? <span><b>{m.hit.length}/{j.sk.size}</b> skills match</span> : <span><b>Fit</b> from title and field</span>}
-        <small>Tap card for details</small>
+        <span className={"dvia " + (j.emails.length ? "mail" : "web")}>{ico(j.emails.length ? <IconMail /> : <IconLink />)}{j.emails.length ? "Apply by email" : "Apply on website"}</span>
+        <small>Tap for details</small>
       </div>
     </div>
   );
@@ -105,9 +120,9 @@ export function Deck({ items, onSwipe, onOpen }: { items: Ranked[]; onSwipe: (di
     <div className="deckwrap">
       <div className="deck" ref={stage}>{cur.map((x, i) => <Card key={x.j.id} x={x} i={i} />).reverse()}</div>
       <div className="deckbtns">
-        <button className="rb n" onClick={() => fire("left")} aria-label="Skip">✕</button>
-        <button className="rb s" onClick={() => fire("up")} aria-label="Save">★</button>
-        <button className="rb y" onClick={() => fire("right")} aria-label="Apply">✓</button>
+        <div className="rbw"><button className="rb n" onClick={() => fire("left")} aria-label="Skip"><IconX /></button><span>Skip</span></div>
+        <div className="rbw"><button className="rb s" onClick={() => fire("up")} aria-label="Save"><IconStar /></button><span>Save</span></div>
+        <div className="rbw"><button className="rb y" onClick={() => fire("right")} aria-label="Apply"><IconTick /></button><span>Apply</span></div>
       </div>
       <p className="xs mut center">{items.length} left in deck</p>
     </div>

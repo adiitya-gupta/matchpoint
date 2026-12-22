@@ -1,3 +1,4 @@
+import { IconTick, IconStar } from "../components/Icons";
 import { Sheet } from "../components/Sheet";
 import { ScoreRing } from "../components/ScoreRing";
 import { scamOf, signals } from "../../core/scam";
@@ -39,7 +40,7 @@ export function JobSheet({ x, onClose, onApplyMail, onApplySite }: { x: Ranked; 
 
       <h3 style={{ fontSize: 15, margin: "18px 0 8px" }}>Skills ({have.length} of {j.sk.size || "?"} match)</h3>
       {j.sk.size ? (
-        <div className="chips">{have.map((s) => <span key={s} className="chip ok">✓ {s}</span>)}{miss.map((s) => <span key={s} className="chip">+ {s}</span>)}</div>
+        <div className="chips">{have.map((s) => <span key={s} className="chip ok"><span className="ico"><IconTick /></span>{s}</span>)}{miss.map((s) => <span key={s} className="chip">+ {s}</span>)}</div>
       ) : <p className="mut sm">This posting does not list clear skills. The match comes from the title and field.</p>}
 
       {(m.flags.length > 0 || scam.length > 0) && (<>
@@ -59,8 +60,8 @@ export function JobSheet({ x, onClose, onApplyMail, onApplySite }: { x: Ranked; 
       <div className="sticky stack" style={{ gap: 8 }}>
         {j.emails.length > 0 && <button className="btn block" onClick={() => onApplyMail(x)}>Apply by email</button>}
         <div className="row">
-          <button className={"btn block " + (j.emails.length ? "plain" : "")} onClick={() => onApplySite(x)}>{j.source.startsWith("HN") && !j.applyUrl ? "View post" : "Apply on website"} ↗</button>
-          <button className="btn ghost block" style={{ width: "auto", flex: "0 0 auto" }} onClick={() => { track_(j, "saved"); showToast("Saved ★"); }}>★ Save</button>
+          <button className={"btn block " + (j.emails.length ? "plain" : "")} onClick={() => onApplySite(x)}>{j.source.startsWith("HN") && !j.applyUrl ? "View post" : "Apply on website"}</button>
+          <button className="btn ghost block" style={{ width: "auto", flex: "0 0 auto" }} onClick={() => { track_(j, "saved"); showToast("Saved ★"); }}><span className="ico"><IconStar /></span>Save</button>
         </div>
         <a className="xs mut center" href={applyTarget(j)} target="_blank" rel="noopener noreferrer">{j.source.split("·")[0]}</a>
       </div>

@@ -1,0 +1,48 @@
+body { background: #f3f4fb; background-image: radial-gradient(900px 420px at 85% -80px, rgba(124,58,237,.16), transparent 70%), radial-gradient(700px 380px at -10% -60px, rgba(79,70,229,.14), transparent 65%), radial-gradient(600px 400px at 50% 110%, rgba(255,150,80,.08), transparent 70%); background-attachment: fixed; }
+.ico { display: inline-grid; place-items: center; width: 1.15em; height: 1.15em; flex: none; } .ico svg { width: 100%; height: 100%; stroke: currentColor; fill: none; stroke-width: 2.1; stroke-linecap: round; stroke-linejoin: round; }
+.topbar { gap: 12px; padding: 8px 2px 14px; align-items: center; }
+.topbar .logo { width: 42px; height: 42px; border-radius: 13px; background: none; box-shadow: 0 10px 20px -10px rgba(79,70,229,.7), 0 0 0 1px rgba(255,255,255,.6) inset; display: block; }
+.topbar .ttl { min-width: 0; } .topbar h1 { font-size: 23px; line-height: 1.1; letter-spacing: -.035em; }
+.topbar .ttl p { font-size: 12.5px; color: var(--mut); margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 550; }
+.avatar { background: var(--grad); color: #fff; box-shadow: 0 8px 16px -8px rgba(99,70,229,.8); font-size: 15px; }
+.card { box-shadow: 0 0 0 1px rgba(30,41,90,.045), 0 1px 2px rgba(30,41,90,.04), 0 16px 34px -22px rgba(30,41,90,.3); }
+.seg { background: rgba(233,235,248,.8); box-shadow: inset 0 1px 2px rgba(30,41,90,.06); }
+.seg button { display: inline-flex; align-items: center; justify-content: center; gap: 6px; }
+.seg button .ico { width: 15px; height: 15px; } .seg button em { font-style: normal; font-size: 11px; font-weight: 800; padding: 1px 7px; border-radius: 99px; background: rgba(139,147,176,.18); }
+.seg button.on em { background: var(--pri-soft); color: var(--pri); }
+.btn .ico, .chip .ico { width: 14px; height: 14px; }
+.btn.plain { box-shadow: inset 0 0 0 1.5px var(--line), 0 6px 14px -10px rgba(30,41,90,.3); }
+.chip.ghost { background: transparent; box-shadow: inset 0 0 0 1.5px #e3e6f4; color: var(--mut); font-weight: 600; }
+.fsum { box-shadow: 0 0 0 1px rgba(30,41,90,.04); background: rgba(255,255,255,.7); backdrop-filter: blur(8px); }
+
+.deck { height: min(430px, calc(100svh - 430px)); min-height: 380px; }
+.dcard { padding: 0; gap: 0; border-radius: 28px; box-shadow: 0 0 0 1px rgba(30,41,90,.05), 0 30px 50px -30px rgba(30,41,90,.5); background: #fff; }
+.dcard[data-top] { box-shadow: 0 0 0 1px rgba(30,41,90,.05), 0 30px 46px -26px rgba(30,41,90,.5), 0 0 0 3px var(--glow, transparent); }
+.dhead { display: flex; align-items: center; gap: 12px; padding: 16px 16px 14px; background: linear-gradient(135deg, color-mix(in srgb, var(--fc) 34%, #fff), color-mix(in srgb, var(--fc) 8%, #fff) 75%); border-bottom: 1px solid rgba(30,41,90,.05); }
+.dhead .dav { background: #fff !important; box-shadow: 0 6px 14px -8px rgba(30,41,90,.35); color: var(--ink); width: 46px; height: 46px; border-radius: 15px; }
+.dhead .dwho b { font-size: 15.5px; } .dhead .dwho small { color: color-mix(in srgb, var(--ink-2) 80%, transparent); }
+.dhead .ring { width: 48px; height: 48px; box-shadow: 0 6px 14px -8px rgba(30,41,90,.4); } .dhead .ring::before { inset: 5px; }
+.dbody { padding: 16px 18px 0; display: grid; gap: 12px; align-content: start; flex: 1; min-height: 0; overflow: hidden; }
+.dtitle { font-size: 25px; line-height: 1.14; letter-spacing: -.035em; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dfacts { display: flex; flex-wrap: wrap; gap: 6px 14px; font-size: 13px; font-weight: 600; color: var(--ink-2); }
+.dfacts span { display: inline-flex; align-items: center; gap: 6px; } .dfacts .ico { width: 15px; height: 15px; color: var(--mut); }
+.dfit { border-radius: 18px; padding: 12px 13px; background: linear-gradient(180deg, #f6f8ff, #f1f3fd); box-shadow: inset 0 0 0 1px rgba(79,70,229,.07); display: grid; gap: 9px; }
+.dfit-h { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; } .dfit-h b { font-size: 14px; color: var(--pri); letter-spacing: -.01em; } .dfit-h small { font-size: 12px; color: var(--mut); font-weight: 600; }
+.dfit .chip { padding: 5px 10px; font-size: 12px; }
+.dblurb { font-size: 13px; line-height: 1.5; color: var(--mut); display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.dstub { height: 54px; background: #fff; border-top: 1px solid var(--line); font-size: 13px; }
+.dvia { display: inline-flex; align-items: center; gap: 7px; font-weight: 700; font-size: 13px; padding: 7px 12px; border-radius: 99px; } .dvia .ico { width: 15px; height: 15px; }
+.dvia.mail { background: var(--ok-soft); color: #047857; } .dvia.web { background: var(--pri-soft); color: var(--pri); }
+.dstub small { color: #a9afc7; font-weight: 600; }
+.deckbtns { gap: 26px; align-items: flex-end; margin-top: 2px; }
+.rbw { display: grid; justify-items: center; gap: 6px; } .rbw span { font-size: 11.5px; font-weight: 700; color: var(--mut); }
+.rb { font-size: 0; } .rb svg { stroke: currentColor; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rb.n { width: 58px; height: 58px; background: #fff; color: #e11d48; box-shadow: 0 0 0 1px #ffd9df, 0 12px 22px -12px rgba(225,29,72,.5); } .rb.n svg { width: 24px; height: 24px; }
+.rb.s { width: 50px; height: 50px; background: #fff; color: #d97706; box-shadow: 0 0 0 1px #ffe8b5, 0 12px 22px -12px rgba(217,119,6,.5); } .rb.s svg { width: 22px; height: 22px; }
+.rb.y { width: 70px; height: 70px; } .rb.y svg { width: 30px; height: 30px; stroke-width: 2.8; }
+.jcard { border-radius: 22px; } .jcard h3 { letter-spacing: -.03em; }
+.deck { height: min(430px, calc(100svh - 485px)); min-height: 350px; }
+.dbody { -webkit-mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); mask-image: linear-gradient(180deg, #000 calc(100% - 26px), transparent); }
+.dblurb { -webkit-line-clamp: 2; }
+.dtitle { font-size: 24px; -webkit-line-clamp: 2; }
+.jcard .acts { flex-wrap: nowrap; } .jcard .acts .btn { flex: 1 1 auto; padding: 10px 8px; font-size: 13.5px; white-space: nowrap; } .jcard .acts .btn.ghost { flex: 0 0 auto; padding: 10px 14px; }

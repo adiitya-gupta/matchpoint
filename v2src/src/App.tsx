@@ -11,7 +11,6 @@ import { Alerts } from "./ui/screens/Alerts";
 import { Profile } from "./ui/screens/Profile";
 import { Onboarding } from "./ui/screens/Onboarding";
 import { watchAuth, startSync, type AuthUser } from "./auth/firebase";
-import { IconStar } from "./ui/components/Icons";
 
 const TITLES: Record<Tab, string> = { matches: "Matches", applied: "Applied", alerts: "Alerts", profile: "Profile" };
 
@@ -49,10 +48,13 @@ export default function App() {
   const unread = s.notifs.filter((n) => !n.read).length;
   const counts = useMemo(() => ({ matches: ranked.length, alerts: unread, applied: Object.values(s.track).filter((t) => t.status !== "saved").length }), [ranked.length, unread, s.track]);
 
+  const first = (s.profile.name || user?.name || "").split(" ")[0];
+  const hr = new Date().getHours(), hello = hr < 5 ? "Hi" : hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
+  const sub = s.tab === "matches" ? `${hello}${first ? ", " + first : ""}. ${ranked.length} ${ranked.length === 1 ? "job fits" : "jobs fit"} you.` : s.tab === "applied" ? "Track every application in one place." : s.tab === "alerts" ? "New matches and follow-up reminders." : "Your CV, skills and settings.";
   if (!s.onboarded) return <><Onboarding /><Toast /></>;
   return (
     <div className="app">
-      <header className="topbar"><span className="logo"><span style={{ width: 22, height: 22, color: "#fff" }} className="ico"><IconStar /></span></span><h1>{TITLES[s.tab]}</h1>
+      <header className="topbar"><img className="logo" src="icon-192.png" alt="" width="40" height="40" /><div className="ttl"><h1>{TITLES[s.tab]}</h1>{sub && <p>{sub}</p>}</div>
         <button className="avatar" onClick={() => s.setTab("profile")} aria-label="Profile">{(s.profile.name || user?.name || "M")[0].toUpperCase()}</button></header>
       {s.loadError && !s.jobs.length && <div className="card stack" style={{ marginBottom: 12 }}><b>Jobs could not load</b><p className="sm mut">{s.loadError}</p><button className="btn" onClick={refresh}>Try again</button></div>}
       <main key={s.tab}>

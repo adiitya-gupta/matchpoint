@@ -10,7 +10,7 @@ import { FilterSheet } from "./FilterSheet";
 import { SwipeTip } from "./SwipeTip";
 import { ScoreRing } from "../components/ScoreRing";
 import { Pip } from "../components/Pip";
-import { IconFilter, IconUndo } from "../components/Icons";
+import { IconFilter, IconUndo, IconMail, IconLink, IconCards, IconList, IconTick, IconStar } from "../components/Icons";
 import { FAMS } from "../../core/families";
 
 const LV: Record<string, string> = { intern: "Intern", entry: "Fresher", mid: "Mid", senior: "Senior" };
@@ -25,13 +25,13 @@ function JobCard({ x, onOpen, onMail, onSite, onSave }: { x: Ranked; onOpen: () 
       </div>
       <div className="chips">
         <span className="chip">{j.source.split("·")[0]}</span>{j.type !== "unknown" && <span className="chip">{j.type}</span>}
-        {j.emails.length > 0 && <span className="chip ok">✉ email in posting</span>}
-        {m.hit.slice(0, 4).map((s) => <span key={s} className="chip ok">✓ {s}</span>)}
+        {j.emails.length > 0 && <span className="chip ok"><span className="ico"><IconMail /></span>Email in posting</span>}
+        {m.hit.slice(0, 4).map((s) => <span key={s} className="chip ok"><span className="ico"><IconTick /></span>{s}</span>)}
       </div>
       <div className="acts" onClick={(e) => e.stopPropagation()}>
         {j.emails.length > 0 && <button className="btn" onClick={onMail}>Apply by email</button>}
-        <button className={"btn " + (j.emails.length ? "plain" : "")} onClick={onSite}>{j.source.startsWith("HN") && !j.applyUrl ? "View post" : "Apply on website"} ↗</button>
-        <button className="btn ghost" onClick={onSave}>★ Save</button>
+        <button className={"btn " + (j.emails.length ? "plain" : "")} onClick={onSite}>{j.source.startsWith("HN") && !j.applyUrl ? "View post" : "Apply on website"}</button>
+        <button className="btn ghost" onClick={onSave}><span className="ico"><IconStar /></span>Save</button>
       </div>
     </article>
   );
@@ -88,12 +88,12 @@ export function Matches() {
   return (
     <div className="stack screen">
       <div className="seg" role="tablist">
-        {([["all", "All", counts.all], ["email", "✉ Email", counts.email], ["site", "🔗 Website", counts.site]] as const).map(([k, l, n]) => (
-          <button key={k} className={via === k ? "on" : ""} onClick={() => s.setPrefs({ via: k }, false)}>{l} {n}</button>
+        {([["all", "All", counts.all], ["email", "Email", counts.email], ["site", "Website", counts.site]] as const).map(([k, l, n]) => (
+          <button key={k} className={via === k ? "on" : ""} onClick={() => s.setPrefs({ via: k }, false)}>{k === "email" && <span className="ico"><IconMail /></span>}{k === "site" && <span className="ico"><IconLink /></span>}{l}<em>{n}</em></button>
         ))}
       </div>
       <div className="row">
-        <div className="seg grow"><button className={mode === "swipe" ? "on" : ""} onClick={() => setMode("swipe")}>🃏 Swipe</button><button className={mode === "list" ? "on" : ""} onClick={() => setMode("list")}>📋 List</button></div>
+        <div className="seg grow"><button className={mode === "swipe" ? "on" : ""} onClick={() => setMode("swipe")}><span className="ico"><IconCards /></span>Swipe</button><button className={mode === "list" ? "on" : ""} onClick={() => setMode("list")}><span className="ico"><IconList /></span>List</button></div>
         <button className="btn plain" style={{ padding: "11px 14px" }} onClick={() => setFilters(true)} aria-label="Filters"><span style={{ width: 20, height: 20, display: "inline-block" }} className="ico"><IconFilter /></span></button>
         {hist.length > 0 && mode === "swipe" && <button className="btn plain" style={{ padding: "11px 14px" }} onClick={undo} aria-label="Undo"><span style={{ width: 20, height: 20, display: "inline-block" }} className="ico"><IconUndo /></span></button>}
       </div>

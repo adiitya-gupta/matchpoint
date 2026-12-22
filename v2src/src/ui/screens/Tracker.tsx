@@ -28,7 +28,7 @@ export function Tracker() {
               <select className="grow" value={t.status} onChange={(e) => setStatus(t.job.id, e.target.value as TrackStatus)} style={{ padding: 11, borderRadius: 12, border: "1.5px solid var(--line)", background: "#fafbff", fontWeight: 650 }}>
                 {STATUS.map((st) => <option key={st}>{st}</option>)}
               </select>
-              <a className="btn ghost" href={t.job.applyUrl || t.job.url} target="_blank" rel="noopener noreferrer">Open ↗</a>
+              <a className="btn ghost" href={t.job.applyUrl || t.job.url} target="_blank" rel="noopener noreferrer">Open</a>
             </div>
           </article>
         );
