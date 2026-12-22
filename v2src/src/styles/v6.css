@@ -50,3 +50,8 @@ body { background: var(--bg); }
 @media (prefers-reduced-motion: reduce) { .bar-t i, .sq.on .ico svg { animation: none !important; } }
 .facts > div { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 12px; }
 .facts .ico { margin-bottom: 6px; } .facts b { font-size: 13px; }
+/* clean emerald CTA, no dark/purple cast */
+.btn.cta, .btn.cta.block, .rb.y, .btn.block:not(.ghost):not(.plain) { background: linear-gradient(135deg, #0a8574 0%, #12b79e 100%); color: #fff; box-shadow: 0 14px 24px -12px rgba(10,133,116,.7), inset 0 1px 0 rgba(255,255,255,.28); }
+.sq { background: #fff; color: #0a8574; box-shadow: inset 0 0 0 1.5px #bfe6df, 0 8px 16px -12px rgba(10,133,116,.5); }
+.sq.on { background: #fff4d6; color: #d97706; box-shadow: inset 0 0 0 1.5px #fbd38a; }
+.dstub .rb.y { background: linear-gradient(135deg, #0a8574 0%, #12b79e 100%); box-shadow: 0 12px 20px -10px rgba(10,133,116,.7), inset 0 1px 0 rgba(255,255,255,.28); }
