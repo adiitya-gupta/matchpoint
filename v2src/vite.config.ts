@@ -3,6 +3,7 @@ import react from "@vitejs/plugin-react";
 import { VitePWA } from "vite-plugin-pwa";
 
 export default defineConfig({
+  define: { __BUILD__: JSON.stringify(new Date(Date.now() + 19800000).toISOString().slice(0, 16).replace("T", " ")) },
   base: "./",
   plugins: [
     react(),

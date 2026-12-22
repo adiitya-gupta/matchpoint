@@ -65,7 +65,7 @@ export function Profile({ user }: { user: AuthUser | null }) {
       </div>
       <Account user={user} />
       <div className="row"><button className="btn plain grow" onClick={reset}>Restart setup</button><button className="btn plain grow" onClick={() => setPrefs({ q: "" }, false)}>Clear search</button></div>
-      <p className="xs mut center">MatchPoint v2 · <a href="../privacy.html">Privacy</a></p>
+      <p className="xs mut center">MatchPoint v2 · build {__BUILD__} IST · <a href="../privacy.html">Privacy</a></p>
     </div>
   );
 }

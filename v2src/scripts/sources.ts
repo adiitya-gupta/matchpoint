@@ -73,11 +73,11 @@ export function buildSources(env: Record<string, string | undefined> = process.e
   const WWR = ["remote-programming-jobs", "remote-full-stack-programming-jobs", "remote-back-end-programming-jobs", "remote-front-end-programming-jobs", "remote-devops-sysadmin-jobs", "remote-sales-and-marketing-jobs", "remote-product-jobs", "remote-customer-support-jobs", "remote-design-jobs", "remote-management-and-finance-jobs", "remote-human-resources-jobs", "all-other-remote-jobs"];
   S.push({ id: "WeWorkRemotely", run: async () => (await Promise.all(WWR.map((c) => safe(async () => parse.wwr(await getText("https://weworkremotely.com/categories/" + c + ".rss")))))).flat() });
   S.push({ id: "HN Who's Hiring", run: async () => {
-    const h = await getJSON("https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=3");
-    const st = h.hits.find((x: any) => /who is hiring/i.test(x.title));
-    if (!st) return [];
-    const d = await getJSON("https://hn.algolia.com/api/v1/search_by_date?tags=comment,story_" + st.objectID + "&hitsPerPage=1000");
+    const h = await getJSON("https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=12");
+    const sts = h.hits.filter((x: any) => /who is hiring/i.test(x.title)).slice(0, 3);
     const out: RawJob[] = [];
+    for (const st of sts) for (const pg of [0, 1]) {
+    const d = await getJSON("https://hn.algolia.com/api/v1/search_by_date?tags=comment,story_" + st.objectID + "&hitsPerPage=1000&page=" + pg).catch(() => ({ hits: [] }));
     for (const c of d.hits || []) {
       if (c.parent_id && c.parent_id != +st.objectID) continue;
       const html: string = c.comment_text || "";
@@ -90,6 +90,7 @@ export function buildSources(env: Record<string, string | undefined> = process.e
       const hasEmail = /[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(t);
       if (!hasEmail && !applyUrl) continue;
       out.push({ source: "HN Who's Hiring", id: c.objectID, title: parse.hnTitle(parts), company: (parts[0] || "").replace(/\s*\(?https?:\/\/[^)\s]*\)?/g, "").trim(), url: "https://news.ycombinator.com/item?id=" + c.objectID, location: parts.slice(1).find((p) => /remote|india|onsite|hybrid|[A-Z][a-z]+,/.test(p)) || "", remote: /remote/i.test(first) ? true : null, posted: ts(c.created_at), desc: t, direct: true, applyUrl });
+    }
     }
     return out;
   } });
