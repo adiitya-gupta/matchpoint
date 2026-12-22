@@ -43,7 +43,8 @@ jobs:
         env: { KS_B64: "${{ secrets.ANDROID_KEYSTORE_B64 }}", PASS: "${{ secrets.ANDROID_KEYSTORE_PASS }}" }
         run: |
           BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
-          echo "$KS_B64" | base64 -d > /tmp/ks.jks
+          PASS=$(printf %s "$PASS" | tr -cd "a-f0-9")
+          printf %s "$KS_B64" | tr -cd "A-Za-z0-9+/=" | base64 -d > /tmp/ks.jks
           IN=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
           $BT/zipalign -p -f 4 "$IN" /tmp/aligned.apk
           $BT/apksigner sign --ks /tmp/ks.jks --ks-key-alias matchpoint --ks-pass env:PASS --key-pass env:PASS --out MatchPoint.apk /tmp/aligned.apk
