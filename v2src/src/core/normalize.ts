@@ -29,7 +29,7 @@ export function normalizeJob(o:RawJob):Job|null{
   const modeTxt=(loc+" "+tl+" "+(o.mode||"")).toLowerCase();
   j.mode=remote===true?"remote":/hybrid/.test(modeTxt)?"hybrid":remote===false?"onsite":"unknown";
   const rl=loc.toLowerCase();
-  j.restricted=!!(remote&&loc&&!/worldwide|anywhere|global|international|apac|asia|india|^remote$|any|^$/.test(rl)&&/usa|united states|us only|u\.s\.|canada|\buk\b|united kingdom|europe|emea|germany|latam|latin|brazil|australia|\beu\b|north america|americas|us,|, us|new york|california|poland|france|spain|netherlands|mexico|argentina|colombia|ireland|portugal|romania/i.test(rl));
+  j.restricted=!!(/^arbeitnow/i.test(o.source)&&!IN_RE.test(loc))||!!(remote&&loc&&!/worldwide|anywhere|global|international|apac|asia|india|^remote$|any|^$/.test(rl)&&/usa|united states|us only|u\.s\.|canada|\buk\b|united kingdom|europe|emea|germany|latam|latin|brazil|australia|\beu\b|north america|americas|us,|, us|new york|california|poland|france|spain|netherlands|mexico|argentina|colombia|ireland|portugal|romania/i.test(rl));
   if(!j.restricted&&/(authori[sz]ed|eligible|legally|permitted)\s+to\s+work\s+(in|within)\s+(the\s+)?(u\.?s\.?a?\.?|united states)|work\s+(must\s+be\s+)?(done|performed)\s+in\s+the\s+u\.?s|must\s+(be\s+(located|based)|reside)\s+in\s+the\s+(u\.?s|united states)|u\.?s\.?\s+(citizens?|persons?)\s+only|no\s+visa\s+sponsorship|without\s+visa\s+sponsorship|remote\s*\(\s*(us|usa|u\.s\.|canada|us\s*(&|and|\/)\s*canada|uk|eu|europe|emea|germany|australia)[^)]*\)|(remote|onsite|hybrid)\s*[|,/-]\s*(us|usa)\b/i.test((j.title+" "+desc).slice(0,4000))){j.restricted=true;if(!j.location)j.location="US only"}
   return j;
 }

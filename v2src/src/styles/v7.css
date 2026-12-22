@@ -29,3 +29,5 @@ main.pg, main { animation: pgin .38s cubic-bezier(.2,.8,.2,1) backwards; }
 .empty svg { animation: bob 3.2s ease-in-out infinite; }
 @media (prefers-reduced-motion: reduce) { main, .empty svg { animation: none !important; } }
 .lc-meta span:first-child { text-transform: capitalize; }
+.topbar.compact { background: rgba(245,245,250,.96); }
+.actbar { padding-bottom: calc(20px + var(--safe-b)); }

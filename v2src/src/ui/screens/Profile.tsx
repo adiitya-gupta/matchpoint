@@ -15,7 +15,6 @@ function Account({ user }: { user: AuthUser | null }) {
   return (
     <div className="card stack">
       <div><b>Sync across devices</b><p className="sm mut" style={{ marginTop: 2 }}>You are using MatchPoint as a guest. Your data stays on this phone.</p></div>
-      {avail === false && <p className="chip warn" style={{ whiteSpace: "normal" }}>Sign in is not switched on yet for this app.</p>}
       {avail && (<>
         <button className="btn plain" disabled={busy} onClick={() => run(signInGoogle)}>Continue with Google</button>
         <label className="field">Email<input type="email" value={email} onChange={(e) => setEmail(e.target.value)} autoComplete="email" /></label>
@@ -65,7 +64,7 @@ export function Profile({ user }: { user: AuthUser | null }) {
       </div>
       <Account user={user} />
       <div className="row"><button className="btn plain grow" onClick={reset}>Restart setup</button><button className="btn plain grow" onClick={() => setPrefs({ q: "" }, false)}>Clear search</button></div>
-      <p className="xs mut center">MatchPoint v2 · build {__BUILD__} IST · <a href="../privacy.html">Privacy</a></p>
+      <p className="xs mut center">MatchPoint v2 · build {__BUILD__} IST · <a href="../privacy.html" target="_blank" rel="noopener">Privacy</a></p>
     </div>
   );
 }

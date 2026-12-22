@@ -48,7 +48,7 @@ export function TabBar({ counts }: { counts: Partial<Record<Tab, number>> }) {
       {TABS.map(({ id, label, icon: Icon }) => (
         <button key={id} className={tab === id ? "on" : ""} onClick={() => { setTab(id); scrollTo({ top: 0 }); }} aria-label={label} aria-current={tab === id ? "page" : undefined}>
           <Icon /><span className="lbl">{label}</span>
-          {counts[id] ? <em className="badge" key={counts[id]}>{counts[id]! > 99 ? "99+" : counts[id]}</em> : null}
+          {id !== "matches" && counts[id] ? <em className="badge" key={counts[id]}>{counts[id]! > 99 ? "99+" : counts[id]}</em> : null}
         </button>
       ))}
     </nav>

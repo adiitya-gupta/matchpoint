@@ -8,57 +8,47 @@
 <link rel="icon" type="image/png" href="icons/favicon-32.png">
 <style>
 body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:#1d2340;background:#f4f6fb;line-height:1.65;font-size:17px}
-header{background:#0e1330;padding:18px 22px}header a{color:#fff;text-decoration:none;font-weight:700}
+header{background:#0d0f1f;padding:calc(16px + env(safe-area-inset-top)) 22px 16px}header a{color:#fff;text-decoration:none;font-weight:700}
 main{max-width:760px;margin:0 auto;padding:34px 22px 64px}
 h1{font-size:30px;margin:0 0 6px}h2{font-size:20px;margin:34px 0 8px}
 p,li{color:#363e63}li{margin:6px 0}
 .meta{color:#5b6384;margin:0 0 20px}
 table{border-collapse:collapse;width:100%;margin:10px 0;font-size:15px}th,td{border-bottom:1px solid #dfe3f2;padding:9px 8px;text-align:left;vertical-align:top}th{color:#1d2340}
-a{color:#4f46e5}
+a{color:#4338ff}
 </style>
 </head>
 <body>
-<header><a href="./">← MatchPoint</a></header>
+<header><a href="./v2/">← Back to MatchPoint</a></header>
 <main>
 <h1>Privacy</h1>
-<p class="meta">Last updated: 21 December 2026</p>
-<p>MatchPoint is a web app that runs entirely in your browser. There is no MatchPoint server or database. The developer cannot see your CV, your applications or your email.</p>
+<p class="meta">Last updated: 23 December 2026</p>
+<p>MatchPoint is a web app that runs in your browser. Your CV is read on your phone and is never uploaded. The developer cannot see your CV, your saved jobs or your applications.</p>
 
 <h2>What stays on your device</h2>
 <ul>
 <li>Your CV text and the profile read from it (name, contact details, skills, projects).</li>
-<li>Your settings, saved jobs, application tracker, notes and chat history with the Ask tab.</li>
-<li>CV files you add for attaching to emails, and the last job results, so the app opens fast and offline.</li>
-<li>Optional keys you type in: your Google Client ID and a Hunter.io API key.</li>
+<li>Your filters, saved jobs, application tracker and alerts.</li>
+<li>The last job results, so the app opens fast and works offline.</li>
 </ul>
-<p>This is stored in your browser (local storage and IndexedDB). Clearing site data for this website, or uninstalling the app, removes it.</p>
+<p>This is stored in your browser (local storage). Clearing site data for this website, or uninstalling the app, removes it.</p>
 
 <h2>Outside services the app contacts</h2>
 <table>
 <tr><th>Service</th><th>Why</th><th>What it can see</th></tr>
-<tr><td>Job feeds: Remotive, RemoteOK, Jobicy, We Work Remotely, Hacker News (Algolia)</td><td>To load job listings</td><td>Your IP address. Remotive also receives one search keyword taken from your top skill.</td></tr>
-<tr><td>Company career APIs: Greenhouse, Lever, Ashby</td><td>To load openings from company career pages</td><td>Your IP address.</td></tr>
-<tr><td>Google Fonts and cdnjs</td><td>Fonts and the PDF and DOCX reading libraries</td><td>Your IP address.</td></tr>
-<tr><td>Google (optional)</td><td>Only if you connect Gmail</td><td>See the next section.</td></tr>
-<tr><td>Hunter.io (optional)</td><td>Only if you add your own key, to find a recruiter email for a company</td><td>The company name and your key.</td></tr>
+<tr><td>MatchPoint job list (GitHub Pages)</td><td>To load the jobs list, refreshed every few hours from public job feeds</td><td>Your IP address.</td></tr>
+<tr><td>Public job feeds (Remotive, Jobicy, We Work Remotely, Hacker News, company career pages)</td><td>Only used by the scheduled refresh, and as a fallback if the list cannot load</td><td>Your IP address, if the fallback runs.</td></tr>
+<tr><td>Firebase (Google), optional</td><td>Only if you sign in, to sync your profile and tracker across devices</td><td>Your account email and the synced data. Not available until sign-in is switched on for the app.</td></tr>
 </table>
-<p>Your CV text is never sent to any of these services.</p>
+<p>Your CV file is never sent to any of these services.</p>
 
-<h2>Gmail (optional)</h2>
-<p>If you connect Gmail, MatchPoint asks Google for permission to send email as you and to read messages so it can spot replies and bounces for the applications you sent. The access token is kept in memory while the app is open and is not saved.</p>
-<ul>
-<li><b>Send:</b> emails are sent from your own account only when you press Send, or when you start Autopilot. The app never sends more than 10 emails a day.</li>
-<li><b>Read:</b> the app searches your mailbox only for delivery-failure notices and for replies from the addresses you applied to, and reads a short snippet and the sender and subject. It does not read other mail.</li>
-<li>Gmail data is processed in your browser only. It is not sent to the developer or to anyone else, and is not used for advertising.</li>
-</ul>
-<p>MatchPoint's use of information received from Google APIs adheres to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. You can remove access at any time at <a href="https://myaccount.google.com/permissions">myaccount.google.com/permissions</a>.</p>
+<h2>Applying</h2>
+<p>When you press Apply, MatchPoint opens your own email app (or Gmail in the browser) with a ready message, or opens the company's page. Nothing is sent until you press Send yourself. MatchPoint does not read your mailbox. It never sends more than 10 emails a day from the app.</p>
 
 <h2>Cookies and tracking</h2>
 <p>MatchPoint does not use advertising cookies or analytics. Your browser stores the data listed above and a cached copy of the app so it can work offline.</p>
 
 <h2>Job postings and your responsibility</h2>
 <p>Job listings come from third parties and may be wrong, out of date or fraudulent despite the scam checks. Verify an employer before sharing personal details or paying anyone. MatchPoint does not guarantee interviews, replies or offers.</p>
-
 <h2>Contact</h2>
 <p>Questions about this page: <a href="mailto:adityaofficial9918@gmail.com">adityaofficial9918@gmail.com</a>.</p>
 </main>

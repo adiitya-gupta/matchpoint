@@ -19,7 +19,7 @@ export default function App() {
   const { ranked } = useRanked();
   const [user, setUser] = useState<AuthUser | null>(null);
   const [compact, setCompact] = useState(false);
-  useEffect(() => { const f = () => setCompact(window.scrollY > 28); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
+  useEffect(() => { const f = () => setCompact((c) => (window.scrollY > 64 ? true : window.scrollY < 10 ? false : c)); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
 
   const refresh = useCallback(async () => {
     const st = useStore.getState(); st.setLoading(true);
