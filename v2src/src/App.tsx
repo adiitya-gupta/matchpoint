@@ -54,6 +54,17 @@ export default function App() {
   const hr = new Date().getHours(), hello = hr < 5 ? "Hi" : hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
   const upd = s.jobsAt ? (() => { const h = Math.floor((Date.now() - s.jobsAt) / 36e5); return h < 1 ? "updated just now" : h < 24 ? `updated ${h}h ago` : `updated ${Math.floor(h / 24)}d ago`; })() : "";
   const sub = s.tab === "matches" ? `${hello}${first ? ", " + first : ""} · ${ranked.length} ${ranked.length === 1 ? "match" : "matches"}${upd ? " · " + upd : ""}` : s.tab === "applied" ? "Track every application in one place." : s.tab === "alerts" ? "New matches and follow-up reminders." : "Your CV, skills and settings.";
+  useEffect(() => {
+    const t = history.state?.mpTab; if (t && t !== useStore.getState().tab) useStore.getState().setTab(t);
+    const pop = () => { const st = history.state; if (st?.mpSheet) return; useStore.getState().setTab(st?.mpTab || "matches"); };
+    addEventListener("popstate", pop); return () => removeEventListener("popstate", pop);
+  }, []);
+  useEffect(() => {
+    const cur = history.state?.mpTab || "matches"; if (cur === s.tab || history.state?.mpSheet) return;
+    if (s.tab === "matches") history.back();
+    else if (history.state?.mpTab) history.replaceState({ mpTab: s.tab }, "");
+    else history.pushState({ mpTab: s.tab }, "");
+  }, [s.tab]);
   if (!s.onboarded) return <><Onboarding /><Toast /></>;
   return (
     <div className="app">
