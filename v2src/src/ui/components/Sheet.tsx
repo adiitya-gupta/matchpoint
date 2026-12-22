@@ -1,13 +1,15 @@
 import { useEffect, useRef, type ReactNode } from "react";
-let sheetSeq = 0;
+let sheetSeq = 0; const stack: number[] = [];
 export function Sheet({ onClose, children, label }: { onClose: () => void; children: ReactNode; label: string }) {
   const onCloseRef = useRef(onClose); onCloseRef.current = onClose;
   useEffect(() => {
-    const id = ++sheetSeq;
+    const id = ++sheetSeq; stack.push(id);
+    const closeTop = () => { if (stack[stack.length - 1] === id) onCloseRef.current(); };
+    addEventListener("mp-close-sheet", closeTop);
     history.pushState({ ...(history.state || {}), mpSheet: id }, "");
     const pop = () => { if (history.state?.mpSheet !== id) onCloseRef.current(); };
     addEventListener("popstate", pop);
-    return () => { removeEventListener("popstate", pop); if (history.state?.mpSheet === id) history.back(); };
+    return () => { stack.splice(stack.indexOf(id), 1); removeEventListener("mp-close-sheet", closeTop); removeEventListener("popstate", pop); if (history.state?.mpSheet === id) history.back(); };
   }, []);
   useEffect(() => {
     const k = (e: KeyboardEvent) => e.key === "Escape" && onClose();
