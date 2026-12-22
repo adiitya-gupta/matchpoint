@@ -46,3 +46,17 @@ body { background: #f3f4fb; background-image: radial-gradient(900px 420px at 85%
 .dblurb { -webkit-line-clamp: 2; }
 .dtitle { font-size: 24px; -webkit-line-clamp: 2; }
 .jcard .acts { flex-wrap: nowrap; } .jcard .acts .btn { flex: 1 1 auto; padding: 10px 8px; font-size: 13.5px; white-space: nowrap; } .jcard .acts .btn.ghost { flex: 0 0 auto; padding: 10px 14px; }
+.deck { height: clamp(470px, calc(100svh - 330px), 560px); min-height: 470px; }
+.dbody { -webkit-mask-image: none; mask-image: none; }
+.dtitle { min-height: 0; padding-bottom: 2px; }
+.tabbar { background: rgba(255,255,255,.97); }
+body::after { content: ""; position: fixed; left: 0; right: 0; bottom: 0; height: calc(var(--nav-h) + var(--safe-b) + 26px); background: linear-gradient(180deg, rgba(243,244,251,0), #f3f4fb 58%); z-index: 55; pointer-events: none; }
+.tabbar button.on .badge { display: none; }
+.dstub small { display: none; }
+.dstub { justify-content: flex-start; }
+.deck { height: clamp(440px, calc(100svh - 372px), 600px); min-height: 440px; }
+.dstub { height: auto; padding: 12px 14px 14px; gap: 10px; justify-content: flex-start; background: #fff; }
+.dstub .rb { flex: none; } .dstub .rb.n, .dstub .rb.s { width: 50px; height: 50px; } .dstub .rb.n svg, .dstub .rb.s svg { width: 21px; height: 21px; }
+.dstub .rb.y { flex: 1; width: auto; height: 50px; border-radius: 17px; font-size: 15px; font-weight: 800; gap: 8px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 14px 22px -12px rgba(99,70,229,.8); } .dstub .rb.y svg { width: 19px; height: 19px; stroke-width: 3; }
+.dfacts .dvia { padding: 3px 9px; font-size: 12px; margin-left: 0; } .dfacts .dvia .ico { width: 13px; height: 13px; color: inherit; }
+.dstub { position: relative; margin-top: auto; }

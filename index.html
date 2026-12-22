@@ -38,12 +38,21 @@ h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;back
 .lead{font-size:19px;color:var(--ink2);margin:20px 0 28px;max-width:30em}
 .cta{display:flex;flex-wrap:wrap;gap:12px}
 .fine{font-size:13px;color:var(--mut);margin-top:14px}
-.phones{position:relative;height:560px}
-.ph{position:absolute;width:250px;border-radius:34px;padding:8px;background:#14162b;box-shadow:0 40px 70px -24px rgba(30,41,90,.55)}
-.ph img{display:block;width:100%;border-radius:27px}
-.ph.a{left:50%;top:0;transform:translateX(-50%);z-index:3}
-.ph.b{left:-2%;top:70px;transform:rotate(-7deg);z-index:2;width:215px}
-.ph.c{right:-2%;top:90px;transform:rotate(7deg);z-index:2;width:215px}
+.phones{position:relative;height:600px}
+.phones:before{content:"";position:absolute;inset:6% -4% 2% -4%;border-radius:46% 54% 50% 50%;background:radial-gradient(circle at 30% 30%,rgba(124,58,237,.28),transparent 60%),radial-gradient(circle at 75% 70%,rgba(79,70,229,.25),transparent 60%);filter:blur(10px)}
+.float{position:absolute;z-index:5;display:flex;align-items:center;gap:9px;padding:10px 14px;border-radius:16px;background:#fff;box-shadow:0 18px 34px -16px rgba(30,41,90,.45);font-size:13px;font-weight:700}
+.float small{display:block;font-weight:600;color:var(--mut);font-size:11.5px}
+.float .dot{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;color:#fff;font-size:15px}
+.float.f1{left:-4%;top:46%}.float.f2{right:-3%;top:18%}.float.f3{right:2%;bottom:8%}
+.ph{position:absolute;width:250px;border-radius:38px;padding:7px;background:linear-gradient(160deg,#2a2d4d,#0e1024);box-shadow:0 0 0 1.5px #3b3f66 inset,0 50px 80px -28px rgba(30,41,90,.6),0 18px 30px -18px rgba(30,41,90,.5)}
+.ph .scr{position:relative;border-radius:31px;overflow:hidden;background:#efecff}
+.ph .sb{display:flex;justify-content:space-between;align-items:center;height:26px;padding:0 20px 0 22px;font-size:10px;font-weight:700;color:#14162b;position:relative}
+.ph .sb:before{content:"";position:absolute;left:50%;top:7px;width:54px;height:13px;margin-left:-27px;border-radius:9px;background:#0e1024}
+.ph .sb i{display:inline-block;width:14px;height:8px;border-radius:2px;background:#14162b;opacity:.8}
+.ph img{display:block;width:100%}
+.ph.a{left:50%;top:0;transform:translateX(-50%);z-index:3;width:262px}
+.ph.b{left:-3%;top:84px;transform:rotate(-7deg);z-index:2;width:206px}
+.ph.c{right:-3%;top:104px;transform:rotate(7deg);z-index:2;width:206px}
 section{padding:78px 0}
 h2{font-size:clamp(28px,4vw,42px);letter-spacing:-.03em;line-height:1.1;font-weight:800;max-width:16em}
 .sub{color:var(--ink2);font-size:17px;margin-top:14px;max-width:34em}
@@ -86,7 +95,7 @@ footer a{text-decoration:none;color:var(--ink2);font-weight:600}
 @media(max-width:860px){
  nav.links a:not(.btn){display:none}
  .hero .wrap,.row{grid-template-columns:1fr}.row.flip .txt{order:0}.row{gap:26px}
- .phones{height:470px}.ph{width:210px}.ph.b,.ph.c{width:170px;top:80px}
+ .phones{height:520px}.ph{width:210px}.ph.a{width:220px}.ph.b,.ph.c{width:150px;top:110px}.float.f1{left:0;top:56%}.float.f2{right:0;top:10%}.float.f3{display:none}
  .problem,.dl{padding:38px 24px;border-radius:26px}
  .problem .pts,.steps,.dl .cols,.more{grid-template-columns:1fr}
  section{padding:54px 0}
@@ -112,9 +121,12 @@ footer a{text-decoration:none;color:var(--ink2);font-weight:600}
   <p class="fine">Free. No sign-up needed. Your CV stays on your phone.</p>
  </div>
  <div class="phones" aria-hidden="true">
-  <div class="ph b"><img src="landing/list.jpg" alt="" loading="lazy"></div>
-  <div class="ph c"><img src="landing/filters.jpg" alt="" loading="lazy"></div>
-  <div class="ph a"><img src="landing/deck.jpg" alt="MatchPoint swipe deck showing a 98 percent match"></div>
+  <div class="ph b"><div class="scr"><div class="sb"><span>9:41</span><span><i></i></span></div><img src="landing/list.jpg" alt="" loading="lazy"></div></div>
+  <div class="ph c"><div class="scr"><div class="sb"><span>9:41</span><span><i></i></span></div><img src="landing/detail.jpg" alt="" loading="lazy"></div></div>
+  <div class="ph a"><div class="scr"><div class="sb"><span>9:41</span><span><i></i></span></div><img src="landing/deck.jpg" alt="MatchPoint swipe deck with a skills match score"></div></div>
+  <div class="float f1"><span class="dot" style="background:#16a34a">&#10003;</span><span>Skills matched<small>Python, SQL, React</small></span></div>
+  <div class="float f2"><span class="dot" style="background:#4f46e5">%</span><span>Match score<small>ranked best first</small></span></div>
+  <div class="float f3"><span class="dot" style="background:#9333ea">&#9733;</span><span>Saved for later<small>tracked in Applied</small></span></div>
  </div>
 </div></div>
 
@@ -138,19 +150,19 @@ footer a{text-decoration:none;color:var(--ink2);font-weight:600}
 
 <section id="features" style="padding-top:20px"><div class="wrap">
  <div class="row">
-  <div class="shot"><div class="ph"><img src="landing/deck.jpg" alt="Swipe deck" loading="lazy"></div></div>
+  <div class="shot"><div class="ph"><div class="scr"><div class="sb"><span>9:41</span><span><i></i></span></div><img src="landing/deck.jpg" alt="Swipe deck" loading="lazy"></div></div></div>
   <div class="txt"><h3>Decide on a job in five seconds</h3>
    <p>One card at a time, with the score, your matching skills and how it applies. No endless scrolling.</p>
    <ul><li>Swipe right to apply, up to save, left to skip</li><li>Undo a skip if you swiped by mistake</li><li>Prefer a list? Switch to list view any time</li></ul></div>
  </div>
  <div class="row flip">
-  <div class="shot"><div class="ph"><img src="landing/detail.jpg" alt="Job details with skill match" loading="lazy"></div></div>
+  <div class="shot"><div class="ph"><div class="scr"><div class="sb"><span>9:41</span><span><i></i></span></div><img src="landing/detail.jpg" alt="Job details with skill match" loading="lazy"></div></div></div>
   <div class="txt"><h3>See why it fits, and whether it is worth your time</h3>
    <p>Open any job for matched skills, missing skills and signals about how likely a reply is.</p>
    <ul><li>Fresh postings and posted contact emails are flagged</li><li>Vague or suspicious postings are marked so you can skip them</li><li>Apply by email, or on the company's own site</li></ul></div>
  </div>
  <div class="row">
-  <div class="shot"><div class="ph"><img src="landing/filters.jpg" alt="Filters sheet" loading="lazy"></div></div>
+  <div class="shot"><div class="ph"><div class="scr"><div class="sb"><span>9:41</span><span><i></i></span></div><img src="landing/filters.jpg" alt="Filters sheet" loading="lazy"></div></div></div>
   <div class="txt"><h3>Filters that actually filter</h3>
    <p>Job type, level, work mode, location, how recent and minimum match. A bar on the home screen always shows what is active, with one tap to change or clear.</p>
    <ul><li>Live count on the button before you apply</li><li>Jobs hidden by your filters are one tap away</li></ul></div>

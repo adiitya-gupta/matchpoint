@@ -13,7 +13,7 @@ const mono = (s: string) => (s.match(/[A-Za-z0-9]/g) || ["?"]).slice(0, 2).join(
 
 const LVL: Record<string, string> = { intern: "Internship", entry: "Fresher", mid: "Mid level", senior: "Senior" };
 const ico = (n: ReactNode) => <span className="ico">{n}</span>;
-function Card({ x, i }: { x: Ranked; i: number }) {
+function Card({ x, i, fire }: { x: Ranked; i: number; fire: (d: Dir) => void }) {
   const { j, m } = x;
   const mine = new Set(useStore.getState().profile.skills);
   const col = FCOL[famOf(j)] || "#d9d9d9";
@@ -32,22 +32,24 @@ function Card({ x, i }: { x: Ranked; i: number }) {
         <h2 className="dtitle">{j.title}</h2>
         <div className="dfacts">
           {j.location && <span>{ico(<IconPin />)}{j.location.length > 24 ? j.location.slice(0, 22) + "…" : j.location}</span>}
-          <span>{ico(<IconBriefcase />)}{LVL[j.level] || "Mid level"}{j.type !== "unknown" && j.type.toLowerCase() !== (LVL[j.level] || "").toLowerCase() ? " · " + j.type : ""}</span>
+          <span>{ico(<IconBriefcase />)}{j.level === "mid" && !/\b(mid|ii|iii|3\+)\b/i.test(j.title) ? "Level not stated" : LVL[j.level]}{j.type !== "unknown" && j.type.toLowerCase() !== (LVL[j.level] || "").toLowerCase() ? " · " + j.type : ""}</span>
           {j.mode !== "unknown" && <span>{ico(<IconGlobe />)}{j.mode}</span>}
+          <span className={"dvia " + (j.emails.length ? "mail" : "web")}>{ico(j.emails.length ? <IconMail /> : <IconLink />)}{j.emails.length ? "Email apply" : "Website apply"}</span>
         </div>
         <div className="dfit">
           <div className="dfit-h"><b>{verdict}</b><small>{j.sk.size ? `${have.length} of ${j.sk.size} skills` : "matched on title and field"}</small></div>
           <div className="chips">
-            {have.slice(0, 4).map((s) => <span key={s} className="chip ok">{ico(<IconTick />)}{s}</span>)}
-            {miss.slice(0, Math.max(0, 5 - Math.min(4, have.length))).map((s) => <span key={s} className="chip ghost">{s}</span>)}
+            {have.slice(0, 3).map((s) => <span key={s} className="chip ok">{ico(<IconTick />)}{s}</span>)}
+            {miss.slice(0, Math.max(0, 4 - Math.min(3, have.length))).map((s) => <span key={s} className="chip ghost">{s}</span>)}
             {x.loose && <span className="chip warn">Stretch</span>}
           </div>
         </div>
         {blurb && <p className="dblurb">{blurb}</p>}
       </div>
-      <div className="dstub">
-        <span className={"dvia " + (j.emails.length ? "mail" : "web")}>{ico(j.emails.length ? <IconMail /> : <IconLink />)}{j.emails.length ? "Apply by email" : "Apply on website"}</span>
-        <small>Tap for details</small>
+      <div className="dstub" onPointerDown={(e) => e.stopPropagation()}>
+        <button className="rb n" onClick={() => fire("left")} aria-label="Skip"><IconX /></button>
+        <button className="rb s" onClick={() => fire("up")} aria-label="Save"><IconStar /></button>
+        <button className="rb y" onClick={() => fire("right")} aria-label="Apply"><IconTick />{j.emails.length ? "Apply by email" : "Apply"}</button>
       </div>
     </div>
   );
@@ -118,12 +120,7 @@ export function Deck({ items, onSwipe, onOpen }: { items: Ranked[]; onSwipe: (di
   const fire = (dir: Dir) => (stage.current?.querySelector<any>("[data-top]"))?._fly?.(dir);
   return (
     <div className="deckwrap">
-      <div className="deck" ref={stage}>{cur.map((x, i) => <Card key={x.j.id} x={x} i={i} />).reverse()}</div>
-      <div className="deckbtns">
-        <div className="rbw"><button className="rb n" onClick={() => fire("left")} aria-label="Skip"><IconX /></button><span>Skip</span></div>
-        <div className="rbw"><button className="rb s" onClick={() => fire("up")} aria-label="Save"><IconStar /></button><span>Save</span></div>
-        <div className="rbw"><button className="rb y" onClick={() => fire("right")} aria-label="Apply"><IconTick /></button><span>Apply</span></div>
-      </div>
+      <div className="deck" ref={stage}>{cur.map((x, i) => <Card key={x.j.id} x={x} i={i} fire={fire} />).reverse()}</div>
       <p className="xs mut center">{items.length} left in deck</p>
     </div>
   );

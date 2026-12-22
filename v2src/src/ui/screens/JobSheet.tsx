@@ -30,8 +30,8 @@ export function JobSheet({ x, onClose, onApplyMail, onApplySite }: { x: Ranked; 
       </div>
       <div className="chips" style={{ margin: "12px 0" }}>
         <span className="chip">{field}</span>
-        <span className="chip">{j.type === "unknown" ? "type n/a" : j.type}</span>
-        <span className="chip">{j.mode === "unknown" ? "mode n/a" : j.mode}</span>
+        {j.type !== "unknown" && <span className="chip">{j.type}</span>}
+        {j.mode !== "unknown" && <span className="chip">{j.mode}</span>}
         <span className="chip">{ago(j.posted)}</span>
         {j.salary && <span className="chip info">{j.salary}</span>}
         {x.loose && <span className="chip warn">Stretch</span>}
