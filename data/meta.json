@@ -1,0 +1,288 @@
+{
+ "generatedAt": 1797956438856,
+ "total": 14467,
+ "kept": 6055,
+ "sources": {
+  "Remotive": {
+   "n": 156,
+   "ok": true
+  },
+  "Himalayas": {
+   "n": 160,
+   "ok": true
+  },
+  "TheMuse": {
+   "n": 0,
+   "ok": true
+  },
+  "Greenhouse·postman": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Greenhouse·browserstack": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Jobicy": {
+   "n": 578,
+   "ok": true
+  },
+  "Greenhouse·phonepe": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Greenhouse·freshworks": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Greenhouse·swiggy": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Greenhouse·zeta": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Greenhouse·upgrad": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Greenhouse·dunzo": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Greenhouse·sharechat": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Greenhouse·discord": {
+   "n": 24,
+   "ok": true
+  },
+  "Greenhouse·figma": {
+   "n": 152,
+   "ok": true
+  },
+  "Greenhouse·reddit": {
+   "n": 172,
+   "ok": true
+  },
+  "Arbeitnow": {
+   "n": 1500,
+   "ok": true
+  },
+  "Greenhouse·airbnb": {
+   "n": 193,
+   "ok": true
+  },
+  "Greenhouse·gitlab": {
+   "n": 231,
+   "ok": true
+  },
+  "Greenhouse·stripe": {
+   "n": 732,
+   "ok": true
+  },
+  "Greenhouse·cloudflare": {
+   "n": 556,
+   "ok": true
+  },
+  "WeWorkRemotely": {
+   "n": 1955,
+   "ok": true
+  },
+  "Greenhouse·databricks": {
+   "n": 728,
+   "ok": true
+  },
+  "Greenhouse·twilio": {
+   "n": 110,
+   "ok": true
+  },
+  "Greenhouse·coinbase": {
+   "n": 220,
+   "ok": true
+  },
+  "Greenhouse·elastic": {
+   "n": 325,
+   "ok": true
+  },
+  "Greenhouse·mongodb": {
+   "n": 448,
+   "ok": true
+  },
+  "Greenhouse·robinhood": {
+   "n": 217,
+   "ok": true
+  },
+  "Greenhouse·instacart": {
+   "n": 70,
+   "ok": true
+  },
+  "Greenhouse·lyft": {
+   "n": 157,
+   "ok": true
+  },
+  "Greenhouse·okta": {
+   "n": 332,
+   "ok": true
+  },
+  "Greenhouse·datadog": {
+   "n": 394,
+   "ok": true
+  },
+  "Greenhouse·pinterest": {
+   "n": 127,
+   "ok": true
+  },
+  "Greenhouse·dropbox": {
+   "n": 80,
+   "ok": true
+  },
+  "Greenhouse·groww": {
+   "n": 8,
+   "ok": true
+  },
+  "Greenhouse·asana": {
+   "n": 114,
+   "ok": true
+  },
+  "Greenhouse·rubrik": {
+   "n": 238,
+   "ok": true
+  },
+  "Greenhouse·scaleai": {
+   "n": 150,
+   "ok": true
+  },
+  "Greenhouse·intercom": {
+   "n": 159,
+   "ok": true
+  },
+  "Greenhouse·brex": {
+   "n": 283,
+   "ok": true
+  },
+  "Greenhouse·anthropic": {
+   "n": 731,
+   "ok": true
+  },
+  "Greenhouse·samsara": {
+   "n": 319,
+   "ok": true
+  },
+  "Greenhouse·toast": {
+   "n": 317,
+   "ok": true
+  },
+  "Greenhouse·observeai": {
+   "n": 7,
+   "ok": true
+  },
+  "RemoteOK": {
+   "n": 99,
+   "ok": true
+  },
+  "Lever·dreamsports": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Lever·cred": {
+   "n": 15,
+   "ok": true
+  },
+  "Lever·netlify": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "HN Who's Hiring": {
+   "n": 187,
+   "ok": true
+  },
+  "Lever·highspot": {
+   "n": 0,
+   "ok": true
+  },
+  "Lever·sharechat": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Lever·spotify": {
+   "n": 0,
+   "ok": true
+  },
+  "Lever·zeta": {
+   "n": 30,
+   "ok": true
+  },
+  "Ashby·razorpay": {
+   "n": 0,
+   "ok": false,
+   "err": "HTTP 404"
+  },
+  "Ashby·linear": {
+   "n": 33,
+   "ok": true
+  },
+  "Ashby·ashby": {
+   "n": 61,
+   "ok": true
+  },
+  "Ashby·sarvam": {
+   "n": 46,
+   "ok": true
+  },
+  "Ashby·supabase": {
+   "n": 83,
+   "ok": true
+  },
+  "Ashby·notion": {
+   "n": 176,
+   "ok": true
+  },
+  "Ashby·ramp": {
+   "n": 181,
+   "ok": true
+  },
+  "Lever·whoop": {
+   "n": 0,
+   "ok": true
+  },
+  "Lever·paytm": {
+   "n": 187,
+   "ok": true
+  },
+  "Ashby·cohere": {
+   "n": 139,
+   "ok": true
+  },
+  "Lever·palantir": {
+   "n": 315,
+   "ok": true
+  },
+  "Ashby·openai": {
+   "n": 892,
+   "ok": true
+  },
+  "Lever·mindtickle": {
+   "n": 18,
+   "ok": true
+  },
+  "Lever·meesho": {
+   "n": 62,
+   "ok": true
+  }
+ }
+}
