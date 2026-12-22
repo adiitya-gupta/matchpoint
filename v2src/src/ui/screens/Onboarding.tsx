@@ -1,3 +1,5 @@
+import { FCOL } from "../../core/colors";
+import { IconDoc, IconTarget, IconMail, IconBack, IconX } from "../components/Icons";
 import { useState } from "react";
 import { useStore } from "../../state/store";
 import { CAREER } from "../../core/prefs";
@@ -22,17 +24,22 @@ export function Onboarding({ onSignIn }: { onSignIn?: () => void }) {
   return (
     <div className="onb">
       <div className="onbtop">
-        {step > 0 ? <button className="iconbtn" onClick={() => setStep(step - 1)} aria-label="Back">‹</button> : <span style={{ width: 40 }} />}
+        {step > 0 ? <button className="iconbtn" onClick={() => setStep(step - 1)} aria-label="Back"><span className="ico"><IconBack /></span></button> : <span style={{ width: 40 }} />}
         <div className="bars">{Array.from({ length: STEPS }, (_, i) => <i key={i} className={i <= step ? "on" : ""} />)}</div>
-        <button className="iconbtn" onClick={() => { s.completeOnboarding(); }} aria-label="Skip setup">✕</button>
+        <button className="iconbtn" onClick={() => { s.completeOnboarding(); }} aria-label="Skip setup"><span className="ico"><IconX /></span></button>
       </div>
       <div className="onbbody" key={step}>
         {step === 0 && (<div className="center stack" style={{ justifyItems: "center", paddingTop: 20 }}>
-          <Pip mood="cheer" size={150} /><h1 style={{ fontSize: 32, lineHeight: 1.1 }}>Your next role is already boarding.</h1>
+          <Pip mood="cheer" size={112} /><h1 style={{ fontSize: 32, lineHeight: 1.1 }}>Your next role is already boarding.</h1>
           <p className="mut" style={{ maxWidth: 320 }}>Tell me a little about you. I match real openings to your CV and keep only the ones you can apply to.</p>
+          <div className="perks">
+            <div><span className="ico"><IconDoc /></span><b>Reads your CV on your phone</b><small>Nothing is uploaded</small></div>
+            <div><span className="ico"><IconTarget /></span><b>Ranks jobs by real fit</b><small>With the reason for every score</small></div>
+            <div><span className="ico"><IconMail /></span><b>Apply in one tap</b><small>Ready mail or the company page</small></div>
+          </div>
         </div>)}
         {step === 1 && (<div className="stack"><h2 className="onbh">What field are you in?</h2><p className="mut sm">Pick up to 3. I use this together with your CV.</p>
-          <div className="chips">{Object.entries(FAMS).map(([k, v]) => <button key={k} className={"toggle lg " + (fields.includes(k) ? "on" : "")} onClick={() => setFields(tog(fields, k, 3))}>{EMO[k]} {v[0]}</button>)}</div></div>)}
+          <div className="chips">{Object.entries(FAMS).map(([k, v]) => <button key={k} className={"toggle lg " + (fields.includes(k) ? "on" : "")} onClick={() => setFields(tog(fields, k, 3))}><i className="fdot" style={{ background: FCOL[k] }} />{v[0]}</button>)}</div></div>)}
         {step === 2 && (<div className="stack"><h2 className="onbh">Where are you in your career?</h2>
           {CAREER.map((c) => <button key={c.id} className={"ocard " + (career === c.id ? "on" : "")} onClick={() => setCareer(c.id)}><b>{c.title}</b><span>{c.sub}</span></button>)}</div>)}
         {step === 3 && (<div className="stack"><h2 className="onbh">What are you looking for?</h2>

@@ -1,6 +1,8 @@
 import { useEffect, useState } from "react";
 import { useStore } from "../../state/store";
-import { EMO, FAMS } from "../../core/families";
+import { FCOL } from "../../core/colors";
+import { IconShield } from "../components/Icons";
+import { FAMS } from "../../core/families";
 import { CvPicker } from "./CvPicker";
 import { Pip } from "../components/Pip";
 import { authAvailable, signInEmail, signInGoogle, signOutUser, type AuthUser } from "../../auth/firebase";
@@ -31,16 +33,22 @@ export function Profile({ user }: { user: AuthUser | null }) {
   const reset = () => { if (confirm("Restart setup? Your applications stay.")) useStore.setState({ onboarded: false }); };
   const toggleRole = (k: string) => set({ roles: p.roles.includes(k) ? p.roles.filter((x) => x !== k) : [...p.roles, k].slice(-3), pinned: true });
   const has = p.skills.length > 0;
+  const done = Math.round([has, p.roles.length > 0, !!p.name, !!p.email, !!p.phone, !!p.linkedin || !!p.github].filter(Boolean).length / 6 * 100);
   return (
     <div className="stack screen">
+      <div className="card prof-hero">
+        <span className="prof-av">{(p.name || user?.name || "M")[0].toUpperCase()}</span>
+        <div className="grow"><h2>{p.name || user?.name || "Your profile"}</h2><p className="sm mut">{[p.degree, has ? `${p.skills.length} skills` : ""].filter(Boolean).join(" · ") || "Add your CV to get started"}</p></div>
+        <div className="meter" title="Profile strength"><b>{done}%</b><i style={{ ["--w" as any]: done + "%" }} /></div>
+      </div>
       <div className="card stack">
-        <div className="row"><Pip mood={has ? "happy" : "think"} size={64} /><p className="sm grow">{has ? "CV read. Check the details below, then see your matches." : "Drop your CV and I will find roles in your field."}</p></div>
+        <div className="row"><Pip mood={has ? "happy" : "think"} size={56} /><p className="sm grow">{has ? "CV read. Check the details below, then see your matches." : "Drop your CV and I will find roles in your field."}</p></div>
         <CvPicker />
       </div>
       {has && (<>
         <div className="card stack">
           <h3>Your fields</h3><p className="sm mut">Pick up to 3. Matches come from these and your skills.</p>
-          <div className="chips">{Object.entries(FAMS).map(([k, v]) => <button key={k} className={"toggle " + (p.roles.includes(k) ? "on" : "")} onClick={() => toggleRole(k)}>{EMO[k]} {v[0]}</button>)}</div>
+          <div className="chips">{Object.entries(FAMS).map(([k, v]) => <button key={k} className={"toggle " + (p.roles.includes(k) ? "on" : "")} onClick={() => toggleRole(k)}><i className="fdot" style={{ background: FCOL[k] }} />{v[0]}</button>)}</div>
         </div>
         <div className="card stack">
           <h3>Skills found ({p.skills.length})</h3>
@@ -53,7 +61,7 @@ export function Profile({ user }: { user: AuthUser | null }) {
           <label key={k} className="field">{l}<input value={(p as any)[k] || ""} onChange={(e) => set({ [k]: e.target.value } as any)} /></label>
         ))}
         <label className="field">Years of experience<input type="number" min={0} max={30} value={p.expYears} onChange={(e) => set({ expYears: +e.target.value || 0 })} /></label>
-        <p className="xs mut">Used only to write your application emails. Never sent anywhere else.</p>
+        <p className="xs mut priv"><span className="ico"><IconShield /></span>Used only to write your application emails. Never sent anywhere else.</p>
       </div>
       <Account user={user} />
       <div className="row"><button className="btn plain grow" onClick={reset}>Restart setup</button><button className="btn plain grow" onClick={() => setPrefs({ q: "" }, false)}>Clear search</button></div>
