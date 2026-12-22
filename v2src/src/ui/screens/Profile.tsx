@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { Sheet } from "../components/Sheet";
 import { useStore } from "../../state/store";
 import { FCOL } from "../../core/colors";
 import { IconShield } from "../components/Icons";
@@ -27,7 +28,32 @@ function Account({ user }: { user: AuthUser | null }) {
   );
 }
 
+function PrivacySheet({ onClose }: { onClose: () => void }) {
+  return (
+    <Sheet onClose={onClose} label="Privacy">
+      <div className="priv">
+        <h2>Privacy</h2>
+        <p className="mut sm">Last updated 23 December 2026</p>
+        <p>MatchPoint runs in your browser. Your CV is read on your phone and is never uploaded. The developer cannot see your CV, saved jobs or applications.</p>
+        <h3>Stays on your device</h3>
+        <ul><li>Your CV text and the profile read from it.</li><li>Your filters, saved jobs, tracker and alerts.</li><li>The last job list, so the app opens fast and offline.</li></ul>
+        <p>Clearing site data or uninstalling the app removes all of it.</p>
+        <h3>Services the app contacts</h3>
+        <ul><li><b>MatchPoint job list</b> (GitHub Pages) to load jobs. It sees your IP address.</li><li><b>Public job feeds</b> only as a fallback if the list cannot load.</li><li><b>Firebase</b> only if you sign in, to sync across devices. Sign in is not available yet.</li></ul>
+        <h3>Applying</h3>
+        <p>Apply opens your own email app or Gmail with a ready message, or the company page. Nothing is sent until you press Send. MatchPoint does not read your mailbox.</p>
+        <h3>Tracking</h3>
+        <p>No ads and no analytics.</p>
+        <h3>Job postings</h3>
+        <p>Listings come from third parties and can be wrong or fraudulent. Check an employer before sharing personal details or paying anyone.</p>
+        <p className="xs mut">Questions: adityaofficial9918@gmail.com</p>
+      </div>
+    </Sheet>
+  );
+}
+
 export function Profile({ user }: { user: AuthUser | null }) {
+  const [priv, setPriv] = useState(false);
   const p = useStore((s) => s.profile), set = useStore((s) => s.setProfile), prefs = useStore((s) => s.prefs), setPrefs = useStore((s) => s.setPrefs);
   const reset = () => { if (confirm("Restart setup? Your applications stay.")) useStore.setState({ onboarded: false }); };
   const toggleRole = (k: string) => set({ roles: p.roles.includes(k) ? p.roles.filter((x) => x !== k) : [...p.roles, k].slice(-3), pinned: true });
@@ -64,7 +90,8 @@ export function Profile({ user }: { user: AuthUser | null }) {
       </div>
       <Account user={user} />
       <div className="row"><button className="btn plain grow" onClick={reset}>Restart setup</button><button className="btn plain grow" onClick={() => setPrefs({ q: "" }, false)}>Clear search</button></div>
-      <p className="xs mut center">MatchPoint v2 · build {__BUILD__} IST · <a href="../privacy.html" target="_blank" rel="noopener">Privacy</a></p>
+      <p className="xs mut center">MatchPoint v2 · build {__BUILD__} IST · <button className="lnk" onClick={() => setPriv(true)}>Privacy</button></p>
+      {priv && <PrivacySheet onClose={() => setPriv(false)} />}
     </div>
   );
 }
