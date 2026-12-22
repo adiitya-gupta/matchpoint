@@ -128,7 +128,7 @@ dialog .row{display:flex;gap:10px;flex-wrap:wrap}
         <svg viewBox="0 0 32 32" aria-hidden="true"><defs><linearGradient id="lg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#FFC857"/><stop offset="1" stop-color="#FF8A3D"/></linearGradient></defs><rect width="32" height="32" rx="9" fill="url(#lg)"/><path d="M7 17.5 25 8l-5.5 17-3.6-6.2z" fill="#1a1100"/><path d="m15.9 18.8 9.1-10.8" stroke="#ffe7b0" stroke-width="1.2"/></svg>
         MatchPoint
       </a>
-      <a class="toplink" href="app.html">Open web app</a>
+      <a class="toplink" href="v2/">Open web app</a>
     </div>
 
     <div class="hgrid">
@@ -140,7 +140,7 @@ dialog .row{display:flex;gap:10px;flex-wrap:wrap}
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 11 5 5 5-5"/><path d="M5 21h14"/></svg>
             <span id="installLabel">Download app</span>
           </button>
-          <a class="alt" href="app.html">Use it in your browser</a>
+          <a class="alt" href="v2/">Use it in your browser</a>
         </div>
         <p class="fine" id="note">Free. No sign-up. Under 1 MB, works offline once installed.</p>
       </div>
@@ -230,7 +230,7 @@ dialog .row{display:flex;gap:10px;flex-wrap:wrap}
 <footer>
   <div class="wrap">
     <span>MatchPoint · built by Aditya Gupta</span>
-    <span><a href="app.html">Open web app</a> · <a href="privacy.html">Privacy</a></span>
+    <span><a href="v2/">Open web app</a> · <a href="privacy.html">Privacy</a></span>
   </div>
 </footer>
 
@@ -259,11 +259,11 @@ dialog .row{display:flex;gap:10px;flex-wrap:wrap}
   else if(inApp){note.innerHTML="This looks like an in-app browser. <b>Open this page in Chrome</b> (or Safari on iPhone) to install."}
 
   function onClick(){
-    if(standalone||(installed&&!dp)){location.href="app.html";return}
+    if(standalone||(installed&&!dp)){location.href="v2/";return}
     if(dp){dp.prompt();dp.userChoice.then(function(c){if(c&&c.outcome==="accepted")toast("Installing…");dp=null}).catch(function(){});return}
     if(iOS){dialog("Add MatchPoint to your iPhone","<ol><li>Open this page in <b>Safari</b>.</li><li>Tap the <b>Share</b> button.</li><li>Choose <b>Add to Home Screen</b>, then <b>Add</b>.</li></ol>");return}
-    if(inApp){dialog("Open in Chrome first","<p>Apps like Instagram or WhatsApp open links in a small browser that cannot install apps.</p><div class='row'><button class='b1' type='button' id='cp'>Copy link</button><a class='b2' style='text-decoration:none' href='app.html'>Use in this browser</a></div>");var c=$("#cp");if(c)c.onclick=copyLink;return}
-    dialog("Install MatchPoint","<ol><li>In <b>Chrome</b> or <b>Edge</b>, open the browser menu and choose <b>Install MatchPoint</b> (or click the install icon in the address bar).</li><li>In Safari on a Mac, use <b>File &gt; Add to Dock</b>.</li></ol><p>Your browser did not offer a one-tap install here. You can also use the app right now:</p><a class='b1' href='app.html'>Open web app</a>")
+    if(inApp){dialog("Open in Chrome first","<p>Apps like Instagram or WhatsApp open links in a small browser that cannot install apps.</p><div class='row'><button class='b1' type='button' id='cp'>Copy link</button><a class='b2' style='text-decoration:none' href="v2/">Use in this browser</a></div>");var c=$("#cp");if(c)c.onclick=copyLink;return}
+    dialog("Install MatchPoint","<ol><li>In <b>Chrome</b> or <b>Edge</b>, open the browser menu and choose <b>Install MatchPoint</b> (or click the install icon in the address bar).</li><li>In Safari on a Mac, use <b>File &gt; Add to Dock</b>.</li></ol><p>Your browser did not offer a one-tap install here. You can also use the app right now:</p><a class='b1' href="v2/">Open web app</a>")
   }
   btns.forEach(function(b){b.addEventListener("click",onClick)});
 

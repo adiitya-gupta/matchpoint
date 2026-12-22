@@ -1,9 +1,9 @@
 {
- "id": "app.html",
+ "id": "v2/",
  "name": "MatchPoint \u2013 CV based job and internship matcher",
  "short_name": "MatchPoint",
  "description": "Reads your CV in the browser, finds real openings that fit your skills, and helps you apply.",
- "start_url": "app.html",
+ "start_url": "v2/",
  "scope": "./",
  "display": "standalone",
  "orientation": "portrait",
