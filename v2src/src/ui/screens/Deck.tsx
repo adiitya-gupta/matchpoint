@@ -4,7 +4,7 @@ import type { Ranked } from "../../core/types";
 import { FCOL } from "../../core/colors";
 import { famOf } from "../../core/families";
 import { ScoreRing } from "../components/ScoreRing";
-import { IconPin, IconBriefcase, IconGlobe, IconClock, IconMail, IconLink, IconX, IconStar, IconTick } from "../components/Icons";
+import { IconPin, IconBriefcase, IconGlobe, IconClock, IconMail, IconLink, IconX, IconStar, IconTick, IconInfo } from "../components/Icons";
 import { useStore } from "../../state/store";
 
 export type Dir = "left" | "right" | "up";
@@ -13,7 +13,7 @@ const mono = (s: string) => (s.match(/[A-Za-z0-9]/g) || ["?"]).slice(0, 2).join(
 
 const LVL: Record<string, string> = { intern: "Internship", entry: "Fresher", mid: "Mid level", senior: "Senior" };
 const ico = (n: ReactNode) => <span className="ico">{n}</span>;
-function Card({ x, i, fire }: { x: Ranked; i: number; fire: (d: Dir) => void }) {
+function Card({ x, i, fire, open }: { x: Ranked; i: number; fire: (d: Dir) => void; open: () => void }) {
   const { j, m } = x;
   const mine = new Set(useStore.getState().profile.skills);
   const col = FCOL[famOf(j)] || "#d9d9d9";
@@ -27,6 +27,7 @@ function Card({ x, i, fire }: { x: Ranked; i: number; fire: (d: Dir) => void }) 
         <span className="dav" style={{ background: col }}>{mono(j.company)}</span>
         <span className="dwho"><b>{j.company}</b><small>{j.source.split("·")[0]} · {ago(j.posted)}</small></span>
         <ScoreRing score={m.s} />
+        <button className="infobtn" aria-label="Job details" onClick={(e) => { e.stopPropagation(); open(); }}><span className="ico"><IconInfo /></span></button>
       </div>
       <div className="dbody">
         <h2 className="dtitle">{j.title}</h2>
@@ -120,7 +121,7 @@ export function Deck({ items, onSwipe, onOpen }: { items: Ranked[]; onSwipe: (di
   const fire = (dir: Dir) => (stage.current?.querySelector<any>("[data-top]"))?._fly?.(dir);
   return (
     <div className="deckwrap">
-      <div className="deck" ref={stage}>{cur.map((x, i) => <Card key={x.j.id} x={x} i={i} fire={fire} />).reverse()}</div>
+      <div className="deck" ref={stage}>{cur.map((x, i) => <Card key={x.j.id} x={x} i={i} fire={fire} open={() => onOpen(x)} />).reverse()}</div>
       <p className="xs mut center">{items.length} left in deck</p>
     </div>
   );

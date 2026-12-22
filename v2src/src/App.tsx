@@ -18,6 +18,8 @@ export default function App() {
   const s = useStore();
   const { ranked } = useRanked();
   const [user, setUser] = useState<AuthUser | null>(null);
+  const [compact, setCompact] = useState(false);
+  useEffect(() => { const f = () => setCompact(window.scrollY > 28); f(); addEventListener("scroll", f, { passive: true }); return () => removeEventListener("scroll", f); }, []);
 
   const refresh = useCallback(async () => {
     const st = useStore.getState(); st.setLoading(true);
@@ -54,7 +56,7 @@ export default function App() {
   if (!s.onboarded) return <><Onboarding /><Toast /></>;
   return (
     <div className="app">
-      <header className="topbar"><img className="logo" src="icon-192.png" alt="" width="40" height="40" /><div className="ttl"><h1>{TITLES[s.tab]}</h1>{sub && <p>{sub}</p>}</div>
+      <header className={"topbar" + (compact ? " compact" : "")}><img className="logo" src="icon-192.png" alt="" width="40" height="40" /><div className="ttl"><h1>{TITLES[s.tab]}</h1>{sub && <p>{sub}</p>}</div>
         <button className="avatar" onClick={() => s.setTab("profile")} aria-label="Profile">{(s.profile.name || user?.name || "M")[0].toUpperCase()}</button></header>
       {s.loadError && !s.jobs.length && <div className="card stack" style={{ marginBottom: 12 }}><b>Jobs could not load</b><p className="sm mut">{s.loadError}</p><button className="btn" onClick={refresh}>Try again</button></div>}
       <main key={s.tab}>

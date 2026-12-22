@@ -89,7 +89,7 @@ export function buildSources(env: Record<string, string | undefined> = process.e
       const applyUrl = links.find((u) => /career|jobs|apply|greenhouse|lever|ashby|workable|recruitee|notion\.site|wellfound|boards\./i.test(u)) || links[0] || "";
       const hasEmail = /[\w.+-]+@[\w-]+\.[a-z]{2,}/i.test(t);
       if (!hasEmail && !applyUrl) continue;
-      out.push({ source: "HN Who's Hiring", id: c.objectID, title: parse.hnTitle(parts), company: parts[0], url: "https://news.ycombinator.com/item?id=" + c.objectID, location: parts.slice(1).find((p) => /remote|india|onsite|hybrid|[A-Z][a-z]+,/.test(p)) || "", remote: /remote/i.test(first) ? true : null, posted: ts(c.created_at), desc: t, direct: true, applyUrl });
+      out.push({ source: "HN Who's Hiring", id: c.objectID, title: parse.hnTitle(parts), company: (parts[0] || "").replace(/\s*\(?https?:\/\/[^)\s]*\)?/g, "").trim(), url: "https://news.ycombinator.com/item?id=" + c.objectID, location: parts.slice(1).find((p) => /remote|india|onsite|hybrid|[A-Z][a-z]+,/.test(p)) || "", remote: /remote/i.test(first) ? true : null, posted: ts(c.created_at), desc: t, direct: true, applyUrl });
     }
     return out;
   } });

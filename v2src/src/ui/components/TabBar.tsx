@@ -38,11 +38,8 @@ export function TabBar({ counts }: { counts: Partial<Record<Tab, number>> }) {
   }, [tab]);
   useEffect(() => {
     addEventListener("resize", place);
-    let last = scrollY;
-    const onScroll = () => { const y = scrollY, d = y - last; if (Math.abs(d) < 8) return; nav.current?.classList.toggle("away", d > 0 && y > 220); last = y; };
-    addEventListener("scroll", onScroll, { passive: true });
     const t = setTimeout(place, 80);
-    return () => { removeEventListener("resize", place); removeEventListener("scroll", onScroll); clearTimeout(t); };
+    return () => { removeEventListener("resize", place); clearTimeout(t); };
   }, []);
 
   return (

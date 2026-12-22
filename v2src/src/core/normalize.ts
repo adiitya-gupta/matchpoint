@@ -16,7 +16,7 @@ export function normalizeJob(o:RawJob):Job|null{
   type=(({full_time:"full-time",fulltime:"full-time",permanent:"full-time",part_time:"part-time",freelance:"contract",contract:"contract",internship:"internship"} as any)[String(type).toLowerCase().replace(/[\s-]/g,"_")])||(/intern/i.test(type)?"internship":/part/i.test(type)?"part-time":/contract|freelanc/i.test(type)?"contract":/full|perm/i.test(type)?"full-time":"unknown");
   let remote=o.remote;if(remote==null)remote=/remote|work from home|wfh|anywhere/i.test(loc+" "+tl)?true:null;
   const emails=[...new Set((desc.match(/[\w.+-]+@[\w-]+\.[a-z]{2,}(?:\.[a-z]{2,})?/gi)||[]).filter(e=>!/\.(png|jpg|gif|svg)$/i.test(e)))].slice(0,3);
-  const j:any={id:o.source+":"+(o.id||o.url),title,company:(o.company||"").trim()||"Company",location:loc,remote,type,url:o.url,posted:o.posted||null,desc,tags:o.tags||[],salary:o.salary||"",source:o.source,direct:!!o.direct,emails,hint:(o.level||""),applyUrl:o.applyUrl||""};
+  const j:any={id:o.source+":"+(o.id||o.url),title,company:(o.company||"").replace(/\s*\(?https?:\/\/[^)\s]*\)?/g,"").replace(/\s*\([^)]*\)\s*$/,"").trim().slice(0,48)||"Company",location:loc,remote,type,url:o.url,posted:o.posted||null,desc,tags:o.tags||[],salary:o.salary||"",source:o.source,direct:!!o.direct,emails,hint:(o.level||""),applyUrl:o.applyUrl||""};
   /* derived */
   const txt=title+" "+j.tags.join(" ")+" "+desc;
   j.tSk=detect(title+" "+j.tags.join(" "));j.sk=detect(txt);j.fam=titleFam(title,j.tags);
