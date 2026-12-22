@@ -17,8 +17,8 @@ export function Pip({ mood = "happy", size = 88 }: { mood?: Mood; size?: number 
         : mood === "think" ? <ellipse cx="50" cy="70" rx="3.2" ry="3.8" fill="#1a1100" />
         : mood === "sleep" ? <path d="M44 70q6 4 12 0" fill="none" stroke="#1a1100" strokeWidth="2.8" strokeLinecap="round" />
         : <path d="M40 66q10 11 20 0" fill="none" stroke="#1a1100" strokeWidth="3" strokeLinecap="round" />}
-      {mood === "cheer" && <><path d="M10 30l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#19c3ad" /><path d="M90 58l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#22c55e" /></>}
-      {mood === "think" && <><circle cx="84" cy="52" r="10" fill="#fff" stroke="#c9ceea" strokeWidth="1.8" /><text x="84" y="57.5" textAnchor="middle" fontSize="15" fontWeight="800" fill="#0a8f7e">?</text></>}
+      {mood === "cheer" && <><path d="M10 30l2.4 6 6 2.4-6 2.4-2.4 6-2.4-6-6-2.4 6-2.4z" fill="#8b5cf6" /><path d="M90 58l2 5 5 2-5 2-2 5-2-5-5-2 5-2z" fill="#22c55e" /></>}
+      {mood === "think" && <><circle cx="84" cy="52" r="10" fill="#fff" stroke="#c9ceea" strokeWidth="1.8" /><text x="84" y="57.5" textAnchor="middle" fontSize="15" fontWeight="800" fill="#4338ff">?</text></>}
     </svg>
   );
 }

@@ -12,7 +12,7 @@
 
 /* match meter along the card edge */
 .meter3 { position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: rgba(13,15,31,.05); overflow: hidden; border-radius: 24px 24px 0 0; z-index: 1; pointer-events: none; }
-.meter3:after { content: ""; position: absolute; inset: 0; width: var(--w); background: linear-gradient(90deg, #0a8f7e, #19c3ad 60%, #22c55e); border-radius: 0 4px 4px 0; animation: mfill .9s cubic-bezier(.2,.8,.2,1) backwards; }
+.meter3:after { content: ""; position: absolute; inset: 0; width: var(--w); background: linear-gradient(90deg, #4338ff, #8b5cf6 60%, #22c55e); border-radius: 0 4px 4px 0; animation: mfill .9s cubic-bezier(.2,.8,.2,1) backwards; }
 @keyframes mfill { from { width: 0; } }
 .dcard[data-top]:after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%); transform: translateX(-120%); animation: sheen 1.4s .4s cubic-bezier(.3,.6,.2,1) 1 forwards; }
 @keyframes sheen { to { transform: translateX(120%); } }
