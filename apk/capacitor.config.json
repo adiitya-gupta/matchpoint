@@ -1,0 +1,7 @@
+{
+  "appId": "com.opsiys.matchpoint",
+  "appName": "MatchPoint",
+  "webDir": "www",
+  "server": { "url": "https://adiitya-gupta.github.io/matchpoint/v2/", "cleartext": false, "allowNavigation": ["adiitya-gupta.github.io", "*.googleapis.com", "*.firebaseapp.com", "accounts.google.com", "mail.google.com"] },
+  "backgroundColor": "#f4f5fb"
+}

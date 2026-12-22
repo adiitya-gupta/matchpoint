@@ -1,0 +1,51 @@
+name: Build Android APK
+on:
+  workflow_dispatch:
+  push: { branches: [main], paths: ["apk/**", ".github/workflows/apk.yml"] }
+permissions: { contents: write }
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check signing secrets
+        env: { KS: "${{ secrets.ANDROID_KEYSTORE_B64 }}", PW: "${{ secrets.ANDROID_KEYSTORE_PASS }}" }
+        run: test -n "$KS" -a -n "$PW" || (echo "Add ANDROID_KEYSTORE_B64 and ANDROID_KEYSTORE_PASS in repo Settings > Secrets > Actions" && exit 1)
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - name: Add Android project
+        working-directory: apk
+        run: |
+          npm install --no-audit --no-fund
+          npx cap add android
+          npx cap sync android
+      - name: Icons and version
+        working-directory: apk
+        run: |
+          R=android/app/src/main/res
+          rm -rf $R/mipmap-anydpi-v26 $R/drawable-v24 $R/drawable/ic_launcher_background.xml
+          for d in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            n=${d%%:*}; s=${d##*:}
+            for f in ic_launcher ic_launcher_round ic_launcher_foreground; do
+              convert ../icons/icon-512.png -resize ${s}x${s} $R/mipmap-$n/$f.png
+            done
+          done
+          sed -i "s/versionCode 1/versionCode ${{ github.run_number }}/; s/versionName \"1.0\"/versionName \"1.${{ github.run_number }}\"/" android/app/build.gradle
+      - name: Build release
+        working-directory: apk/android
+        run: ./gradlew assembleRelease --no-daemon -q
+      - name: Align and sign
+        working-directory: apk
+        env: { KS_B64: "${{ secrets.ANDROID_KEYSTORE_B64 }}", PASS: "${{ secrets.ANDROID_KEYSTORE_PASS }}" }
+        run: |
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          echo "$KS_B64" | base64 -d > /tmp/ks.jks
+          IN=$(ls android/app/build/outputs/apk/release/*.apk | head -1)
+          $BT/zipalign -p -f 4 "$IN" /tmp/aligned.apk
+          $BT/apksigner sign --ks /tmp/ks.jks --ks-key-alias matchpoint --ks-pass env:PASS --key-pass env:PASS --out MatchPoint.apk /tmp/aligned.apk
+          $BT/apksigner verify MatchPoint.apk
+      - name: Publish release
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh release create "apk-${{ github.run_number }}" apk/MatchPoint.apk --title "MatchPoint Android build ${{ github.run_number }}" --notes "Android APK. Download, open, allow install from this source." --latest
