@@ -1,0 +1,15 @@
+name: CI
+on: { push: { branches: [main], paths: ["v2src/**"] }, pull_request: {} }
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm, cache-dependency-path: v2src/package-lock.json }
+      - run: npm ci
+        working-directory: v2src
+      - run: npx tsc --noEmit && npx vitest run
+        working-directory: v2src
+      - run: npx vite build
+        working-directory: v2src

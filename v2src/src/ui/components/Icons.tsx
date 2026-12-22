@@ -1,0 +1,11 @@
+import type { ReactNode } from "react";
+const I = (d: ReactNode) => <svg viewBox="0 0 24 24" aria-hidden="true">{d}</svg>;
+export const IconStar = () => I(<path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z" />);
+export const IconCheck = () => I(<><rect x="4" y="3" width="16" height="18" rx="3" /><path d="m8.5 12 2.5 2.5 4.5-5" /></>);
+export const IconBell = () => I(<><path d="M18 9a6 6 0 1 0-12 0c0 6-2.5 7.5-2.5 7.5h17S18 15 18 9z" /><path d="M10 20a2 2 0 0 0 4 0" /></>);
+export const IconUser = () => I(<><circle cx="12" cy="8" r="4" /><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5" /></>);
+export const IconFilter = () => I(<path d="M4 6h16M7 12h10M10 18h4" />);
+export const IconClose = () => I(<path d="M6 6l12 12M18 6 6 18" />);
+export const IconUndo = () => I(<><path d="M9 14 4 9l5-5" /><path d="M4 9h10a6 6 0 0 1 0 12h-3" /></>);
+export const IconMail = () => I(<><rect x="3" y="5" width="18" height="14" rx="3" /><path d="m4 8 8 6 8-6" /></>);
+export const IconLink = () => I(<><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1" /><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1" /></>);

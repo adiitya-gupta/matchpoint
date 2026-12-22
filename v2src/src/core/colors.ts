@@ -1,0 +1,1 @@
+export const FCOL:Record<string,string>={sw:"#7cc6ff",be:"#8ff0c0",fe:"#ff9ad5",ds:"#ffd23f",da:"#ffb36b",au:"#c3a6ff",mk:"#ff8a7a",sl:"#9be7ff",op:"#b9f27c",pd:"#ffc4e8",sp:"#dcdcdc",cw:"#ffd6a5",hr:"#bde0fe",fi:"#a7e8c3",dz:"#f7a8d8",en:"#cdb4db",ed:"#fdffb6",oth:"#d9d9d9"};

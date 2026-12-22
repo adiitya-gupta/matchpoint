@@ -1,0 +1,15 @@
+.tabbar { position: fixed; z-index: 60; left: 12px; right: 12px; bottom: calc(10px + var(--safe-b)); max-width: 616px; margin: 0 auto; display: grid; grid-template-columns: var(--cols, 1fr 1fr 1fr 1fr); gap: 2px; padding: 7px; border-radius: 30px; background: rgba(255,255,255,.8); backdrop-filter: blur(22px) saturate(1.6); -webkit-backdrop-filter: blur(22px) saturate(1.6); border: 1px solid rgba(255,255,255,.95); box-shadow: 0 22px 50px -14px rgba(30,41,90,.42), 0 3px 10px rgba(30,41,90,.08), inset 0 1px 0 #fff; transition: grid-template-columns .42s cubic-bezier(.3,.9,.3,1), transform .35s cubic-bezier(.3,.9,.3,1); }
+.tabbar.away { transform: translateY(130%); }
+.tabbar .pill { position: absolute; top: 7px; bottom: 7px; left: 0; width: 0; border-radius: 23px; background: var(--grad); box-shadow: 0 12px 24px -8px rgba(99,70,229,.75), inset 0 1px 0 rgba(255,255,255,.3); pointer-events: none; transition: left .42s cubic-bezier(.3,.9,.3,1), width .42s cubic-bezier(.3,.9,.3,1); }
+.tabbar button { position: relative; z-index: 1; display: flex; align-items: center; justify-content: center; gap: 7px; padding: 13px 6px; border-radius: 23px; color: var(--mut); font-weight: 700; font-size: 13px; transition: color .25s, transform .18s; min-width: 0; }
+.tabbar button:active { transform: scale(.88); }
+.tabbar button.on { color: #fff; }
+.tabbar svg { width: 22px; height: 22px; flex: none; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: transform .35s cubic-bezier(.3,1.6,.5,1); }
+.tabbar button.on svg { fill: rgba(255,255,255,.2); }
+.tabbar button.pop svg { animation: npop .5s cubic-bezier(.3,1.6,.5,1); }
+@keyframes npop { 0% { transform: scale(.6) rotate(-14deg); } 60% { transform: scale(1.25) rotate(6deg); } 100% { transform: none; } }
+.tabbar span.lbl { max-width: 0; opacity: 0; overflow: hidden; white-space: nowrap; transition: max-width .42s cubic-bezier(.3,.9,.3,1), opacity .25s; }
+.tabbar button.on span.lbl { max-width: 90px; opacity: 1; }
+.tabbar .badge { position: absolute; top: 5px; right: calc(50% - 22px); min-width: 17px; height: 17px; padding: 0 4px; border-radius: 9px; background: #ef4444; color: #fff; font-size: 10px; font-weight: 800; display: grid; place-items: center; box-shadow: 0 0 0 2px #fff; }
+.tabbar .badge.bump { animation: nbump .5s; } @keyframes nbump { 40% { transform: scale(1.55); } }
+.tabbar button.on .badge { right: 10px; top: 4px; }

@@ -1,0 +1,123 @@
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useStore } from "../../state/store";
+import { useHidden, useRanked } from "../../state/useRanked";
+import { applyTarget } from "../../core/apply";
+import type { Ranked } from "../../core/types";
+import { Deck, type Dir } from "./Deck";
+import { JobSheet } from "./JobSheet";
+import { ApplySheet } from "./ApplySheet";
+import { FilterSheet } from "./FilterSheet";
+import { SwipeTip } from "./SwipeTip";
+import { ScoreRing } from "../components/ScoreRing";
+import { Pip } from "../components/Pip";
+import { IconFilter, IconUndo } from "../components/Icons";
+import { FAMS } from "../../core/families";
+
+const LV: Record<string, string> = { intern: "Intern", entry: "Fresher", mid: "Mid", senior: "Senior" };
+
+function JobCard({ x, onOpen, onMail, onSite, onSave }: { x: Ranked; onOpen: () => void; onMail: () => void; onSite: () => void; onSave: () => void }) {
+  const { j, m } = x;
+  return (
+    <article className="card jcard" onClick={onOpen}>
+      <div className="row" style={{ alignItems: "flex-start" }}>
+        <div className="grow"><h3>{j.title}</h3><p className="sm mut" style={{ marginTop: 3 }}>{x.loose ? <span className="chip warn" style={{ marginRight: 6 }}>Stretch</span> : null}<b style={{ color: "var(--ink)" }}>{j.company}</b> · {j.location || (j.remote ? "Remote" : "Location n/a")}</p></div>
+        <ScoreRing score={m.s} size={46} />
+      </div>
+      <div className="chips">
+        <span className="chip">{j.source.split("·")[0]}</span>{j.type !== "unknown" && <span className="chip">{j.type}</span>}
+        {j.emails.length > 0 && <span className="chip ok">✉ email in posting</span>}
+        {m.hit.slice(0, 4).map((s) => <span key={s} className="chip ok">✓ {s}</span>)}
+      </div>
+      <div className="acts" onClick={(e) => e.stopPropagation()}>
+        {j.emails.length > 0 && <button className="btn" onClick={onMail}>Apply by email</button>}
+        <button className={"btn " + (j.emails.length ? "plain" : "")} onClick={onSite}>{j.source.startsWith("HN") && !j.applyUrl ? "View post" : "Apply on website"} ↗</button>
+        <button className="btn ghost" onClick={onSave}>★ Save</button>
+      </div>
+    </article>
+  );
+}
+
+export function Matches() {
+  const { ranked, all, counts, ctx } = useRanked();
+  const hidden = useHidden(all, ctx);
+  const s = useStore();
+  const [mode, setMode] = useState<"swipe" | "list">("swipe");
+  const [seen, setSeen] = useState<string[]>([]);
+  const [hist, setHist] = useState<{ id: string; dir: Dir }[]>([]);
+  const [detail, setDetail] = useState<Ranked | null>(null);
+  const [mail, setMail] = useState<Ranked | null>(null);
+  const [filters, setFilters] = useState(false);
+  const [shown, setShown] = useState(20);
+  const sentinel = useRef<HTMLDivElement>(null);
+  const via = s.prefs.via;
+
+  const visible = useMemo(() => ranked.filter((x) => via === "all" || (via === "email" ? x.j.emails.length > 0 : x.j.emails.length === 0)), [ranked, via]);
+  const deckItems = useMemo(() => visible.filter((x) => !seen.includes(x.j.id) && !s.skip[x.j.id] && !s.track[x.j.id]), [visible, seen, s.skip, s.track]);
+  useEffect(() => { setShown(20); }, [visible.length, via]);
+  useEffect(() => {
+    const el = sentinel.current; if (!el || mode !== "list") return;
+    const io = new IntersectionObserver((es) => { if (es[0].isIntersecting) setShown((n) => n + 20); }, { rootMargin: "400px" });
+    io.observe(el); return () => io.disconnect();
+  }, [mode, visible.length, shown]);
+
+  const openSite = (x: Ranked) => { window.open(applyTarget(x.j), "_blank", "noopener"); s.track_(x.j, "applied"); s.showToast("Applied. Logged in Applied.", () => s.untrack(x.j.id)); };
+  const onSwipe = (dir: Dir, x: Ranked) => {
+    setSeen((a) => [...a, x.j.id]); setHist((h) => [...h, { id: x.j.id, dir }]);
+    if (dir === "left") { s.skipJob(x.j.id); s.showToast("Skipped", undo); }
+    else if (dir === "up") { s.track_(x.j, "saved"); s.showToast("Saved ★", undo); }
+    else if (x.j.emails.length) setMail(x);
+    else openSite(x);
+  };
+  const undo = () => {
+    setHist((h) => {
+      const last = h[h.length - 1]; if (!last) return h;
+      setSeen((a) => a.filter((i) => i !== last.id));
+      if (last.dir === "left") s.skipJob(last.id, false); else s.untrack(last.id);
+      return h.slice(0, -1);
+    });
+  };
+  const bits = [s.prefs.levels.map((l) => LV[l]).join(" + "), s.prefs.locs.split(",").filter(Boolean).slice(0, 2).join(", ").trim() || "Everywhere", s.prefs.posted ? `last ${s.prefs.posted} days` : "any date"];
+  if (s.prefs.fieldOnly && s.profile.roles.length) bits.push(s.profile.roles.map((r) => FAMS[r]?.[0].split("/")[0].trim()).join(" + "));
+  const hiddenTotal = Object.values(hidden).reduce((a, b) => a + b, 0);
+  const hiddenTop = Object.entries(hidden).sort((a, b) => b[1] - a[1]).slice(0, 3).map(([k, v]) => `${k} ${v}`).join(" · ");
+  const showAll = () => s.setPrefs({ levels: ["intern", "entry", "mid"], posted: 90, minScore: 0, hideMismatch: false, fieldOnly: false });
+
+  if (!s.profile.skills.length && !s.profile.roles.length)
+    return (<div className="card empty screen"><Pip mood="think" size={96} /><h2>Add your CV first</h2><p>MatchPoint reads your skills and finds jobs in your field.</p><button className="btn" onClick={() => s.setTab("profile")}>Add CV</button></div>);
+
+  return (
+    <div className="stack screen">
+      <div className="seg" role="tablist">
+        {([["all", "All", counts.all], ["email", "✉ Email", counts.email], ["site", "🔗 Website", counts.site]] as const).map(([k, l, n]) => (
+          <button key={k} className={via === k ? "on" : ""} onClick={() => s.setPrefs({ via: k }, false)}>{l} {n}</button>
+        ))}
+      </div>
+      <div className="row">
+        <div className="seg grow"><button className={mode === "swipe" ? "on" : ""} onClick={() => setMode("swipe")}>🃏 Swipe</button><button className={mode === "list" ? "on" : ""} onClick={() => setMode("list")}>📋 List</button></div>
+        <button className="btn plain" style={{ padding: "11px 14px" }} onClick={() => setFilters(true)} aria-label="Filters"><span style={{ width: 20, height: 20, display: "inline-block" }} className="ico"><IconFilter /></span></button>
+        {hist.length > 0 && mode === "swipe" && <button className="btn plain" style={{ padding: "11px 14px" }} onClick={undo} aria-label="Undo"><span style={{ width: 20, height: 20, display: "inline-block" }} className="ico"><IconUndo /></span></button>}
+      </div>
+      <div className="fsum"><span><b>Active filters</b> {bits.join(" · ")}</span><button onClick={() => setFilters(true)}>Change</button><button className="clr" onClick={() => s.setPrefs({ levels: ["intern", "entry", "mid", "senior"], locs: "", posted: 0, minScore: 0, hideMismatch: false, fieldOnly: false })}>Clear all</button></div>
+
+      {s.loading && !s.jobs.length ? <><div className="skel" /><div className="skel" /></> : mode === "swipe" ? (
+        deckItems.length ? <Deck items={deckItems} onSwipe={onSwipe} onOpen={setDetail} /> :
+        <div className="card empty"><Pip mood={visible.length ? "cheer" : "think"} size={92} /><h2>{visible.length ? "You reached the end of the deck" : "No jobs match these filters"}</h2><p>{visible.length ? "Change filters or check back after the next job update." : "Loosen a filter, or tap Show more jobs below."}</p></div>
+      ) : (
+        <div className="stack">
+          {visible.slice(0, shown).map((x) => <JobCard key={x.j.id} x={x} onOpen={() => setDetail(x)} onMail={() => setMail(x)} onSite={() => openSite(x)} onSave={() => { s.track_(x.j, "saved"); s.showToast("Saved ★"); }} />)}
+          {shown < visible.length && <div ref={sentinel} className="center mut sm" style={{ padding: 16 }}>Loading more…</div>}
+          {!visible.length && <div className="card empty"><Pip mood="think" size={84} /><h3>No matches yet</h3><p>Try a longer posting window or lower the minimum match.</p></div>}
+        </div>
+      )}
+
+      {hiddenTotal > 0 && (
+        <div className="morebar"><b>{hiddenTotal} more jobs are hidden by your filters</b><small>{hiddenTop}</small><button className="btn" onClick={showAll}>Show more jobs</button></div>
+      )}
+
+      {detail && <JobSheet x={detail} onClose={() => setDetail(null)} onApplyMail={(x) => { setDetail(null); setMail(x); }} onApplySite={(x) => { setDetail(null); openSite(x); setSeen((a) => [...a, x.j.id]); }} />}
+      {mail && <ApplySheet x={mail} onClose={() => setMail(null)} />}
+      {filters && <FilterSheet count={visible.length} onClose={() => setFilters(false)} />}
+      {mode === "swipe" && deckItems.length > 0 && !s.swipeTip && s.onboarded && <SwipeTip />}
+    </div>
+  );
+}
