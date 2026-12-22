@@ -1189,8 +1189,8 @@ function score(j){
 function reason(j,m,skipQ,loose){
   const F=S.prefs;
   if(!skipQ&&F.q){const q=F.q.toLowerCase();if(!(j.title+" "+j.company+" "+j.location+" "+j.tags.join(" ")).toLowerCase().includes(q))return"search"}
-  if(j.type!=="unknown"&&!F.types.includes(j.type))return"job type";
-  if(loose){if(j.level==="senior"&&!F.levels.includes("senior")||j.req>S.profile.expYears+3)return"level"}else if(!F.levels.includes(j.level)&&!(j.level==="mid"&&(F.levels.includes("intern")||F.levels.includes("entry"))&&j.req<=S.profile.expYears+1))return"level";
+  {const ty=j.type!=="unknown"?j.type:(/intern|trainee|apprentice/i.test(j.title)?"internship":"unknown");if(F.types.length<4&&ty==="unknown"?!F.types.includes("full-time"):(ty!=="unknown"&&!F.types.includes(ty)))return"job type"}
+  if(loose){if(j.level==="senior"&&!F.levels.includes("senior")||j.req>S.profile.expYears+3)return"level"}else if(!F.levels.includes(j.level)&&!(j.level==="mid"&&F.levels.includes("entry")&&j.req<=S.profile.expYears+1))return"level";
   if(j.mode!=="unknown"&&!F.modes.includes(j.mode))return"work mode";
   const terms=F.locs.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);const lc=j.location.toLowerCase();
   const locOK=!terms.length||terms.some(t=>t!=="remote"&&lc.includes(t))||(F.country&&IN_RE.test(j.location)&&/india/i.test(F.country));
@@ -1219,7 +1219,7 @@ const PAGE=20;
 function applyFilters(){const fk=JSON.stringify(S.prefs)+(S.hypo||"");if(fk!==S.fk){S.fk=fk;S.shown=PAGE}
   S.ranked=S.all.filter(x=>passes(x.j,x.m));S.all.forEach(x=>{x.loose=false});
   S.ranked.sort(S.prefs.sort==="new"?((a,b)=>(b.j.posted||0)-(a.j.posted||0)):((a,b)=>b.m.s-a.m.s||(b.j.posted||0)-(a.j.posted||0)));
-  if(S.ranked.length<30&&S.profile.skills.length+S.profile.roles.length>0&&!S.prefs.noStretch){const strict=new Set(S.ranked.map(x=>x.j.id)),ex=S.all.filter(x=>!strict.has(x.j.id)&&!reason(x.j,x.m,false,true)&&x.m.s>=12);ex.sort((a,b)=>b.m.s-a.m.s||(b.j.posted||0)-(a.j.posted||0));ex.slice(0,40-S.ranked.length>10?40-S.ranked.length:10).forEach(x=>{x.loose=true;S.ranked.push(x)})}
+  if(S.ranked.length<30&&S.profile.skills.length+S.profile.roles.length>0&&!S.prefs.noStretch&&!S.prefs.touched){const strict=new Set(S.ranked.map(x=>x.j.id)),ex=S.all.filter(x=>!strict.has(x.j.id)&&!reason(x.j,x.m,false,true)&&x.m.s>=12);ex.sort((a,b)=>b.m.s-a.m.s||(b.j.posted||0)-(a.j.posted||0));ex.slice(0,40-S.ranked.length>10?40-S.ranked.length:10).forEach(x=>{x.loose=true;S.ranked.push(x)})}
   $("#nMatch").textContent=S.ranked.length;$("#nTrack").textContent=Object.keys(S.track).length;
 }
 
@@ -1231,7 +1231,7 @@ function hnTitle(parts){const R=/engineer|developer|designer|manager|analyst|sci
 function fsum(){const el=$("#fsum");if(!el)return;const F=S.prefs,LV={intern:"Intern",entry:"Fresher",mid:"Mid",senior:"Senior"};const bits=[F.levels.map(l=>LV[l]||l).join(" + "),F.locs.split(",").slice(0,2).join(",").trim()+(F.locs.split(",").length>2?" +"+(F.locs.split(",").length-2):""),"last "+F.posted+" days"];if(F.fieldOnly!==false&&S.profile.roles.length)bits.push("my field only");
 el.innerHTML=`<div class="fsum"><span><b>Active filters</b> ${bits.map(esc).join(" · ")}</span><button type="button" id="fsumEdit">Change</button><button type="button" id="fsumClr">Clear all</button></div>`;
 $("#fsumEdit").onclick=()=>{const f=$("#fil");if(f)f.classList.add("open")};
-$("#fsumClr").onclick=()=>{Object.assign(F,{levels:["intern","entry","mid","senior"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"",posted:0,minScore:0,hideMismatch:false,fieldOnly:false,hideRestricted:true});saveF();applyFilters();renderMatches();toast("Filters cleared. Showing everything.")}}
+$("#fsumClr").onclick=()=>{Object.assign(F,{levels:["intern","entry","mid","senior"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"",posted:0,minScore:0,hideMismatch:false,fieldOnly:false,hideRestricted:true});F.touched=true;saveF();applyFilters();renderMatches();toast("Filters cleared. Showing everything.")}}
 /* ================= matches view ================= */
 function renderMatches(){
   const F=S.prefs;
@@ -1263,7 +1263,7 @@ function renderMatches(){
   <div class="row" style="margin-top:12px"><button class="b" id="auto">🤖 Autopilot</button><button class="b s" id="queue">⚡ Apply queue</button><button class="b s" id="bulk">✉ Send to all with email</button><button class="b g" id="gap">🚀 Level-up map</button><button class="b ${S.prefs.hiddenOnly?"":"g"}" id="hid">🕵 Hidden jobs${S.prefs.hiddenOnly?" ✓":""}</button>${dueFollow().length?`<button class="b s" id="fu">✉ ${dueFollow().length} follow-ups due</button>`:""}</div>
   <div class="mut sm mdisc" style="margin-top:10px">Match % is an estimate from skills, role, level, location and freshness. Always read the posting before applying.</div></div></div>
   <div id="fsum"></div><div id="diag"></div><div id="list"></div></div></div>`;
-  const fil=$("#fil");$("#ftog").onclick=()=>fil.classList.toggle("open");$("#fdone").onclick=()=>{fil.classList.remove("open");window.scrollTo({top:0})};
+  const fil=$("#fil");["click","change","input"].forEach(ev=>fil.addEventListener(ev,()=>{if(!F.touched){F.touched=true;saveF()}},true));$("#ftog").onclick=()=>fil.classList.toggle("open");$("#fdone").onclick=()=>{fil.classList.remove("open");window.scrollTo({top:0})};
   fil.addEventListener("click",e=>{const c=e.target.closest(".tog");if(!c)return;const k=c.dataset.g,v=c.dataset.v,a=F[k],i=a.indexOf(v);i<0?a.push(v):a.splice(i,1);saveF();applyFilters();const wasOpen=fil.classList.contains("open"),sc=fil.scrollTop;renderMatches();if(wasOpen){const f2=$("#fil");f2.classList.add("open");f2.style.animation="none";f2.scrollTop=sc}});
   const on=(id,fn,ev="change")=>{const el=$(id);if(el)el.addEventListener(ev,fn)};
   let qt=null;on("#q",e=>{clearTimeout(qt);const v=e.target.value;qt=setTimeout(()=>{F.q=v;saveF();applyFilters();drawList()},180)},"input");on("#locs",e=>{F.locs=e.target.value;saveF();applyFilters();drawList()});
@@ -1294,7 +1294,7 @@ function listCard({j,m,loose}){const t=S.track[j.id];return `<div class="card jo
    ${S.open.has(j.id)?`<div class="desc">${esc(j.desc||"No description from this source. Open the posting for details.")}</div>`:""}
   </div><div class="stub"><b>${m.s}</b><small>match</small><i class="gate" style="background:${FCOL[famOf(j)]}"></i></div></div>`}
 function drawList(){
-  diag();fsum();
+  diag();fsum();{const d=$("#fdone");if(d)d.textContent="Show "+S.ranked.length+" jobs"}
   const L=$("#list");if(!L)return;$("#nMatch").textContent=S.ranked.length;
   if(S.mode==="deck")return drawDeck(L);if(S.mode==="orbit")return drawOrbit(L);
   const upto=S.ranked.slice(0,S.shown);
