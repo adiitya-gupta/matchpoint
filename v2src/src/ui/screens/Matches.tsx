@@ -87,17 +87,17 @@ export function Matches() {
 
   return (
     <div className="stack screen">
-      <div className="seg" role="tablist">
+      <div className="utabs" role="tablist">
         {([["all", "All", counts.all], ["email", "Email", counts.email], ["site", "Website", counts.site]] as const).map(([k, l, n]) => (
           <button key={k} className={via === k ? "on" : ""} onClick={() => s.setPrefs({ via: k }, false)}>{k === "email" && <span className="ico"><IconMail /></span>}{k === "site" && <span className="ico"><IconLink /></span>}{l}<em>{n}</em></button>
         ))}
       </div>
       <div className="row">
-        <div className="seg grow"><button className={mode === "swipe" ? "on" : ""} onClick={() => setMode("swipe")}><span className="ico"><IconCards /></span>Swipe</button><button className={mode === "list" ? "on" : ""} onClick={() => setMode("list")}><span className="ico"><IconList /></span>List</button></div>
-        <button className="btn plain" style={{ padding: "11px 14px" }} onClick={() => setFilters(true)} aria-label="Filters"><span style={{ width: 20, height: 20, display: "inline-block" }} className="ico"><IconFilter /></span></button>
-        {hist.length > 0 && mode === "swipe" && <button className="btn plain" style={{ padding: "11px 14px" }} onClick={undo} aria-label="Undo"><span style={{ width: 20, height: 20, display: "inline-block" }} className="ico"><IconUndo /></span></button>}
+        <div className="seg mini grow"><button className={mode === "swipe" ? "on" : ""} onClick={() => setMode("swipe")}><span className="ico"><IconCards /></span>Swipe</button><button className={mode === "list" ? "on" : ""} onClick={() => setMode("list")}><span className="ico"><IconList /></span>List</button></div>
+        <button className="btn plain fbtn" onClick={() => setFilters(true)} aria-label="Filters"><span className="ico"><IconFilter /></span>Filters</button>
+        {hist.length > 0 && mode === "swipe" && <button className="btn plain fbtn" onClick={undo} aria-label="Undo"><span className="ico"><IconUndo /></span></button>}
       </div>
-      <div className="fsum"><span><b>Active filters</b> {bits.join(" · ")}</span><button onClick={() => setFilters(true)}>Change</button><button className="clr" onClick={() => s.setPrefs({ levels: ["intern", "entry", "mid", "senior"], locs: "", posted: 0, minScore: 0, hideMismatch: false, fieldOnly: false })}>Clear all</button></div>
+      <p className="fline"><span>{bits.join(" · ")}</span><button onClick={() => setFilters(true)}>Edit</button><button onClick={() => s.setPrefs({ levels: ["intern", "entry", "mid", "senior"], locs: "", posted: 0, minScore: 0, hideMismatch: false, fieldOnly: false })}>Reset</button></p>
 
       {s.loading && !s.jobs.length ? <><div className="skel" /><div className="skel" /></> : mode === "swipe" ? (
         deckItems.length ? <Deck items={deckItems} onSwipe={onSwipe} onOpen={setDetail} /> :

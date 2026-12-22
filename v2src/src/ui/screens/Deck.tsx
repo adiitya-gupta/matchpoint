@@ -4,7 +4,7 @@ import type { Ranked } from "../../core/types";
 import { FCOL } from "../../core/colors";
 import { famOf } from "../../core/families";
 import { ScoreRing } from "../components/ScoreRing";
-import { IconPin, IconBriefcase, IconGlobe, IconClock, IconMail, IconLink, IconX, IconStar, IconTick, IconInfo } from "../components/Icons";
+import { IconPin, IconBriefcase, IconGlobe, IconClock, IconMail, IconLink, IconX, IconStar, IconTick, IconInfo, IconOpen } from "../components/Icons";
 import { useStore } from "../../state/store";
 
 export type Dir = "left" | "right" | "up";
@@ -23,34 +23,31 @@ function Card({ x, i, fire, open }: { x: Ranked; i: number; fire: (d: Dir) => vo
   return (
     <div className="dcard" data-id={j.id} data-top={i === 0 ? "" : undefined} style={{ ["--i" as any]: i, ["--fc" as any]: col }}>
       <div className="stamp apply">APPLY</div><div className="stamp skip">SKIP</div><div className="stamp save">SAVED</div>
-      <div className="dhead">
-        <span className="dav" style={{ background: col }}>{mono(j.company)}</span>
+      <div className="d-top">
+        <span className="dav">{mono(j.company)}</span>
         <span className="dwho"><b>{j.company}</b><small>{j.source.split("·")[0]} · {ago(j.posted)}</small></span>
-        <ScoreRing score={m.s} />
+        <ScoreRing score={m.s} size={44} />
         <button className="infobtn" aria-label="Job details" onClick={(e) => { e.stopPropagation(); open(); }}><span className="ico"><IconInfo /></span></button>
       </div>
-      <div className="dbody">
-        <h2 className="dtitle">{j.title}</h2>
-        <div className="dfacts">
-          {j.location && <span>{ico(<IconPin />)}{j.location.length > 24 ? j.location.slice(0, 22) + "…" : j.location}</span>}
-          <span>{ico(<IconBriefcase />)}{j.level === "mid" && !/\b(mid|ii|iii|3\+)\b/i.test(j.title) ? "Level not stated" : LVL[j.level]}{j.type !== "unknown" && j.type.toLowerCase() !== (LVL[j.level] || "").toLowerCase() ? " · " + j.type : ""}</span>
-          {j.mode !== "unknown" && <span>{ico(<IconGlobe />)}{j.mode}</span>}
-          <span className={"dvia " + (j.emails.length ? "mail" : "web")}>{ico(j.emails.length ? <IconMail /> : <IconLink />)}{j.emails.length ? "Email apply" : "Website apply"}</span>
+      <h2 className="dtitle">{j.title}</h2>
+      <p className="dmeta">
+        {j.location && <span>{ico(<IconPin />)}{j.location.length > 22 ? j.location.slice(0, 20) + "…" : j.location}</span>}
+        <span>{ico(<IconBriefcase />)}{j.level === "mid" && !/\b(mid|ii|iii|3\+)\b/i.test(j.title) ? "Level not stated" : LVL[j.level]}</span>
+        {j.mode !== "unknown" && <span>{ico(<IconGlobe />)}{j.mode}</span>}
+        <span className={"via " + (j.emails.length ? "mail" : "web")}>{ico(j.emails.length ? <IconMail /> : <IconLink />)}{j.emails.length ? "Email" : "Website"}</span>
+      </p>
+      <div className="dfit2">
+        <p><b>{verdict}</b><span>{j.sk.size ? `${have.length} of ${j.sk.size} skills match` : "matched on title and field"}</span></p>
+        <div className="chips">
+          {have.slice(0, 4).map((s) => <span key={s} className="chip ok">{s}</span>)}
+          {miss.slice(0, Math.max(0, 5 - Math.min(4, have.length))).map((s) => <span key={s} className="chip ghost">{s}</span>)}
+          {x.loose && <span className="chip warn">Stretch</span>}
         </div>
-        <div className="dfit">
-          <div className="dfit-h"><b>{verdict}</b><small>{j.sk.size ? `${have.length} of ${j.sk.size} skills` : "matched on title and field"}</small></div>
-          <div className="chips">
-            {have.slice(0, 3).map((s) => <span key={s} className="chip ok">{ico(<IconTick />)}{s}</span>)}
-            {miss.slice(0, Math.max(0, 4 - Math.min(3, have.length))).map((s) => <span key={s} className="chip ghost">{s}</span>)}
-            {x.loose && <span className="chip warn">Stretch</span>}
-          </div>
-        </div>
-        {blurb && <p className="dblurb">{blurb}</p>}
       </div>
       <div className="dstub" onPointerDown={(e) => e.stopPropagation()}>
         <button className="rb n" onClick={() => fire("left")} aria-label="Skip"><IconX /></button>
         <button className="rb s" onClick={() => fire("up")} aria-label="Save"><IconStar /></button>
-        <button className="rb y" onClick={() => fire("right")} aria-label="Apply"><IconTick />{j.emails.length ? "Apply by email" : "Apply"}</button>
+        <button className="rb y" onClick={() => fire("right")} aria-label="Apply">{j.emails.length ? "Apply by email" : "Apply"}<IconOpen /></button>
       </div>
     </div>
   );
