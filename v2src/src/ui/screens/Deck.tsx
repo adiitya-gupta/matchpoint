@@ -22,7 +22,7 @@ function Card({ x, i, fire, open }: { x: Ranked; i: number; fire: (d: Dir) => vo
   const verdict = m.s >= 80 ? "Strong fit" : m.s >= 60 ? "Good fit" : m.s >= 40 ? "Partial fit" : "Stretch";
   return (
     <div className="dcard" data-id={j.id} data-top={i === 0 ? "" : undefined} style={{ ["--i" as any]: i, ["--fc" as any]: col }}>
-      <div className="stamp apply">APPLY</div><div className="stamp skip">SKIP</div><div className="stamp save">SAVED</div>
+      <i className="meter3" style={{ ["--w" as any]: m.s + "%" }} /><div className="stamp apply">APPLY</div><div className="stamp skip">SKIP</div><div className="stamp save">SAVED</div>
       <div className="d-top">
         <span className="dav">{mono(j.company)}</span>
         <span className="dwho"><b>{j.company}</b><small>{j.source.split("·")[0]} · {ago(j.posted)}</small></span>

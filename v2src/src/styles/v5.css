@@ -1,0 +1,26 @@
+/* ===== v5: scale-safe header, deck in flow, new accents ===== */
+.topbar .ttl p { max-height: none; overflow: visible; transition: opacity .2s; line-height: 1.35; }
+.topbar.compact .ttl p { display: none; }
+@media (max-height: 700px) { .topbar .ttl p { display: block; } }
+.topbar { align-items: flex-start; } .topbar .avatar { margin-top: 2px; }
+.topbar.compact { align-items: center; }
+
+/* only the top card takes space; the cards behind peek out */
+.deck { display: block; position: relative; padding-bottom: 22px; }
+.dcard:not([data-top]) { position: absolute; left: 0; right: 0; top: 0; bottom: 22px; }
+.dcard[data-top] { position: relative; }
+
+/* match meter along the card edge */
+.meter3 { position: absolute; left: 0; top: 0; height: 4px; width: 100%; background: rgba(13,15,31,.05); overflow: hidden; border-radius: 24px 24px 0 0; z-index: 1; pointer-events: none; }
+.meter3:after { content: ""; position: absolute; inset: 0; width: var(--w); background: linear-gradient(90deg, #4338ff, #8b5cf6 60%, #22c55e); border-radius: 0 4px 4px 0; animation: mfill .9s cubic-bezier(.2,.8,.2,1) backwards; }
+@keyframes mfill { from { width: 0; } }
+.dcard[data-top]:after { content: ""; position: absolute; inset: 0; border-radius: inherit; pointer-events: none; background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,.55) 50%, transparent 60%); transform: translateX(-120%); animation: sheen 1.4s .4s cubic-bezier(.3,.6,.2,1) 1 forwards; }
+@keyframes sheen { to { transform: translateX(120%); } }
+
+/* text-scale safety: nothing relies on fixed heights */
+.seg button, .utabs button, .fbtn, .btn { min-height: 0; line-height: 1.25; }
+.dmeta, .dwho, .d-top { min-width: 0; }
+.dcard .dtitle { overflow-wrap: anywhere; }
+.chips { row-gap: 6px; }
+@media (prefers-reduced-motion: reduce) { .dcard:after, .meter3:after { animation: none !important; } }
+.topbar .ttl p { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

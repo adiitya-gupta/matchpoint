@@ -52,7 +52,8 @@ export default function App() {
 
   const first = (s.profile.name || user?.name || "").split(" ")[0];
   const hr = new Date().getHours(), hello = hr < 5 ? "Hi" : hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening";
-  const sub = s.tab === "matches" ? `${hello}${first ? ", " + first : ""}. ${ranked.length} ${ranked.length === 1 ? "job fits" : "jobs fit"} you.` : s.tab === "applied" ? "Track every application in one place." : s.tab === "alerts" ? "New matches and follow-up reminders." : "Your CV, skills and settings.";
+  const upd = s.jobsAt ? (() => { const h = Math.floor((Date.now() - s.jobsAt) / 36e5); return h < 1 ? "updated just now" : h < 24 ? `updated ${h}h ago` : `updated ${Math.floor(h / 24)}d ago`; })() : "";
+  const sub = s.tab === "matches" ? `${hello}${first ? ", " + first : ""} · ${ranked.length} ${ranked.length === 1 ? "match" : "matches"}${upd ? " · " + upd : ""}` : s.tab === "applied" ? "Track every application in one place." : s.tab === "alerts" ? "New matches and follow-up reminders." : "Your CV, skills and settings.";
   if (!s.onboarded) return <><Onboarding /><Toast /></>;
   return (
     <div className="app">
