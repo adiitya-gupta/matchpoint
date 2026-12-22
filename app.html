@@ -584,6 +584,9 @@ nav .chip{transition:transform .3s cubic-bezier(.3,1.8,.5,1)}nav .chip.bump{anim
 nav button:not(.on) .chip{background:#ef4444;color:#fff}
 }
 @media(prefers-reduced-motion:reduce){nav,nav .nbg,nav button span{transition:none!important}}
+
+.stretch{display:inline-block;margin-right:8px;background:#fff3d6;color:#a16207;border-radius:99px;padding:3px 9px;font-size:11px;font-weight:800}
+.morebar{margin-bottom:96px!important}
 </style>
 </head>
 <body>
@@ -1122,7 +1125,7 @@ const SOURCES=[
  {id:"HN Who's Hiring",run:async()=>{const h=await getJSON("https://hn.algolia.com/api/v1/search_by_date?tags=story,author_whoishiring&hitsPerPage=3");const st=h.hits.find(x=>/who is hiring/i.test(x.title));if(!st)return[];
    const out=[];const d=await getJSON("https://hn.algolia.com/api/v1/search_by_date?tags=comment,story_"+st.objectID+"&hitsPerPage=1000");
    (d.hits||[]).filter(c=>!c.parent_id||c.parent_id==+st.objectID).forEach(c=>{const t=plain((c.comment_text||"").replace(/<p>/g,"\n"));const first=t.split("\n")[0].slice(0,160);if(!first.includes("|")||/seeking|looking for (work|a job|opportunit)|open to work|available for|hire me/i.test(t.slice(0,260)))return;const parts=first.split("|").map(s=>s.trim());const links=[...String(c.comment_text||"").matchAll(/href="([^"]+)"/g)].map(m=>m[1].replace(/&#x2F;/g,"/").replace(/&amp;/g,"&").replace(/&#x3D;/g,"=").replace(/&#x3F;/g,"?")).filter(u=>/^https?:\/\//i.test(u)&&!/ycombinator\.com|linkedin\.com\/in\//i.test(u));const au=links.find(u=>/career|jobs|apply|greenhouse|lever|ashby|workable|recruitee|notion\.site|wellfound|boards\./i.test(u))||links[0]||"";
-    const j=mk({source:"HN Who's Hiring",id:c.objectID,title:parts.slice(1,3).join(" · ")||first,company:parts[0],url:"https://news.ycombinator.com/item?id="+c.objectID,location:parts.slice(1).find(p=>/remote|india|onsite|hybrid|[A-Z][a-z]+,/.test(p))||"",remote:/remote/i.test(first)?true:null,posted:ts(c.created_at),desc:t,direct:true,applyUrl:au});if(j&&(j.emails.length||j.applyUrl))out.push(j)});return out}},
+    const j=mk({source:"HN Who's Hiring",id:c.objectID,title:hnTitle(parts)||first,company:parts[0],url:"https://news.ycombinator.com/item?id="+c.objectID,location:parts.slice(1).find(p=>/remote|india|onsite|hybrid|[A-Z][a-z]+,/.test(p))||"",remote:/remote/i.test(first)?true:null,posted:ts(c.created_at),desc:t,direct:true,applyUrl:au});if(j&&(j.emails.length||j.applyUrl))out.push(j)});return out}},
  ...GH.map(s=>({id:"Greenhouse·"+s,grp:"Company career pages",run:async()=>{const d=await getJSON("https://boards-api.greenhouse.io/v1/boards/"+s+"/jobs");return(d.jobs||[]).map(x=>mk({source:"Greenhouse·"+s,id:x.id,title:x.title,company:x.company_name||s,url:x.absolute_url,location:x.location?.name,posted:ts(x.first_published||x.updated_at),direct:true}))}})),
  ...LV.map(s=>({id:"Lever·"+s,grp:"Company career pages",run:async()=>{const d=await getJSON("https://api.lever.co/v0/postings/"+s+"?mode=json");return d.map(x=>mk({source:"Lever·"+s,id:x.id,title:x.text,company:s,url:x.hostedUrl,location:(x.categories?.allLocations||[x.categories?.location]).filter(Boolean).join(", "),remote:x.workplaceType==="remote"?true:x.workplaceType==="onsite"?false:null,mode:x.workplaceType,type:x.categories?.commitment,posted:x.createdAt,desc:x.descriptionPlain,tags:[x.categories?.team].filter(Boolean),direct:true}))}})),
  ...AB.map(s=>({id:"Ashby·"+s,grp:"Company career pages",run:async()=>{const d=await getJSON("https://api.ashbyhq.com/posting-api/job-board/"+s);return(d.jobs||[]).filter(x=>x.isListed!==false).map(x=>mk({source:"Ashby·"+s,id:x.id,title:x.title,company:s,url:x.jobUrl,location:x.location,remote:x.isRemote?true:null,mode:x.workplaceType,type:x.employmentType,posted:ts(x.publishedAt),desc:x.descriptionPlain,tags:[x.department,x.team].filter(Boolean),direct:true}))}})),
@@ -1179,22 +1182,22 @@ function score(j){
   if(age!=null&&age>45)flags.push(["w","Old posting"]);
   return{s,hit,miss:[...j.sk].filter(x=>!mine.has(x)).slice(0,4),flags,mismatch:flags.some(f=>f[1].startsWith("Needs")||f[1].startsWith("Batch"))};
 }
-function reason(j,m,skipQ){
+function reason(j,m,skipQ,loose){
   const F=S.prefs;
   if(!skipQ&&F.q){const q=F.q.toLowerCase();if(!(j.title+" "+j.company+" "+j.location+" "+j.tags.join(" ")).toLowerCase().includes(q))return"search"}
   if(j.type!=="unknown"&&!F.types.includes(j.type))return"job type";
-  if(!F.levels.includes(j.level)&&!(j.level==="mid"&&(F.levels.includes("intern")||F.levels.includes("entry"))&&j.req<=S.profile.expYears+1))return"level";
+  if(loose){if(j.level==="senior"&&!F.levels.includes("senior")||j.req>S.profile.expYears+3)return"level"}else if(!F.levels.includes(j.level)&&!(j.level==="mid"&&(F.levels.includes("intern")||F.levels.includes("entry"))&&j.req<=S.profile.expYears+1))return"level";
   if(j.mode!=="unknown"&&!F.modes.includes(j.mode))return"work mode";
   const terms=F.locs.split(",").map(s=>s.trim().toLowerCase()).filter(Boolean);const lc=j.location.toLowerCase();
   const locOK=!terms.length||terms.some(t=>t!=="remote"&&lc.includes(t))||(F.country&&IN_RE.test(j.location)&&/india/i.test(F.country));
   const remOK=j.mode==="remote"&&F.modes.includes("remote")&&(terms.includes("remote")||terms.includes("worldwide"));
   if(F.hideRestricted&&j.restricted)return"remote but restricted to other regions";
   if(!(locOK||remOK))return"location";
-  if(F.posted&&j.posted&&(now-j.posted)/DAY>F.posted)return"older than "+F.posted+" days";
-  if(F.hideMismatch&&m.mismatch)return"needs more experience / other batch";
+  if(F.posted&&j.posted&&(now-j.posted)/DAY>(loose?Math.max(90,F.posted):F.posted))return"older than "+F.posted+" days";
+  if(!loose&&F.hideMismatch&&m.mismatch)return"needs more experience / other batch";
   if(F.fieldOnly!==false&&!famOK(S.profile.roles,famOf(j),m.hit.length+[...j.tSk].filter(x=>S.profile.skills.includes(x)).length))return"different field";
-  if(S.profile.skills.length>=2&&j.sk.size>0&&m.hit.length===0&&!S.profile.roles.includes(famOf(j))&&![...j.tSk].some(t=>S.profile.skills.includes(t)))return"no skill overlap";
-  if(m.s<F.minScore)return"below min match";
+  if(!loose&&S.profile.skills.length>=2&&j.sk.size>0&&m.hit.length===0&&!S.profile.roles.includes(famOf(j))&&![...j.tSk].some(t=>S.profile.skills.includes(t)))return"no skill overlap";
+  if(!loose&&m.s<F.minScore)return"below min match";
   if(F.sources.length&&!F.sources.some(s=>j.source.startsWith(s)))return"source filter";
   if(S.skip&&S.skip[j.id])return"skipped";
   if(F.hideScam!==false&&scamOf(j).some(x=>x.lvl==="high"))return"possible scam";
@@ -1210,14 +1213,16 @@ function rank(){
 }
 const PAGE=20;
 function applyFilters(){const fk=JSON.stringify(S.prefs)+(S.hypo||"");if(fk!==S.fk){S.fk=fk;S.shown=PAGE}
-  S.ranked=S.all.filter(x=>passes(x.j,x.m));
+  S.ranked=S.all.filter(x=>passes(x.j,x.m));S.all.forEach(x=>{x.loose=false});
   S.ranked.sort(S.prefs.sort==="new"?((a,b)=>(b.j.posted||0)-(a.j.posted||0)):((a,b)=>b.m.s-a.m.s||(b.j.posted||0)-(a.j.posted||0)));
+  if(S.ranked.length<30&&S.profile.skills.length+S.profile.roles.length>0&&!S.prefs.noStretch){const strict=new Set(S.ranked.map(x=>x.j.id)),ex=S.all.filter(x=>!strict.has(x.j.id)&&!reason(x.j,x.m,false,true)&&x.m.s>=12);ex.sort((a,b)=>b.m.s-a.m.s||(b.j.posted||0)-(a.j.posted||0));ex.slice(0,40-S.ranked.length>10?40-S.ranked.length:10).forEach(x=>{x.loose=true;S.ranked.push(x)})}
   $("#nMatch").textContent=S.ranked.length;$("#nTrack").textContent=Object.keys(S.track).length;
 }
 
 
 function moreBar(){if(S.mode==="orbit"||!S.all)return"";const c={};S.all.forEach(({j,m})=>{const r=reason(j,m);if(r&&r!=="skipped"&&r!=="already applied")c[r]=(c[r]||0)+1});const tot=Object.values(c).reduce((a,b)=>a+b,0);if(!tot)return"";const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>esc(k)+" "+v).join(" · ");return `<div class="morebar"><b>${tot} more jobs are hidden by your filters</b><small>${top}</small><button class="b" id="moreJobs" type="button">Show more jobs</button></div>`}
 function bindMore(L){const b=$("#moreJobs",L);if(b)b.onclick=()=>{const F=S.prefs;Object.assign(F,{levels:["intern","entry","mid"],posted:90,minScore:0,hideMismatch:false,fieldOnly:false,locs:F.locs.includes("Mumbai")?F.locs:F.locs+", Bengaluru, Hyderabad, Pune, Mumbai"});saveF();applyFilters();renderMatches();toast("Showing more jobs")}}
+function hnTitle(parts){const R=/engineer|developer|designer|manager|analyst|scientist|intern|marketing|sales|support|writer|product|devops|\bsre\b|architect|lead|director|researcher|recruiter|associate|specialist|consultant|full[- ]?stack|front[- ]?end|back[- ]?end|\bml\b|\bai\b/i,skip=/^(remote|onsite|on-site|hybrid|full[- ]?time|part[- ]?time|contract|intern(ship)?|visa|\$|€|£|[A-Z][a-z]+,\s)/i;const c=parts.slice(1).filter(p=>p&&p.length<80&&!skip.test(p));const r=c.find(p=>R.test(p));return r||c[0]||"Open roles at "+(parts[0]||"company")}
 /* ================= matches view ================= */
 function renderMatches(){
   const F=S.prefs;
@@ -1271,9 +1276,9 @@ function diag(){
   else if(errs.length&&!loading){h=`<div class="sm mut" style="margin:0 0 8px">${okN} sources loaded, ${errs.length} failed.</div>`}
   el.innerHTML=h;const r=$("#relax");if(r)r.onclick=()=>{Object.assign(F,{levels:["intern","entry","mid"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Bengaluru, Hyderabad, Pune, Mumbai, Remote",posted:60,minScore:0,hideMismatch:false,hideRestricted:true,hideApplied:false,q:"",sources:[]});saveF();applyFilters();renderMatches()};
 }
-function listCard({j,m}){const t=S.track[j.id];return `<div class="card job" data-id="${esc(j.id)}"><div class="grow"><span class="sc" style="--s:${m.s};--rc:${m.s>=80?"#22c55e":m.s>=60?"#f59e0b":"#94a3b8"}"><b>${m.s}</b></span>
+function listCard({j,m,loose}){const t=S.track[j.id];return `<div class="card job" data-id="${esc(j.id)}"><div class="grow"><span class="sc" style="--s:${m.s};--rc:${m.s>=80?"#22c55e":m.s>=60?"#f59e0b":"#94a3b8"}"><b>${m.s}</b></span>
    <h3><a href="${esc(j.url)}" target="_blank" rel="noopener">${esc(j.title)}</a></h3>
-   <div class="sm"><b>${esc(j.company)}</b> · ${esc(j.location||(j.remote?"Remote":"Location n/a"))}</div>
+   <div class="sm">${loose?'<span class="stretch">Stretch</span>':""}<b>${esc(j.company)}</b> · ${esc(j.location||(j.remote?"Remote":"Location n/a"))}</div>
    <div class="meta">${esc(j.source.split("·")[0])} · ${j.type==="unknown"?"type n/a":esc(j.type)} · ${esc(j.mode==="unknown"?"mode n/a":j.mode)} · ${ago(j.posted)}${j.salary?" · "+esc(j.salary):""}</div><div class="chips" style="margin-top:4px">${badges(j)}<span class="chip gr">${esc(j.source.split("·")[0])}${j.direct?" · direct":""}</span><span class="chip gr">${j.type==="unknown"?"type n/a":esc(j.type)}</span><span class="chip gr">${esc(j.mode==="unknown"?"mode n/a":j.mode)}</span><span class="chip gr">${ago(j.posted)}</span>${j.salary?`<span class="chip gr">${esc(j.salary)}</span>`:""}${j.emails.length?'<span class="chip ok">email in posting</span>':""}${m.flags.map(f=>`<span class="chip ${f[0]}">${esc(f[1])}</span>`).join("")}</div>
    <div style="margin-top:4px">${m.hit.map(s=>`<span class="chip ok">✓ ${esc(s)}</span>`).join("")}${m.miss.map(s=>`<span class="chip gr">+ ${esc(s)}</span>`).join("")}</div>
    <div class="acts">${j.emails.length?`<button class="b" data-a="mail">⚡ Apply by email</button><button class="b g" data-a="apply">${(isHidden(j)&&!j.applyUrl)?"View post":"Apply on website"} ↗</button>`:`<button class="b" data-a="apply">Apply on website ↗</button>${FIND.key()?`<button class="b s" data-a="mail">✉ Find email &amp; apply</button>`:""}`}<button class="b g" data-a="lab">🔬 Job Lab</button><button class="b g" data-a="save">${t?(t.status==="saved"?"★ Saved":"✓ "+t.status):"☆ Save"}</button><button class="b g" data-a="more">${S.open.has(j.id)?"Hide":"Details"}</button></div>
@@ -1476,7 +1481,7 @@ function deckCard(x,i){const{j,m}=x,col=FCOL[famOf(j)],lvl={intern:"Intern",entr
  <div class="fields"><div><small>Type</small><b>${j.type==="unknown"?"n/a":esc(j.type)}</b></div><div><small>Mode</small><b>${j.mode==="unknown"?"n/a":esc(j.mode)}</b></div><div><small>Level</small><b>${esc(lvl)}</b></div><div><small>Skills</small><b>${m.hit.length}/${j.sk.size||"?"}</b></div></div>
  <div class="dchips"><span class="chip ${j.emails.length?"ok":"gr"}">${j.emails.length?"✉ Email apply":"🔗 Website apply"}</span>${badges(j)}${m.hit.slice(0,4).map(s=>`<span class="chip ok">${esc(s)}</span>`).join("")}${m.miss.slice(0,2).map(s=>`<span class="chip gr">+ ${esc(s)}</span>`).join("")}${m.flags.map(f=>`<span class="chip ${f[0]}">${esc(f[1])}</span>`).join("")}</div>
  <p class="dd">${esc((j.desc||"").slice(0,200))||"Open the posting for the full description."}</p>
- <div class="dstub" style="--s:${m.s}%"><div class="dfit">${j.sk.size?`<b>${m.hit.length}/${j.sk.size}</b> skills match`:"<b>Fit</b> from title and field"}<small>Tap card for details</small></div>${barcode(j.id)}<div class="dscore"><b data-count="${m.s}">${i===0?0:m.s}</b><small>match</small></div></div></div>`}
+ <div class="dstub" style="--s:${m.s}%"><div class="dfit">${x.loose?'<span class="stretch">Stretch</span>':""}${j.sk.size?`<b>${m.hit.length}/${j.sk.size}</b> skills match`:"<b>Fit</b> from title and field"}<small>Tap card for details</small></div>${barcode(j.id)}<div class="dscore"><b data-count="${m.s}">${i===0?0:m.s}</b><small>match</small></div></div></div>`}
 function drawDeck(L){
   const q=S.ranked.filter(x=>!S.seen.has(x.j.id)&&!S.skip[x.j.id]);const cur=q.slice(0,3);
   if(!cur.length){L.innerHTML=`<div class="card center empty">${PIP(S.ranked.length?"cheer":"think",92)}<div class="hand">${S.ranked.length?"You reached the end of the deck!":"Nothing to swipe yet"}</div><p class="mut">${S.ranked.length?"Loosen the filters, press Refresh, or reset the skipped ones.":"Sources are still loading or filters hide everything."}</p>${Object.keys(S.skip).length?'<button class="b s" id="unskip">Bring back skipped</button>':""}</div>`;const u=$("#unskip");if(u)u.onclick=()=>{S.skip={};LS.set("mp_skip",{});S.seen=new Set();applyFilters();drawList()};return}
