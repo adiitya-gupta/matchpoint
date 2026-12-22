@@ -6,7 +6,7 @@
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f4f5fb"><meta name="color-scheme" content="light"><link rel="icon" type="image/png" href="icons/favicon-32.png"><link rel="apple-touch-icon" href="icons/apple-touch-icon.png"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="MatchPoint">
 <title>MatchPoint – CV based job & internship matcher</title>
 <meta name="claude:search" content="MatchPoint reads your CV in the browser, extracts your real skills, then pulls live openings from public job boards and company career APIs and ranks them by explainable match. It has dynamic filters, one-click apply, a drafted application email and an application tracker. Similar to a job aggregator or ATS matcher.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;600;700&family=Instrument+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap">
 <style>
 :root{--bg:#fff1d6;--card:#fffdf6;--ink:#17130c;--sh:#17130c;--mut:#6a604e;--line:#17130c;--pri:#ff5a36;--pri2:#ffd6c9;--ok:#0a7d57;--ok2:#bff3d8;--warn:#7a4d00;--warn2:#ffe08a;--bad:#b3191a;--bad2:#ffcdc8;--sky:#7cc6ff;--mint:#8ff0c0;--sun:#ffd23f;--pink:#ff9ad5;--fd:"Bricolage Grotesque",system-ui,sans-serif;--fh:"Caveat",cursive}
 @media(prefers-color-scheme:dark){:root{--bg:#1b1830;--card:#2a2647;--ink:#fff1d6;--sh:#05040c;--mut:#b9b1d6;--line:#fff1d6;--pri:#ff6b4a;--pri2:#4a2a3a;--ok:#7ff0bd;--ok2:#17463a;--warn:#ffd23f;--warn2:#4a3c10;--bad:#ff938c;--bad2:#4a1d24}}
@@ -121,7 +121,7 @@ button.b.s{background:var(--pri2);color:var(--pri);box-shadow:none}button.b.g{ba
 
 
 /* ===== v12 premium: night sky + boarding pass ===== */
-:root{--bg:#0a0f24;--card:#131a38;--ink:#eef1ff;--sh:rgba(0,0,0,.5);--mut:#98a2c8;--line:rgba(255,255,255,.12);--pri:#ffc857;--pri2:rgba(255,200,87,.14);--acc:#ffc857;--ok:#6ee7b7;--ok2:rgba(110,231,183,.14);--warn:#fcd34d;--warn2:rgba(252,211,77,.14);--bad:#fda4af;--bad2:rgba(253,164,175,.14);--sun:#ffc857;--sky:#8ab4ff;--mint:#6ee7b7;--pink:#f9a8d4;--fd:"Instrument Sans",system-ui,sans-serif;--fh:"Unbounded","Instrument Sans",sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace}
+:root{--bg:#0a0f24;--card:#131a38;--ink:#eef1ff;--sh:rgba(0,0,0,.5);--mut:#98a2c8;--line:rgba(255,255,255,.12);--pri:#ffc857;--pri2:rgba(255,200,87,.14);--acc:#ffc857;--ok:#6ee7b7;--ok2:rgba(110,231,183,.14);--warn:#fcd34d;--warn2:rgba(252,211,77,.14);--bad:#fda4af;--bad2:rgba(253,164,175,.14);--sun:#ffc857;--sky:#8ab4ff;--mint:#6ee7b7;--pink:#f9a8d4;--fd:"Plus Jakarta Sans",system-ui,sans-serif;--fh:"Plus Jakarta Sans","Plus Jakarta Sans",sans-serif;--fm:"JetBrains Mono",ui-monospace,monospace}
 .paper,.card.job,.dcard,.modal>div{--bg:#f4f5fa;--card:#ffffff;--ink:#0f1430;--mut:#5b6488;--line:#dcdfee;--pri:#ffb224;--pri2:#fff1d3;--acc:#8a5200;--ok:#067647;--ok2:#d7f4e6;--warn:#8a5200;--warn2:#ffecc0;--bad:#b4233a;--bad2:#ffe0e4;--sh:rgba(15,20,48,.2);color:var(--ink)}
 @media(prefers-color-scheme:dark){:root{--bg:#0a0f24;--card:#131a38}}
 html{background:#0a0f24}
@@ -272,7 +272,7 @@ header{backdrop-filter:blur(10px)}
 @media(prefers-reduced-motion:reduce){.bp{animation:none}}
 
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-.via{display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:10px}.via button{border:0;background:none;padding:9px 6px;border-radius:10px;font:650 13px "Instrument Sans",system-ui,sans-serif;color:var(--mut);cursor:pointer;white-space:nowrap}.via button i{font-style:normal;font-size:11px;opacity:.75;margin-left:2px}.via button.on{background:#4f46e5;color:#fff;box-shadow:0 4px 12px -4px #4f46e5aa}
+.via{display:grid;grid-template-columns:1fr 1.2fr 1.3fr;gap:4px;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:10px}.via button{border:0;background:none;padding:9px 6px;border-radius:10px;font:650 13px "Plus Jakarta Sans",system-ui,sans-serif;color:var(--mut);cursor:pointer;white-space:nowrap}.via button i{font-style:normal;font-size:11px;opacity:.75;margin-left:2px}.via button.on{background:#4f46e5;color:#fff;box-shadow:0 4px 12px -4px #4f46e5aa}
 .tile.tC .via{display:grid}
 /* ===== mobile-first redesign (v22) ===== */
 nav svg{display:none}nav .chip:empty{display:none}nav em{font-style:normal}
@@ -287,7 +287,7 @@ header{position:sticky;top:0;backdrop-filter:none!important;-webkit-backdrop-fil
 .brand{font-size:19px}.brand .mark{width:28px;height:28px}
 #inst{padding:7px 12px;font-size:13px}
 nav{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;width:100%;z-index:60;display:grid;grid-template-columns:repeat(4,1fr);gap:0;overflow:visible;padding:6px 6px calc(6px + env(safe-area-inset-bottom));background:rgba(255,255,255,.92);backdrop-filter:blur(18px) saturate(1.5);border-top:1px solid rgba(15,23,42,.08);box-shadow:0 -10px 30px -18px rgba(30,41,90,.35)}
-nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 0 5px;border:0!important;border-radius:14px;background:none!important;box-shadow:none!important;font:600 11px/1.1 "Instrument Sans",system-ui,sans-serif;color:#7a82a0;white-space:normal;transform:none!important;min-width:0}
+nav button{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:6px 0 5px;border:0!important;border-radius:14px;background:none!important;box-shadow:none!important;font:600 11px/1.1 "Plus Jakarta Sans",system-ui,sans-serif;color:#7a82a0;white-space:normal;transform:none!important;min-width:0}
 nav svg{display:block;width:23px;height:23px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
 nav button.on{color:#4f46e5!important;background:none!important}
 nav button.on svg{transform:translateY(-2px) scale(1.08);fill:#4f46e522}
@@ -357,12 +357,12 @@ body::before,body::after{display:none!important}
 header{background:rgba(244,245,251,.92)!important;border:0!important;box-shadow:none}
 .bar{padding:10px 18px 6px;gap:10px;justify-content:flex-start}
 .brand .bname{display:none}.brand .mark{width:30px;height:30px;border-radius:10px}
-#ptitle{display:block!important;font:700 24px/1 "Unbounded","Instrument Sans",system-ui,sans-serif;letter-spacing:-.03em;color:#0f1430}
+#ptitle{display:block!important;font:700 24px/1 "Plus Jakarta Sans","Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em;color:#0f1430}
 #inst{margin-left:auto}
 main{padding:6px 16px 20px}
 /* floating tab bar */
 nav{left:12px!important;right:12px!important;bottom:calc(10px + env(safe-area-inset-bottom))!important;width:auto!important;padding:6px!important;border-radius:26px;background:rgba(255,255,255,.88)!important;backdrop-filter:blur(22px) saturate(1.6);-webkit-backdrop-filter:blur(22px) saturate(1.6);border:1px solid rgba(255,255,255,.9)!important;box-shadow:0 14px 40px -10px rgba(30,41,90,.35),0 2px 6px rgba(30,41,90,.08)!important;grid-template-columns:repeat(4,auto)!important;grid-auto-flow:column;justify-content:space-between;gap:2px!important}
-nav button{flex-direction:row!important;gap:7px!important;padding:11px 13px!important;border-radius:20px!important;font:700 13px/1 "Instrument Sans",system-ui,sans-serif!important;color:#8b93b0!important;min-width:0;transition:background .25s,color .25s,padding .25s}
+nav button{flex-direction:row!important;gap:7px!important;padding:11px 13px!important;border-radius:20px!important;font:700 13px/1 "Plus Jakarta Sans",system-ui,sans-serif!important;color:#8b93b0!important;min-width:0;transition:background .25s,color .25s,padding .25s}
 nav button span{display:none}
 nav button.on{background:linear-gradient(135deg,var(--ind),var(--ind2))!important;color:#fff!important;box-shadow:0 8px 18px -6px rgba(79,70,229,.7)!important}
 nav button.on span{display:inline}
@@ -387,7 +387,7 @@ h2{font-size:19px}
 .upcard .drop b{font-size:16px}
 #pf h2{font-size:20px}
 /* matches */
-.msum{display:flex;align-items:center;gap:7px;margin:0 2px 10px;font-size:13px;color:#6b7394;font-weight:600;flex-wrap:wrap}.msum b{font-size:22px;color:#0f1430;font-family:"Unbounded",system-ui,sans-serif;letter-spacing:-.03em}.msum span{opacity:.5}
+.msum{display:flex;align-items:center;gap:7px;margin:0 2px 10px;font-size:13px;color:#6b7394;font-weight:600;flex-wrap:wrap}.msum b{font-size:22px;color:#0f1430;font-family:"Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em}.msum span{opacity:.5}
 .bento{display:block!important;margin:0!important}.bento>.tA,.bento>.tB{display:none!important}
 .tC{padding:0!important}
 .via{background:#e9ebf6!important;border:0!important;border-radius:14px;padding:3px!important;margin-bottom:10px!important}
@@ -409,12 +409,12 @@ h2{font-size:19px}
 .dcard .fields>div{background:#f4f5fb;border-radius:12px;padding:8px 9px}.dcard .fields small{font-size:10px!important;color:#8b93b0}.dcard .fields b{font-size:12.5px!important}
 .dstub{background:#fff!important;border:0!important;height:70px!important;padding:0 18px!important;display:flex;align-items:center;gap:14px}.dstub .barc{display:none!important}
 .dstub .mbar{display:block;flex:1;height:8px;border-radius:9px;background:#e9ebf6;overflow:hidden}.dstub .mbar i{display:block;height:100%;width:var(--s);border-radius:9px;background:linear-gradient(90deg,#22c55e,#16a34a)}
-.dscore{display:flex;align-items:baseline;gap:4px}.dscore b{font-size:30px!important;color:#0f1430;font-family:"Unbounded",system-ui,sans-serif!important;letter-spacing:-.04em}.dscore small{font-size:11px!important;color:#8b93b0}
+.dscore{display:flex;align-items:baseline;gap:4px}.dscore b{font-size:30px!important;color:#0f1430;font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;letter-spacing:-.04em}.dscore small{font-size:11px!important;color:#8b93b0}
 .deckbtns{gap:14px}.rb{width:52px;height:52px;font-size:21px;border:0!important;box-shadow:0 10px 22px -10px rgba(30,41,90,.5)!important}.rb.y{width:62px;height:62px;font-size:26px}
 /* list card */
 .card.job{display:block!important;position:relative;padding:15px 16px!important}.card.job .stub{display:none!important}.card.job .grow{padding:0!important}
 .card.job h3{font-size:17px;line-height:1.22;padding-right:52px;margin:0 0 3px}.card.job h3 a{color:#0f1430}
-.card.job .sc{display:grid;place-items:center;position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;font:800 14px "Unbounded",system-ui,sans-serif;color:#047857;background:conic-gradient(#22c55e 0 100%);-webkit-mask:none}
+.card.job .sc{display:grid;place-items:center;position:absolute;top:14px;right:14px;width:42px;height:42px;border-radius:50%;font:800 14px "Plus Jakarta Sans",system-ui,sans-serif;color:#047857;background:conic-gradient(#22c55e 0 100%);-webkit-mask:none}
 .card.job .sc{background:#dcf7ea;box-shadow:inset 0 0 0 3px #22c55e}
 .card.job .chips .chip.gr{display:none}.card.job .meta{display:block;font-size:12.5px;color:#8b93b0;margin:4px 0 2px}
 .card.job .chips .chip.ok:not(:first-child){font-size:11.5px}
@@ -449,7 +449,7 @@ nav{background:rgba(255,255,255,.92)!important;color-scheme:light}
 /* swipe card, calmer */
 .deck{height:min(360px,calc(100svh - 330px))!important;min-height:300px!important}
 .dcard .dd{display:none!important}
-.dcard .stamp{top:46px!important;font-size:22px!important}.dcard .dhead .mono{font:600 12px "Instrument Sans",system-ui,sans-serif!important;color:#9aa1bd}
+.dcard .stamp{top:46px!important;font-size:22px!important}.dcard .dhead .mono{font:600 12px "Plus Jakarta Sans",system-ui,sans-serif!important;color:#9aa1bd}
 .dcard .fields>div:nth-child(4){display:none}.dcard .fields{grid-template-columns:repeat(3,1fr)!important}
 .dchips{max-height:none}.dchips .chip:nth-child(n+5){display:none}
 .dstub{height:64px!important}
@@ -478,21 +478,21 @@ header{padding-top:env(safe-area-inset-top)}
 .pipRow{display:flex;align-items:center;gap:12px;margin:0 0 12px}.pipRow .pip{margin:0;flex:0 0 auto}.pipRow p{margin:0;font-size:14px;color:var(--mut);line-height:1.4}
 .empty{text-align:center;padding:26px 16px 22px}.empty h3{margin:8px 0 4px;font-size:18px}.empty p{margin:0;color:var(--mut);font-size:14px}
 @media(prefers-reduced-motion:reduce){.pip,.pip .pe{animation:none}}
-.empty .hand{background:none!important;text-transform:none!important;letter-spacing:0!important;font:700 18px "Instrument Sans",system-ui,sans-serif!important;padding:0!important;color:var(--ink)!important;margin-top:6px}
+.empty .hand{background:none!important;text-transform:none!important;letter-spacing:0!important;font:700 18px "Plus Jakarta Sans",system-ui,sans-serif!important;padding:0!important;color:var(--ink)!important;margin-top:6px}
 
 /* ===== onboarding ===== */
-#onb{position:fixed;inset:0;z-index:200;background:#f4f5fb;display:flex;flex-direction:column;animation:onbin .3s both;color:#0f1430;font-family:"Instrument Sans",system-ui,sans-serif}
+#onb{position:fixed;inset:0;z-index:200;background:#f4f5fb;display:flex;flex-direction:column;animation:onbin .3s both;color:#0f1430;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 #onb.out{opacity:0;transform:translateY(12px);transition:.3s}@keyframes onbin{from{opacity:0;transform:translateY(14px)}}
 body.onbing{overflow:hidden}
 .otop{display:flex;align-items:center;gap:10px;padding:max(14px,env(safe-area-inset-top)) 16px 6px}
 .odots{flex:1;display:flex;gap:6px}.odots i{flex:1;height:5px;border-radius:5px;background:#dfe2f1;transition:background .3s}.odots i.on{background:linear-gradient(90deg,#4f46e5,#7c3aed)}
 .oback,.oskip{width:36px;height:36px;border-radius:12px;border:0;background:#fff;box-shadow:0 2px 8px rgba(30,41,90,.08);font-size:20px;color:#4b5280;cursor:pointer;line-height:1}.oback{font-size:26px;padding-bottom:3px}
 .obody{flex:1;overflow:auto;padding:18px 22px 10px;max-width:560px;width:100%;margin:0 auto}
-.obody h1{font:700 30px/1.08 "Unbounded",system-ui,sans-serif;letter-spacing:-.03em;margin:14px 0 10px}.obody h2{font:700 26px/1.12 "Unbounded",system-ui,sans-serif;letter-spacing:-.03em;margin:14px 0 6px}.obody h3{font-size:16px;margin:22px 0 10px}
+.obody h1{font:700 30px/1.08 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em;margin:14px 0 10px}.obody h2{font:700 26px/1.12 "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em;margin:14px 0 6px}.obody h3{font-size:16px;margin:22px 0 10px}
 .obody p,.osub{color:#6b7394;font-size:15px;line-height:1.5;margin:0 0 16px}
 .ocenter{text-align:center;padding-top:6vh}.ocenter .pip{margin-bottom:6px}
 .ochips{display:flex;flex-wrap:wrap;gap:9px}.ochips.sm .och{font-size:13px;padding:7px 11px}
-.och{border:1.5px solid #e1e4f2;background:#fff;color:#2b3157;border-radius:99px;padding:11px 15px;font:650 14.5px "Instrument Sans",system-ui,sans-serif;cursor:pointer;transition:.15s}
+.och{border:1.5px solid #e1e4f2;background:#fff;color:#2b3157;border-radius:99px;padding:11px 15px;font:650 14.5px "Plus Jakarta Sans",system-ui,sans-serif;cursor:pointer;transition:.15s}
 .och.on{background:#4f46e5;border-color:#4f46e5;color:#fff;box-shadow:0 8px 16px -8px #4f46e5}.och.static{cursor:default;background:#eef0ff;border-color:#eef0ff;color:#4338ca}
 .ocards{display:grid;gap:10px}.ocard{text-align:left;border:1.5px solid #e1e4f2;background:#fff;border-radius:18px;padding:14px 16px;cursor:pointer;display:grid;gap:2px;font-family:inherit;color:inherit;transition:.15s}.ocard b{font-size:16px}.ocard span{font-size:13px;color:#6b7394}.ocard.on{border-color:#4f46e5;background:#f1f0ff;box-shadow:0 0 0 3px rgba(79,70,229,.15)}
 .oin{display:block;margin-top:18px;font-size:13px;font-weight:650;color:#6b7394}.oin input{width:100%;margin-top:6px;padding:14px;border:1.5px solid #e1e4f2;border-radius:14px;font-size:16px;background:#fff;color:#0f1430}
@@ -501,14 +501,14 @@ body.onbing{overflow:hidden}
 .oup{width:54px;height:54px;border-radius:17px;display:grid;place-items:center;background:#4f46e5;color:#fff;font-size:24px;box-shadow:0 12px 24px -10px #4f46e5;margin-bottom:6px}.odrop small{color:#8b93b0}
 .opaste{margin-top:14px}.opaste summary{cursor:pointer;color:#6b7394;font-size:14px}.opaste textarea{width:100%;min-height:120px;margin:10px 0;padding:12px;border:1.5px solid #e1e4f2;border-radius:14px;font:14px system-ui;background:#fff}
 .obot{padding:10px 22px max(18px,env(safe-area-inset-bottom));max-width:560px;width:100%;margin:0 auto;display:grid;gap:8px}
-.octa{border:0;border-radius:18px;padding:17px;font:700 17px "Instrument Sans",system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 16px 28px -12px rgba(79,70,229,.8);cursor:pointer}.octa:active{transform:scale(.98)}
-.olink{border:0;background:none;color:#6b7394;font:600 14px "Instrument Sans",system-ui,sans-serif;padding:8px;cursor:pointer;text-decoration:underline}
+.octa{border:0;border-radius:18px;padding:17px;font:700 17px "Plus Jakarta Sans",system-ui,sans-serif;color:#fff;background:linear-gradient(135deg,#4f46e5,#7c3aed);box-shadow:0 16px 28px -12px rgba(79,70,229,.8);cursor:pointer}.octa:active{transform:scale(.98)}
+.olink{border:0;background:none;color:#6b7394;font:600 14px "Plus Jakarta Sans",system-ui,sans-serif;padding:8px;cursor:pointer;text-decoration:underline}
 @media(min-width:700px){#onb{align-items:center;justify-content:center}#onb>*{max-width:560px;width:100%}.obody{flex:0 1 auto;max-height:70vh}}
 
 /* ===== v26 finishing ===== */
 .dtop2,.dmeta,.dfit,.swhelp{display:none}
 #swtip{position:fixed;inset:0;z-index:150;background:rgba(15,20,48,.62);backdrop-filter:blur(6px);display:grid;place-items:end center;animation:onbin .3s both}#swtip.out{opacity:0;transition:.25s}
-.swbox{background:#fff;width:100%;max-width:460px;border-radius:28px 28px 0 0;padding:22px 22px max(22px,env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.3);color:#0f1430;font-family:"Instrument Sans",system-ui,sans-serif}
+.swbox{background:#fff;width:100%;max-width:460px;border-radius:28px 28px 0 0;padding:22px 22px max(22px,env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.3);color:#0f1430;font-family:"Plus Jakarta Sans",system-ui,sans-serif}
 @media(min-width:700px){#swtip{place-items:center}.swbox{border-radius:28px}}
 .swstage{position:relative;height:190px;display:grid;place-items:center;background:linear-gradient(180deg,#f4f5ff,#eef0fb);border-radius:22px;margin-bottom:16px;overflow:hidden}
 .swmove{position:relative;animation:swm 8s ease-in-out infinite}
@@ -521,29 +521,49 @@ body.onbing{overflow:hidden}
 .swl{position:absolute;font:800 12px system-ui;padding:6px 11px;border-radius:99px;opacity:.25;border:2px solid;background:#fff}
 .l1{left:10px;top:50%;margin-top:-14px;color:#ef4444;animation:swa 8s infinite}.l2{right:10px;top:50%;margin-top:-14px;color:#16a34a;animation:swb 8s infinite}.l3{top:10px;left:50%;margin-left:-32px;color:#2563eb;animation:swc 8s infinite}
 @keyframes swa{0%,10%,36%,100%{opacity:.25;transform:none}22%{opacity:1;transform:scale(1.18)}}@keyframes swb{0%,44%,70%,100%{opacity:.25;transform:none}56%{opacity:1;transform:scale(1.18)}}@keyframes swc{0%,78%,100%{opacity:.25;transform:none}90%{opacity:1;transform:scale(1.18)}}
-.swbox h3{font:700 22px "Unbounded",system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 10px}.swbox ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px;font-size:14.5px;color:#4b5280;line-height:1.4}.swbox li{display:flex;gap:11px;align-items:flex-start}.swbox li b:first-child{flex:0 0 26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#eef0ff;color:#4f46e5;font-size:14px}.swbox li b.r{background:#ffe4e6;color:#e11d48}.swbox li b.g{background:#dcfce7;color:#16a34a}.swbox li b.b{background:#dbeafe;color:#2563eb}.swbox li span b{color:#0f1430}.swbox .octa{width:100%}
+.swbox h3{font:700 22px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.03em;margin:0 0 10px}.swbox ul{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:9px;font-size:14.5px;color:#4b5280;line-height:1.4}.swbox li{display:flex;gap:11px;align-items:flex-start}.swbox li b:first-child{flex:0 0 26px;height:26px;border-radius:9px;display:grid;place-items:center;background:#eef0ff;color:#4f46e5;font-size:14px}.swbox li b.r{background:#ffe4e6;color:#e11d48}.swbox li b.g{background:#dcfce7;color:#16a34a}.swbox li b.b{background:#dbeafe;color:#2563eb}.swbox li span b{color:#0f1430}.swbox .octa{width:100%}
 @media(prefers-reduced-motion:reduce){.swmove,.swl{animation:none}}
 body{background-image:linear-gradient(180deg,#f3f1ff 0,#f4f5fb 320px)!important;background-repeat:no-repeat}
 section:not(.hide){animation:vin .35s cubic-bezier(.2,.8,.3,1) backwards}@keyframes vin{from{opacity:0;transform:translateY(8px)}}
 @media(max-width:700px){
 .dcard .dhead,.dcard .dco2,.dcard .fields,.dcard .route{display:none!important}
 .dtop2{display:flex;align-items:center;gap:11px;margin-bottom:12px}
-.dav2{flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;font:800 14px "Unbounded",system-ui,sans-serif;color:#0f1430;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.dav2{flex:0 0 42px;height:42px;border-radius:14px;display:grid;place-items:center;font:800 14px "Plus Jakarta Sans",system-ui,sans-serif;color:#0f1430;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
 .dwho{flex:1;min-width:0;display:grid;line-height:1.25}.dwho b{font-size:14.5px;color:#0f1430;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dwho small{font-size:12px;color:#8b93b0}
 .rg2{--rc:#22c55e;position:relative;flex:0 0 50px;height:50px;border-radius:50%;display:grid;place-items:center;background:conic-gradient(var(--rc) calc(var(--s)*1%),#e9ebf6 0)}
-.rg2::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}.rg2 b{position:relative;font:800 14px "Unbounded",system-ui,sans-serif;letter-spacing:-.04em;color:#0f1430}
+.rg2::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}.rg2 b{position:relative;font:800 14px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.04em;color:#0f1430}
 .dmeta{display:flex;flex-wrap:wrap;gap:7px;margin:2px 0 12px}.dmeta span{background:#f1f3fa;color:#4b5280;border-radius:99px;padding:6px 11px;font-size:12.5px;font-weight:600}
 .dtitle{font-size:25px!important;margin:0 0 10px!important}
 .dstub{background:#f8f9fe!important;border-top:1px solid #eceef8!important;height:58px!important;padding:0 18px!important;justify-content:space-between}
 .dstub .mbar,.dstub .dscore{display:none!important}
 .dfit{display:flex!important;align-items:baseline;gap:5px;width:100%;justify-content:flex-start;font-size:13.5px;color:#4b5280}.dfit b{font-size:16px;color:#16a34a}.dfit small{margin-left:auto;color:#a2a9c4;font-size:11.5px}
-.swhelp{display:block!important;margin:2px auto 0;border:0;background:none;color:#8b93b0;font:600 12.5px "Instrument Sans",system-ui,sans-serif;text-decoration:underline;padding:6px}
+.swhelp{display:block!important;margin:2px auto 0;border:0;background:none;color:#8b93b0;font:600 12.5px "Plus Jakarta Sans",system-ui,sans-serif;text-decoration:underline;padding:6px}
 .card.job .sc{--rc:#22c55e;background:conic-gradient(var(--rc) calc(var(--s)*1%),#e9ebf6 0)!important;box-shadow:none!important;position:absolute;width:46px;height:46px;color:#0f1430}
-.card.job .sc::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}.card.job .sc b{position:relative;font:800 13px "Unbounded",system-ui,sans-serif;letter-spacing:-.04em}
+.card.job .sc::before{content:"";position:absolute;inset:5px;border-radius:50%;background:#fff}.card.job .sc b{position:relative;font:800 13px "Plus Jakarta Sans",system-ui,sans-serif;letter-spacing:-.04em}
 .deck{height:min(380px,calc(100svh - 340px))!important}
 }
 body:has(.fil.open) nav,body:has(.fil.open) header{z-index:1!important}body:has(.fil.open) nav{display:none!important}
 .fil.open{max-height:78svh!important;z-index:200!important}
+
+/* ===== v27 premium type + polish ===== */
+html,body{font-family:"Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif!important;-webkit-font-smoothing:antialiased;letter-spacing:-.005em}
+h1,h2,h3,.dtitle,#ptitle,.swbox h3,.octa{font-family:"Plus Jakarta Sans",system-ui,sans-serif!important;letter-spacing:-.025em!important;font-weight:800!important}
+.morebar{margin:14px 4px 4px;padding:14px 16px;border-radius:18px;background:#fff;box-shadow:0 8px 24px -16px rgba(30,41,90,.35);display:grid;gap:4px;text-align:left}
+.morebar b{font-size:14px;color:#0f1430}.morebar small{font-size:12px;color:#8b93b0}.morebar .b{margin-top:8px;justify-self:start;background:linear-gradient(135deg,#4f46e5,#7c3aed)!important;color:#fff!important;border:0!important;border-radius:12px;padding:10px 16px;font-weight:700}
+@media(max-width:700px){
+body{font-size:15px;line-height:1.45}
+.dtitle{font-size:23px!important;line-height:1.18!important;letter-spacing:-.03em!important}
+.dwho b{font-size:15px!important;font-weight:700}.dwho small{font-size:12.5px!important}
+.rg2 b,.card.job .sc b{font:800 14px "Plus Jakarta Sans",system-ui,sans-serif!important;letter-spacing:-.02em!important}
+.dav2{font:800 14px "Plus Jakarta Sans",system-ui,sans-serif!important;border-radius:15px!important}
+.dmeta span{font-weight:600!important;background:#f3f4fb!important}
+.dcard{border-radius:26px!important;box-shadow:0 1px 2px rgba(30,41,90,.05),0 18px 40px -22px rgba(30,41,90,.35)!important}
+.rb{box-shadow:0 10px 22px -12px rgba(30,41,90,.45)!important}
+header h1,#ptitle{font-size:24px!important}
+.card{border-radius:20px!important}
+.b{font-weight:700!important;letter-spacing:-.01em}
+nav button{font-weight:700!important}
+}
 </style>
 </head>
 <body>
@@ -849,7 +869,7 @@ function detectDomains(text,skills){
 /* ================= state ================= */
 const DEF_PROFILE={name:"",email:"",phone:"",github:"",linkedin:"",degree:"",gradYear:"",expYears:0,skills:[],roles:[],highlights:"",cvName:""};
 const S={profile:(()=>{const q=Object.assign({},DEF_PROFILE,LS.get("mp_profile",{}));q.roles=(Array.isArray(q.roles)?q.roles:[]).filter(k=>FAMS[k]);q.skills=Array.isArray(q.skills)?q.skills:[];return q})(),
-  prefs:Object.assign({levels:["intern","entry"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Remote",country:"India",posted:30,minScore:20,hideMismatch:true,hideRestricted:true,hideApplied:true,sort:"match",q:"",sources:[],via:"all"},LS.get("mp_prefs",{})),
+  prefs:Object.assign({levels:["intern","entry"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Remote",country:"India",posted:60,minScore:20,hideMismatch:true,hideRestricted:true,hideApplied:true,sort:"match",q:"",sources:[],via:"all"},LS.get("mp_prefs",{})),
   track:LS.get("mp_track",{}),custom:LS.get("mp_custom",[]),jobs:[],byId:new Map(),srcs:{},ranked:[],shown:20,open:new Set()};
 const saveP=()=>LS.set("mp_profile",S.profile),saveF=()=>LS.set("mp_prefs",S.prefs),saveT=()=>LS.set("mp_track",S.track);
 
@@ -1149,7 +1169,7 @@ function reason(j,m,skipQ){
   if(F.posted&&j.posted&&(now-j.posted)/DAY>F.posted)return"older than "+F.posted+" days";
   if(F.hideMismatch&&m.mismatch)return"needs more experience / other batch";
   if(F.fieldOnly!==false&&!famOK(S.profile.roles,famOf(j),m.hit.length+[...j.tSk].filter(x=>S.profile.skills.includes(x)).length))return"different field";
-  if(S.profile.skills.length>=2&&j.sk.size>0&&m.hit.length===0&&![...j.tSk].some(t=>S.profile.skills.includes(t)))return"no skill overlap";
+  if(S.profile.skills.length>=2&&j.sk.size>0&&m.hit.length===0&&!S.profile.roles.includes(famOf(j))&&![...j.tSk].some(t=>S.profile.skills.includes(t)))return"no skill overlap";
   if(m.s<F.minScore)return"below min match";
   if(F.sources.length&&!F.sources.some(s=>j.source.startsWith(s)))return"source filter";
   if(S.skip&&S.skip[j.id])return"skipped";
@@ -1171,6 +1191,9 @@ function applyFilters(){const fk=JSON.stringify(S.prefs)+(S.hypo||"");if(fk!==S.
   $("#nMatch").textContent=S.ranked.length;$("#nTrack").textContent=Object.keys(S.track).length;
 }
 
+
+function moreBar(){if(S.mode==="orbit"||!S.all)return"";const c={};S.all.forEach(({j,m})=>{const r=reason(j,m);if(r&&r!=="skipped"&&r!=="already applied")c[r]=(c[r]||0)+1});const tot=Object.values(c).reduce((a,b)=>a+b,0);if(!tot)return"";const top=Object.entries(c).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([k,v])=>esc(k)+" "+v).join(" · ");return `<div class="morebar"><b>${tot} more jobs are hidden by your filters</b><small>${top}</small><button class="b" id="moreJobs" type="button">Show more jobs</button></div>`}
+function bindMore(L){const b=$("#moreJobs",L);if(b)b.onclick=()=>{const F=S.prefs;Object.assign(F,{levels:["intern","entry","mid"],posted:90,minScore:0,hideMismatch:false,fieldOnly:false,locs:F.locs.includes("Mumbai")?F.locs:F.locs+", Bengaluru, Hyderabad, Pune, Mumbai"});saveF();applyFilters();renderMatches();toast("Showing more jobs")}}
 /* ================= matches view ================= */
 function renderMatches(){
   const F=S.prefs;
@@ -1209,7 +1232,7 @@ function renderMatches(){
   on("#posted",e=>{F.posted=+e.target.value;saveF();applyFilters();drawList()});on("#ms",e=>{F.minScore=+e.target.value;$("#msv").textContent=F.minScore;saveF();applyFilters();drawList()},"input");
   on("#fo",e=>{F.fieldOnly=e.target.checked;saveF();applyFilters();drawList()});on("#hm",e=>{F.hideMismatch=e.target.checked;saveF();applyFilters();drawList()});on("#hr",e=>{F.hideRestricted=e.target.checked;saveF();applyFilters();drawList()});on("#ha",e=>{F.hideApplied=e.target.checked;saveF();applyFilters();drawList()});
   on("#sort",e=>{F.sort=e.target.value;saveF();applyFilters();drawList()});
-  on("#reset",()=>{Object.assign(F,{levels:["intern","entry"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Remote",posted:30,minScore:20,hideMismatch:true,hideRestricted:true,hideApplied:true,sort:"match",q:"",sources:[]});saveF();applyFilters();renderMatches()},"click");
+  on("#reset",()=>{Object.assign(F,{levels:["intern","entry"],types:["internship","full-time","part-time","contract"],modes:["remote","hybrid","onsite"],locs:"India, Noida, Delhi, Gurugram, Remote",posted:60,minScore:20,hideMismatch:true,hideRestricted:true,hideApplied:true,sort:"match",q:"",sources:[]});saveF();applyFilters();renderMatches()},"click");
   on("#reload",()=>{S.all=null;loadAll();renderMatches()},"click");on("#gap",levelModal,"click");on("#bulk",bulkModal,"click");on("#auto",autoModal,"click");on("#hid",()=>{S.prefs.hiddenOnly=!S.prefs.hiddenOnly;LS.set("mp_prefs",S.prefs);applyFilters();renderMatches();toast(S.prefs.hiddenOnly?"Showing only hiring posts by founders and managers":"Showing all jobs")},"click");on("#fu",followupModal,"click");on("#queue",queueModal,"click");if($("#hy_off"))$("#hy_off").onclick=()=>{S.hypo=null;S.all=null;renderMatches()};$("#via").onclick=e=>{const b=e.target.closest("[data-via]");if(!b)return;F.via=b.dataset.via;saveF();applyFilters();renderMatches()};$("#modes").onclick=e=>{const b=e.target.closest("[data-md]");if(b)setMode(b.dataset.md)};
   const tcx=$(".tC");if(tcx){const sh=tcx.querySelector(".via+.row+.row");if(sh&&matchMedia("(max-width:700px)").matches){sh.insertBefore($("#reload"),sh.firstChild)}$("#more").onclick=()=>tcx.classList.toggle("tools");tcx.addEventListener("click",e=>{if(e.target===tcx||e.target.closest(".via+.row+.row .b"))setTimeout(()=>tcx.classList.remove("tools"),50)})}
   drawList();
@@ -1239,9 +1262,9 @@ function drawList(){
   const upto=S.ranked.slice(0,S.shown);
   const skel='<div class="card job sk"><div class="grow"><i style="width:60%"></i><i style="width:35%"></i><i style="width:80%"></i><i style="width:45%"></i></div><div class="stub"></div></div>'.repeat(4);
   L.innerHTML=upto.map(listCard).join("")||(loading?skel:'<div class="card mut empty">'+PIP("think",84)+'<h3>No matches yet</h3><p>Try “Any time”, lower the min match, add more levels, or wait for sources to finish loading.</p></div>');
-  const foot=()=>S.ranked.length>12?`<div class="center mut sm" style="padding:16px">You have seen all ${S.ranked.length} matches.</div>`:"";
+  const foot=()=>(S.ranked.length>12?`<div class="center mut sm" style="padding:16px">You have seen all ${S.ranked.length} matches.</div>`:"")+moreBar();
   if(S.io){S.io.disconnect();S.io=null}
-  if(S.ranked.length>S.shown){L.insertAdjacentHTML("beforeend",'<div id="sent" class="center mut sm" style="padding:18px">Loading more…</div>');arm()}else L.insertAdjacentHTML("beforeend",foot());
+  if(S.ranked.length>S.shown){L.insertAdjacentHTML("beforeend",'<div id="sent" class="center mut sm" style="padding:18px">Loading more…</div>');arm()}else{L.insertAdjacentHTML("beforeend",foot());bindMore(L)}
   function arm(){const el=$("#sent");if(!el||!("IntersectionObserver" in window))return;S.io=new IntersectionObserver(es=>{if(!es[0].isIntersecting)return;S.io.disconnect();const from=S.shown;S.shown+=PAGE;el.insertAdjacentHTML("beforebegin",S.ranked.slice(from,S.shown).map(listCard).join(""));if(S.shown>=S.ranked.length){el.outerHTML=foot()}else arm()},{rootMargin:"900px"});S.io.observe(el)}
 }
 document.addEventListener("click",e=>{
@@ -1435,7 +1458,7 @@ function drawDeck(L){
   if(!cur.length){L.innerHTML=`<div class="card center empty">${PIP(S.ranked.length?"cheer":"think",92)}<div class="hand">${S.ranked.length?"You reached the end of the deck!":"Nothing to swipe yet"}</div><p class="mut">${S.ranked.length?"Loosen the filters, press Refresh, or reset the skipped ones.":"Sources are still loading or filters hide everything."}</p>${Object.keys(S.skip).length?'<button class="b s" id="unskip">Bring back skipped</button>':""}</div>`;const u=$("#unskip");if(u)u.onclick=()=>{S.skip={};LS.set("mp_skip",{});S.seen=new Set();applyFilters();drawList()};return}
   L.innerHTML=`<div class="deckwrap"><div class="deck" id="deck">${cur.map(deckCard).reverse().join("")}</div>
   <div class="deckbtns"><button class="rb n" id="dn" title="Skip">✕</button><button class="rb sv" id="dsv" title="Save">★</button><button class="rb ml" id="dml" title="Email">✉</button><button class="rb ml" id="dlab" title="Job Lab">🔬</button><button class="rb y" id="dy" title="Apply">✓</button></div>
-  <div class="mut sm center">${q.length} left in deck · drag the card or use ← ↑ → keys</div><button class="swhelp" id="swhelp" type="button">How swiping works</button></div>`;
+  <div class="mut sm center">${q.length} left in deck · drag the card or use ← ↑ → keys</div><button class="swhelp" id="swhelp" type="button">How swiping works</button>${moreBar()}</div>`;bindMore(L);
   const top=$("[data-top]",L);if(!top)return;countUp($("b[data-count]",top));setTimeout(swipeTip,500);const sh=$("#swhelp");if(sh)sh.onclick=()=>swipeTip(true);
   const id=top.dataset.id,x=S.all.find(y=>y.j.id===id);
   let sx=0,sy=0,dx=0,dy=0,on=false,moved=0,raf=0,hit=0,hist=[];const st=n=>$(".s-"+n,top),deckEl=$("#deck",L);
