@@ -11,27 +11,38 @@ import { SwipeTip } from "./SwipeTip";
 import { ScoreRing } from "../components/ScoreRing";
 import { Pip } from "../components/Pip";
 import { IconFilter, IconUndo, IconMail, IconLink, IconCards, IconList, IconTick, IconStar } from "../components/Icons";
-import { FAMS } from "../../core/families";
+import { FAMS, famOf } from "../../core/families";
+import { FCOL } from "../../core/colors";
 
 const LV: Record<string, string> = { intern: "Intern", entry: "Fresher", mid: "Mid", senior: "Senior" };
 
 function JobCard({ x, onOpen, onMail, onSite, onSave }: { x: Ranked; onOpen: () => void; onMail: () => void; onSite: () => void; onSave: () => void }) {
   const { j, m } = x;
+  const fk = famOf(j), ini = (j.company.replace(/[^A-Za-z0-9 ]/g, " ").trim().split(/\s+/).slice(0, 2).map((w) => w[0]).join("") || "•").toUpperCase();
+  const d = j.posted ? Math.max(0, Math.floor((Date.now() - j.posted) / 864e5)) : null;
+  const hits = m.hit.slice(0, 3), more = m.hit.length - hits.length;
+  const mail = j.emails.length > 0;
   return (
-    <article className="card jcard" onClick={onOpen}>
-      <div className="row" style={{ alignItems: "flex-start" }}>
-        <div className="grow"><h3>{j.title}</h3><p className="sm mut" style={{ marginTop: 3 }}>{x.loose ? <span className="chip warn" style={{ marginRight: 6 }}>Stretch</span> : null}<b style={{ color: "var(--ink)" }}>{j.company}</b> · {j.location || (j.remote ? "Remote" : "Location n/a")}</p></div>
-        <ScoreRing score={m.s} size={46} />
+    <article className="card jcard lc" onClick={onOpen}>
+      <div className="lc-top">
+        <div className="lc-av" style={{ ["--fc" as any]: FCOL[fk] || "#d9d9d9" }}>{ini}</div>
+        <div className="grow">
+          <h3>{j.title}</h3>
+          <p>{x.loose ? <span className="chip warn" style={{ marginRight: 6 }}>Stretch</span> : null}<b>{j.company}</b><i>·</i>{j.location || (j.remote ? "Remote" : "Location n/a")}</p>
+        </div>
+        <ScoreRing score={m.s} size={44} />
       </div>
-      <div className="chips">
-        <span className="chip">{j.source.split("·")[0]}</span>{j.type !== "unknown" && <span className="chip">{j.type}</span>}
-        {j.emails.length > 0 && <span className="chip ok"><span className="ico"><IconMail /></span>Email in posting</span>}
-        {m.hit.slice(0, 4).map((s) => <span key={s} className="chip ok"><span className="ico"><IconTick /></span>{s}</span>)}
+      <div className="lc-meta">
+        {j.type !== "unknown" && <span>{j.type}</span>}
+        <span className={mail ? "mail" : "web"}>{mail ? <IconMail /> : <IconLink />}{mail ? "Email" : "Website"}</span>
+        {d !== null && <span>{d <= 0 ? "today" : d + "d ago"}</span>}
+        <span className="src">{j.source.split("·")[0].trim()}</span>
       </div>
-      <div className="acts" onClick={(e) => e.stopPropagation()}>
-        {j.emails.length > 0 && <button className="btn" onClick={onMail}>Apply by email</button>}
-        <button className={"btn " + (j.emails.length ? "plain" : "")} onClick={onSite}>{j.source.startsWith("HN") && !j.applyUrl ? "View post" : "Apply on website"}</button>
-        <button className="btn ghost" onClick={onSave}><span className="ico"><IconStar /></span>Save</button>
+      {hits.length > 0 && <div className="chips">{hits.map((k) => <span key={k} className="chip ok"><span className="ico"><IconTick /></span>{k}</span>)}{more > 0 && <span className="chip">+{more}</span>}</div>}
+      <div className="lc-acts" onClick={(e) => e.stopPropagation()}>
+        <button className="btn" onClick={mail ? onMail : onSite}>{mail ? "Apply by email" : j.source.startsWith("HN") && !j.applyUrl ? "View post" : "Apply"}</button>
+        {mail && <button className="btn plain" onClick={onSite}>Website</button>}
+        <button className="lc-save" aria-label="Save" onClick={onSave}><span className="ico"><IconStar /></span></button>
       </div>
     </article>
   );
