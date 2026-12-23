@@ -11,6 +11,7 @@ import "./styles/v4.css";
 import "./styles/v5.css";
 import "./styles/v6.css";
 import "./styles/v7.css";
+import "./styles/v8.css";
 import App from "./App";
 
 createRoot(document.getElementById("root")!).render(<App />);
